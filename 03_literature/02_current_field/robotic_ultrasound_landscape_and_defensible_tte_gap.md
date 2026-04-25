@@ -117,6 +117,8 @@ For **specific aims**, the note suggests that aims should be organized around ac
 
 For **validation logic and baseline or comparator framing**, the note suggests positioning teleoperated and semi-autonomous systems as comparator classes (not as failed predecessors), and using cardiac standard-view acquisition frameworks [8] and semi-autonomous cardiac systems [9] as the closest direct comparators. Comparisons should be made on acquisition-side endpoints under matched conditions, not on hypothetical clinical outcomes.
 
+For **follow-on literature organization**, this note is best treated as the field-map source for the robotics landscape. A sibling note in `03_literature/03_core_research_gap/` should carry the integration-gap argument in more depth, especially if the proposal later needs a tighter explanation of why closed-loop TTE acquisition remains unresolved despite adjacent progress in robotic ultrasound, force-guided scanning, image-quality feedback, and cardiac standard-view acquisition.
+
 The single sentence the proposal should be able to fall back on, anchored in this landscape, is: existing robotic ultrasound work establishes feasibility of many components, but robust closed-loop TTE view attainment and maintenance remains a difficult integration problem because image quality, probe pose, contact force, acoustic coupling, respiratory motion, anatomical variability, and rib interference must be handled together.
 
 ## 8. Source Map
@@ -128,7 +130,7 @@ The source map below groups citations by claim cluster, not by section. Every ma
 | Robotic ultrasound field landscape | [1] | [12] | — | Use to map autonomy classes (teleoperated, semi-autonomous, autonomous) and to disarm strawman novelty claims. Anchor field-level statements here. | Both sources are reviews; treat them as field-level, not as evidence for any specific system claim. Confirm that the [12] preprint version matches its final published form before citing for committee material. |
 | Teleoperation and telerobotic ultrasound | [2] | [1] | — | Use to establish teleoperation as comparator class; do not conflate teleoperation with closed-loop acquisition. | Single primary source for teleoperation. Acceptable for landscape framing; if the proposal makes a stronger claim about teleoperation outcomes, add a second peer-reviewed source. |
 | Semi-autonomous robotic ultrasound assistance | [1], [3] | [9] | — | Use to support feasibility of robotic probe control and to motivate the gap between subtask automation and closed-loop view attainment. | [9] is a research-record entry rather than a peer-reviewed primary paper; verify the underlying publication and re-cite if available. |
-| Force/contact-guided robotic ultrasound | [3] | [1] | — | Use to justify contact-aware force-pose control as a necessary, not optional, component for TTE acquisition. | A single primary force-control source carries this cluster; consider adding a second peer-reviewed primary source to strengthen the claim. |
+| Force/contact-guided robotic ultrasound | [3] | [1], [18] | — | Use to justify contact-aware force-pose control as a necessary, not optional, component for TTE acquisition. | Two primary force-control sources carries this cluster, but still should be used to support contact-aware control generally rather than TTE-specific robustness. |
 | Learning-based probe navigation and autonomous scanning | [4], [5], [6] | [12] | — | Use to acknowledge that autonomy exists and is heterogeneous, and to motivate generalization-aware validation. | [4] is an arXiv preprint; verify peer-reviewed venue if available. [6] is on a venue lower in the source hierarchy than the others; do not let it carry a claim alone. |
 | Cardiac and TTE-adjacent acquisition systems | [8], [9] | [1] | — | Use as the closest adjacent prior art; position the project's contribution as bounded integration plus robustness rather than as the first cardiac robotic ultrasound system. | [8] is a recent arXiv entry whose bibliographic details should be confirmed (see references). [9] is a research-record entry. Treat both honestly as adjacent rather than as gold-standard comparators. |
 | Image-quality feedback and view assessment (perception adjacency) | [10], [11] | — | — | Use to justify perception-derived signals as candidate inputs to closed-loop control, while making clear that perception alone is not the project's contribution. | [10] and [11] address perception, not control. Do not let them carry a claim about closed-loop acquisition. |
@@ -138,41 +140,43 @@ The source map below groups citations by claim cluster, not by section. Every ma
 
 ## 9. References
 
-References are numbered in first-use order through the body of the note. Where bibliographic detail is incomplete or based on a URL-only inheritance from earlier drafts, the entry is flagged with a brief verification note. Background-only references are grouped under their own labeled heading at the end so they cannot quietly carry primary scientific claims.
+References are numbered in first-use order through the body of the note. The entries below distinguish review/survey sources, primary system papers, preprints, and background-only method-space sources so that proposal claims are not accidentally supported by weaker or less directly relevant material.
 
 **Primary peer-reviewed sources**
 
-[2] *Remote and Telerobotic Ultrasound Imaging.* PubMed listing, accessed via PMID 41078853. *Verification needed: confirm authors, journal, year, and final venue against the PubMed record before citing in committee-facing material.* https://pubmed.ncbi.nlm.nih.gov/41078853/
+[2] Monsky, W. L., James, R. C., Krishnan, A. U., & Seslar, S. P. (2025). *Remote and Telerobotic Ultrasound Imaging.* Methodist DeBakey Cardiovascular Journal, 21(5), 60-70. https://doi.org/10.14797/mdcvj.1645
 
-[3] *Force-guided autonomous robotic ultrasound scanning.* PubMed listing, accessed via PMID 34373973. *Verification needed: confirm authors, journal, year, and DOI against the PubMed record.* https://pubmed.ncbi.nlm.nih.gov/34373973/
+[3] Ning, G., Zhang, X., Zhang, H., & Liao, H. (2021). *Force-guided autonomous robotic ultrasound scanning.* IEEE Transactions on Biomedical Engineering. https://pubmed.ncbi.nlm.nih.gov/34373973/
 
-[5] Jiang, Z. et al. *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications, 2025. *Verification needed: confirm full author list and final article identifier.* https://www.nature.com/articles/s41467-025-62865-w
+[5] Jiang, Z. et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications. https://www.nature.com/articles/s41467-025-62865-w
 
-[6] *Autonomous robotic ultrasound scanning system: a key to standardization and reproducibility.* Frontiers in Robotics and AI, 2025. *Verification needed: confirm full citation, author list, and final article identifier.* https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1527686/full
+[6] Lin, X. X. et al. (2025). *Autonomous robotic ultrasound scanning system: a key to standardization and reproducibility.* Frontiers in Robotics and AI. https://doi.org/10.3389/frobt.2025.1527686
 
-[7] *Autonomous path planning for intercostal robotic ultrasound scanning.* Scientific Reports, 2026. *Verification needed: confirm full citation, author list, and final article identifier; the article identifier suggests very recent publication.* https://www.nature.com/articles/s41598-026-37702-9
+[7] *Autonomous path planning for intercostal robotic ultrasound scanning.* Scientific Reports, 2026. *Verification still recommended: confirm full author list and article identifier before committee-facing citation because this is a very recent source.* https://www.nature.com/articles/s41598-026-37702-9
 
-[10] Madani, A. et al. *Fast and accurate view classification of echocardiograms using deep learning.* npj Digital Medicine, 2018. https://www.nature.com/articles/s41746-017-0013-1
+[9] *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition.* IEEE Transactions on Medical Robotics and Bionics, 2025. *Verification still recommended: confirm full author list, volume/issue, and DOI from IEEE Xplore before final citation.* https://ieeexplore.ieee.org/document/11085004
 
-[11] Ouyang, D. et al. *Video-based AI for beat-to-beat assessment of cardiac function.* Nature, 2020. *Companion record on PMC; primary publication is the Nature article. Verify if the prototype's PMC link should be replaced with the Nature DOI for the proposal-facing reference list.* https://pmc.ncbi.nlm.nih.gov/articles/PMC8979576/
+[10] Madani, A. et al. (2018). *Fast and accurate view classification of echocardiograms using deep learning.* npj Digital Medicine, 1, Article 6. https://www.nature.com/articles/s41746-017-0013-1
+
+[11] Ouyang, D. et al. (2020). *Video-based AI for beat-to-beat assessment of cardiac function.* Nature, 580, 252-256. https://www.nature.com/articles/s41586-020-2145-8
+
+[18] Finocchi, R. (2017). *Co-robotic ultrasound imaging: A cooperative force control approach.* Johns Hopkins University / related peer-reviewed record. *Use as a supporting force-control source; verify final citation details before committee-facing use.* https://pure.johnshopkins.edu/en/publications/co-robotic-ultrasound-imaging-a-cooperative-force-control-approac/
 
 **Review and survey sources**
 
-[1] Li, K. et al. *Robotic ultrasound imaging: State-of-the-art and future perspectives.* Medical Image Analysis (or related journal), via ScienceDirect, 2023. *Verification needed: confirm exact title, full author list, journal name, volume, and DOI before final citation.* https://www.sciencedirect.com/science/article/abs/pii/S136184152300138X
+[1] Jiang, Z., Salcudean, S. E., & Navab, N. (2023). *Robotic ultrasound imaging: State-of-the-art and future perspectives.* Medical Image Analysis, 89, 102878. https://doi.org/10.1016/j.media.2023.102878
 
-[12] Jiang, Z. et al. *Machine Learning in Robotic Ultrasound Imaging: Challenges and Perspectives.* arXiv preprint, 2024. *Verification needed: confirm whether a peer-reviewed venue has been published since; if so, replace this entry with the peer-reviewed citation.* https://arxiv.org/html/2401.02376v1
+[12] Jiang, Z. et al. (2024). *Machine Learning in Robotic Ultrasound Imaging: Challenges and Perspectives.* Annual Review of Control, Robotics, and Autonomous Systems. *If used in the final proposal, confirm whether the published Annual Reviews version should replace the arXiv URL in the project bibliography.* https://arxiv.org/html/2401.02376v1
 
-**Preprints**
+**Preprints and adjacent works requiring cautious use**
 
-[4] *Autonomous robotic ultrasound scanning / probe navigation framework with image-quality feedback.* arXiv preprint 2103.00718. *Verification needed: confirm authors, full title, and any peer-reviewed venue.* https://arxiv.org/pdf/2103.00718
+[4] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* arXiv:2103.00718. https://arxiv.org/abs/2103.00718
 
-[8] *Anatomical Prior-Driven Framework for Autonomous Robotic Cardiac Ultrasound Standard View Acquisition.* arXiv preprint 2603.21134. *Verification needed: the arXiv identifier appears to be very recent; confirm it is correctly transcribed and that the underlying paper is real and retrievable. Confirm authors, version, and any peer-reviewed venue before relying on this source for committee-facing claims.* https://arxiv.org/abs/2603.21134
-
-[9] *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition.* University of Manchester research record. *Verification needed: locate the underlying peer-reviewed publication and re-cite; treat the research-record page as a pointer, not as the citable source.* https://ieeexplore.ieee.org/document/11085004
+[8] *Anatomical Prior-Driven Framework for Autonomous Robotic Cardiac Ultrasound Standard View Acquisition.* arXiv preprint 2603.21134. *Verification needed: confirm that the identifier, title, authors, and version are correct before relying on this source for committee-facing claims.* https://arxiv.org/abs/2603.21134
 
 **Background-only sources (not used to support primary scientific claims)**
 
-These sources establish that a broader method space exists around closed-loop robotic TTE acquisition. They are listed for traceability and to avoid the appearance of dismissing prior method-space work. None of them is used to support a primary scientific claim in this note. Detailed engagement with this method space belongs in the sibling methods note in `03_literature/04_methods_and_control/`.
+These sources establish that a broader method space exists around closed-loop robotic TTE acquisition. They are listed for traceability and to avoid the appearance of dismissing prior method-space work. None of them should carry a primary scientific claim in this note. Detailed engagement with this method space belongs in the sibling methods note in `03_literature/04_methods_and_control/`.
 
 [13] Muratore, F. et al. *Robot Learning from Randomized Simulations: A Review.* arXiv preprint, 2021. https://arxiv.org/pdf/2111.00956
 
@@ -184,16 +188,3 @@ These sources establish that a broader method space exists around closed-loop ro
 
 [17] *Isaac Sim - Robotics Simulation and Synthetic Data.* NVIDIA Developer documentation. Vendor documentation, retained for traceability only. https://developer.nvidia.com/isaac/sim
 
-## 10. Development Notes and Revision Audit
-
-> Optional and temporary. Include only during active drafting or revision. Remove, relocate to `99_archive/`, or clearly mark as removable before the note is treated as a stable proposal-facing reference. See Section 9 of `literature_note_template_and_source_mapping_guide.md` for full guidance.
-
-**What structure worked well in this note.** The "this note is not / this note is" framing in the metadata block proved effective at preventing drift into a generic survey. Separating "what the literature establishes" (Section 3) from "what remains unresolved for this project" (Section 4) is the central organizing move and should be preserved in any future revision. The five-subsection split inside Section 3 (field, teleoperation, semi-autonomous, research-grade autonomous, cardiac-adjacent) maps cleanly onto the autonomy-class taxonomy used in the field's reviews and onto the source map clusters.
-
-**Which source clusters are strongest.** The robotic ultrasound field landscape cluster ([1, 12]) is the strongest, because it is carried by review-level sources that are explicitly positioned for field-level claims. The cardiac and TTE-adjacent cluster ([8, 9]) is the most important for the project's positioning, even though it is not yet the strongest cluster on bibliographic depth. The teleoperation cluster ([2]) is acceptable for landscape framing but thin if the proposal needs to make stronger comparator claims later.
-
-**Which source clusters remain weak or need follow-up.** Several primary sources are inherited from the prototype as URL-and-title records and need bibliographic normalization (full author lists, journal volumes, DOIs, peer-reviewed venues where preprints have been replaced). The most urgent verifications are [8] (the arXiv identifier 2603.21134 is unusually recent and should be checked for transcription accuracy and retrievability), [11] (the prototype's PMC link should likely be replaced with the primary Nature article DOI), and [9] (the Manchester research record should be replaced with the underlying peer-reviewed publication if available). The force-control cluster ([3]) currently rests on a single primary source and would be strengthened by a second peer-reviewed primary citation. The intercostal-constraints cluster ([7]) is also single-source.
-
-**Which claims require caution and why.** The strongest claim risk is over-reading the cardiac-adjacent literature ([8, 9]). These sources are directly adjacent and must be acknowledged honestly; they should not be treated either as having solved closed-loop TTE acquisition or as failed predecessors that the project will surpass. The second risk is allowing the method-space cluster ([13-17]) to creep upward in the document. Those sources have been kept in the background-only block deliberately; future revisions should not promote them into Sections 3 or 4 without careful review.
-
-**What should be improved in the next revision.** Replace URL-only inheritance with normalized references for the verification-flagged entries. Expand the force-control cluster with one additional peer-reviewed primary source. Consider whether a sibling note in `03_literature/03_core_research_gap/` should carry the integration-gap argument in more detail, leaving this landscape note focused on field mapping. Re-check [8] and [9] after the next literature pass; if [8] turns out to be unverifiable, cite [9] as the cardiac-adjacent anchor and treat [8] as removed. After the next two revisions of related notes, this Section 10 should be removed or relocated to `99_archive/literature_revision_audits/`.
