@@ -187,4 +187,3 @@ These sources establish that a broader method space exists around closed-loop ro
 [16] Brohan, A. et al. *RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control.* arXiv preprint, 2023. https://arxiv.org/abs/2307.15818
 
 [17] *Isaac Sim - Robotics Simulation and Synthetic Data.* NVIDIA Developer documentation. Vendor documentation, retained for traceability only. https://developer.nvidia.com/isaac/sim
-
