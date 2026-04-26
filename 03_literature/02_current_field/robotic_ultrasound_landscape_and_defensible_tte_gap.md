@@ -1,8 +1,8 @@
 # Robotic Ultrasound Landscape and Defensible TTE Gap for Closed-Loop TTE Acquisition
 
-**Suggested file name:** `robotic_ultrasound_landscape_and_defensible_tte_gap.md`
+**File name:** `robotic_ultrasound_landscape_and_defensible_tte_gap.md`
 
-**Suggested location:** `03_literature/02_current_field/`
+**Location:** `03_literature/02_current_field/`
 
 **Document role:** Map the current robotic ultrasound landscape across teleoperated, semi-autonomous, and research-grade autonomous systems, and use that map to define the qualifying exam project's defensible niche in closed-loop robotic TTE acquisition.
 
