@@ -203,13 +203,13 @@ References are numbered in first-use order through the body of the note. They ar
 
 [4] Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025). *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics.* IEEE Transactions on Medical Robotics and Bionics, 7(3), 1307-1316. https://doi.org/10.1109/TMRB.2025.3590471
 
-[5] (2024). *Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging.* Frontiers in Robotics and AI, Article 1383732. https://doi.org/10.3389/frobt.2024.1383732 [Author list not fully resolved in available metadata.]
+[5] Tang, X., Wang, H., Luo, J., Jiang, J., Nian, F., Qi, L., Sang, L., & Gan, Z. (2024). *Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging.* Frontiers in Robotics and AI, 11, Article 1383732. https://doi.org/10.3389/frobt.2024.1383732
 
 [6] Monsky, W. L., James, R. C., Krishnan, A. U., & Seslar, S. P. (2025). *Remote and Telerobotic Ultrasound Imaging.* Methodist DeBakey Cardiovascular Journal, 21(5), 60-70. https://doi.org/10.14797/mdcvj.1645
 
 [7] Ning, G.-Z., Zhang, X., & Liao, H. (2021). *Autonomic Robotic Ultrasound Imaging System Based on Reinforcement Learning.* IEEE Transactions on Biomedical Engineering, 68(9), 2787-2797. https://doi.org/10.1109/TBME.2021.3054413
 
-[14] Christensen, M., Vukadinovic, M., Yuan, N., & Ouyang, D. (2024). *Vision-language foundation model for echocardiogram interpretation* (EchoCLIP). Peer-reviewed publication; venue likely Nature Medicine. https://pmc.ncbi.nlm.nih.gov/articles/PMC11108770/ [Exact issue and pagination metadata not fully resolved in available source materials.]
+[14] Christensen, M., Vukadinovic, M., Yuan, N., & Ouyang, D. (2024). *Vision-language foundation model for echocardiogram interpretation.* Nature Medicine, 30(5), 1481-1488. https://doi.org/10.1038/s41591-024-02959-y
 
 [15] Kim, S., Jin, P., Song, S., Chen, C., Li, Y., Ren, H., Li, X., Liu, T., & Li, Q. (2025). *EchoFM: Foundation Model for Generalizable Echocardiogram Analysis.* IEEE Transactions on Medical Imaging, 44(10), 4049-4062. https://doi.org/10.1109/TMI.2025.3580713
 
