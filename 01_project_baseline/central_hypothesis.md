@@ -16,7 +16,7 @@ This is not a project summary (`project_brief.md`), a scope-boundary memo (`scop
 
 ## Central Hypothesis
 
-Integrating real-time image-quality feedback into adaptive robotic force-pose control will enable reliable closed-loop attainment and maintenance of a defined subset of standard transthoracic echocardiography (TTE) views, achieving diagnostic-quality acquisition at levels not worse than relevant baseline conditions while providing greater robustness under realistic acquisition constraints such as respiratory motion, anatomical variability, and rib interference.
+Integrating real-time image-quality feedback into adaptive robotic force-pose control will enable reliable closed-loop attainment and maintenance of a defined subset of standard transthoracic echocardiography (TTE) views, achieving diagnostic-quality acquisition at rates comparable to relevant matched baseline conditions while providing greater robustness under realistic acquisition constraints such as respiratory motion, anatomical variability, and rib interference.
 
 ---
 
@@ -26,7 +26,7 @@ Integrating real-time image-quality feedback into adaptive robotic force-pose co
 
 **Control mechanism.** The robotic system adjusts probe pose and contact force in response to image-quality signals. "Adaptive" means the control policy modifies its behavior based on what the perception component reports, rather than executing a fixed trajectory or open-loop motion plan. Because TTE acquisition is a contact-rich interaction where the controller must simultaneously manage insonation geometry and safe tissue contact on a compliant, moving surface, this makes the acquisition problem a coupled perception-and-control problem rather than an image-analysis problem alone.
 
-**Comparison logic.** The hypothesis makes two hierarchically ordered predictions. The primary claim is that the closed-loop system should acquire diagnostic-quality views at rates not worse than appropriate baselines specified by validation stage. The secondary claim is that closing the perception-control loop produces meaningfully greater robustness, specifically better view maintenance under perturbation and less performance degradation across variable conditions, than less-integrated approaches. The first addresses baseline equivalence in acquisition quality; the second addresses the added value of tight perception-control coupling under realistic disturbances.
+**Comparison logic.** The hypothesis makes two hierarchically ordered predictions. The primary claim is that the closed-loop system should acquire diagnostic-quality views at rates comparable to appropriate matched baselines specified by validation stage. The secondary claim is that closing the perception-control loop produces meaningfully greater robustness, specifically better view maintenance under perturbation and less performance degradation across variable conditions, than less-integrated approaches. The first addresses baseline equivalence in acquisition quality; the second addresses the added value of tight perception-control coupling under realistic disturbances.
 
 **Bounded conditions.** The hypothesis applies to a limited set of standard TTE views, evaluated under progressively realistic conditions, within a shared-autonomy framework that assumes human oversight. It does not extend to all views, all patients, or unsupervised operation.
 
@@ -40,7 +40,7 @@ If the hypothesis is correct, the following should be observable under appropria
 
 **Better maintenance under perturbation.** Once a view is attained, the closed-loop system should sustain it more robustly in the presence of respiratory motion and other dynamic disturbances.
 
-**Diagnostic quality not worse than baselines.** Images acquired by the closed-loop system should meet predefined diagnostic-quality criteria at rates not worse than relevant baselines.
+**Diagnostic quality comparable to baselines.** Images acquired by the closed-loop system should meet predefined diagnostic-quality criteria at rates comparable to relevant baselines.
 
 **Less performance degradation across variability.** The system should show smaller drops in acquisition performance than baseline approaches when tested across a range of acquisition conditions.
 

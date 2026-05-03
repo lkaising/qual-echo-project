@@ -36,7 +36,7 @@ Update this file as literature verification strengthens, narrows, or retires ind
 
 ### 1A. Central hypothesis (summary form)
 
-**Claim:** Integrating real-time image-quality feedback into adaptive robotic force-pose control will enable reliable closed-loop attainment and maintenance of diagnostic-quality standard TTE views at rates not worse than relevant baselines, with greater robustness under realistic acquisition constraints.
+**Claim:** Integrating real-time image-quality feedback into adaptive robotic force-pose control will enable reliable closed-loop attainment and maintenance of diagnostic-quality standard TTE views at rates comparable to relevant matched baselines, with greater robustness under realistic acquisition constraints.
 
 **Priority:** Core. **Readiness:** Ready now.
 
@@ -202,7 +202,7 @@ Update this file as literature verification strengthens, narrows, or retires ind
 
 ### 4A. Primary performance prediction
 
-**Claim:** The closed-loop system should achieve diagnostic-quality views at rates not worse than relevant baseline conditions.
+**Claim:** The closed-loop system should achieve diagnostic-quality views at rates comparable to relevant matched baseline conditions.
 
 **Priority:** Core. **Readiness:** Ready now.
 
