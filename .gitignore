@@ -1,2 +1,4 @@
 .DS_Store
-99_archive/raw_dumps/
+99_archive/*
+99_archive/**/*
+!99_archive/.gitkeep
