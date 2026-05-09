@@ -11,3 +11,17 @@ The long-term goal is to expand access to high-quality bedside cardiac imaging t
 **Aim 3. Evaluate whether closed-loop control improves view maintenance, perturbation recovery, and robustness across staged validation.** This aim tests whether perception-control integration improves view maintenance and recovery under more realistic conditions. A programmable TTE-relevant motion phantom imposes controlled respiratory, rib-interference, acoustic-window, and coupling-loss disturbances; exploratory healthy-volunteer feasibility testing under operator and safety oversight follows, with claims restricted to tested conditions [5]. The integrated loop is compared with less-integrated variants. Primary endpoints are maintenance duration above a diagnostic-quality threshold, perturbation recovery time, and force-safety bounds (peak force, contact-force variance, dwell within safe envelopes). Secondary endpoints quantify degradation with increasing disturbance severity and endpoint consistency across stages. The expected outcome is bounded evidence that the integrated loop maintains diagnostic-quality views longer, recovers faster, and degrades less than less-integrated variants while remaining within force-safety bounds.
 
 This project will establish a bounded engineering foundation for closed-loop robotic acquisition of an initial three-view TTE subset (PLAX, mid-papillary PSAX, A4C) across computational, phantom, and exploratory healthy-volunteer stages. Its central contribution is runtime perception-control integration: real-time image-quality feedback and adaptive force-pose control evaluated as a single acquisition capability, with attainment efficiency and view-maintenance robustness tied to the imaging-access motivation. Without claiming sonographer replacement, autonomous diagnosis, clinical deployment, or patient-outcome improvement, it isolates runtime integration as the acquisition-side foundation needed for future studies across broader view subsets, more demanding disturbances, and clinical populations.
+
+# References
+
+[1] M. T. H. Lowry and P. H. Gibson, "Echocardiography," Medicine, vol. 50, no. 6, pp. 357–362, 2022, doi: 10.1016/j.mpmed.2022.03.008.
+
+[2] American Society of Radiologic Technologists (ASRT), Radiologic Sciences Workplace and Staffing Survey 2025. Albuquerque, NM, USA: ASRT, 2025.
+
+[3] R. J. Walsh, C. M. Sommerich, K. D. Evans, and S. C. Roll, "Work systems factors associated with burnout in sonographers working in the United States and Canada," J. Diagn. Med. Sonogr., 2024, doi: 10.1177/87564793241254843.
+
+[4] A. Labs, L. Brattain, D. Ouyang, et al., "Real-time guidance for optimizing echocardiographic images via deep learning," Intell. Med., vol. 3, no. 2, pp. 87–95, 2023, doi: 10.1016/j.imed.2021.12.004.
+
+[5] Y. Han, P. Wen, Z. Liu, R. Yi, Y. Chen, and S. Cao, "From recognition to action: Integrating deep learning and robotic control in transthoracic echocardiography," Ultrasound Med. Biol., vol. 52, no. 4, pp. 727–746, 2026, doi: 10.1016/j.ultrasmedbio.2025.12.007.
+
+[6] C. Mitchell et al., "Guidelines for performing a comprehensive transthoracic echocardiographic examination in adults: Recommendations from the American Society of Echocardiography," J. Am. Soc. Echocardiogr., vol. 32, no. 1, pp. 1–64, 2019, doi: 10.1016/j.echo.2018.06.004.
