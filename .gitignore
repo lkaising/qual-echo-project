@@ -1,4 +1,65 @@
+# === Claude Code local state ===
+.claude/
+
+# === macOS ===
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# === Windows ===
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# === Linux ===
+*~
+.fuse_hidden*
+.Trash-*
+
+# === Editors / IDEs ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+.vim/
+.history/
+
+# === Python (in case scripts get added) ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.local
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# === Node (in case anything web-ish appears) ===
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# === Jupyter ===
+.ipynb_checkpoints/
+
+# === Logs & temp ===
+*.log
+*.tmp
+*.bak
+*.orig
+
+# === Project-specific archives ===
 99_archive/*
 99_archive/**/*
 !99_archive/.gitkeep
