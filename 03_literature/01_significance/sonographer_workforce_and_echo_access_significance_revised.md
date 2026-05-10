@@ -160,7 +160,7 @@ References are numbered in first-use order through the body of the note. They ar
 
 [1] Lowry, M. T. H., & Gibson, P. H. (2022). *Echocardiography.* Medicine, 50(6), 357-362. https://doi.org/10.1016/j.mpmed.2022.03.008
 
-[6] Soccorsi, V., Miller, J., Cozby, T., & Gatzke, J. (2024). *Sound the Alarm: The Sonographer Shortage Is Echoing Across Healthcare.* Journal of Diagnostic Medical Sonography. https://www.researchgate.net/publication/379337364
+[6] Soccorsi, V., Miller, J., Cozby, T., & Gatzke, J. (2024). *Sound the Alarm: The Sonographer Shortage Is Echoing Across Healthcare.* Journal of Diagnostic Medical Sonography. https://doi.org/10.1002/jum.16453
 
 [7] Walsh, R. J., Sommerich, C. M., Evans, K. D., & Roll, S. C. (2024). *Work Systems Factors Associated With Burnout in Sonographers Working in the United States and Canada.* Journal of Diagnostic Medical Sonography. https://doi.org/10.1177/87564793241254843
 
@@ -168,7 +168,7 @@ References are numbered in first-use order through the body of the note. They ar
 
 [9] Labs, R. B., Vrettos, A., Loo, J., & Zolgharni, M. (2023). *Automated assessment of transthoracic echocardiogram image quality using deep neural networks.* Intelligent Medicine, 3(3), 191-199. https://doi.org/10.1016/j.imed.2022.08.001
 
-[10] Picard, M. H., Adams, D., Bierig, S. M., et al. (2011). *American Society of Echocardiography recommendations for quality echocardiography laboratory operations.* Journal of the American Society of Echocardiography, 24(1), 1-10. PMID: 21172594.
+[10] Picard, M. H., Adams, D., Bierig, S. M., et al. (2011). *American Society of Echocardiography recommendations for quality echocardiography laboratory operations.* Journal of the American Society of Echocardiography, 24(1), 1-10. PMID: 21172594. https://doi.org/10.1016/j.echo.2010.11.006
 
 [11] Rouse, C. A., Woods, B. T., & Mahnke, C. B. (2018). *A retrospective analysis of a pediatric tele-echocardiography service to treat, triage, and reduce trans-Pacific transport.* Journal of Telemedicine and Telecare, 24(3), 224-230. https://doi.org/10.1177/1357633X16689500
 
@@ -178,11 +178,11 @@ References are numbered in first-use order through the body of the note. They ar
 
 [16] Aneja, S., Ross, J. S., Wang, Y., et al. (2011). *US Cardiologist Workforce From 1995 to 2007: Modest Growth, Continued Geographic Maldistribution, and Implications for Access to Care.* Health Affairs. https://doi.org/10.1377/hlthaff.2011.0255
 
-[17] Okrah, K., Vaughan-Sarrazin, M., & Cram, P. (2011). *Echocardiogram Utilization Among Rural and Urban Veterans.* PMCID: PMC3319196.
+[17] Okrah, K., Vaughan-Sarrazin, M., & Cram, P. (2011). *Echocardiogram Utilization Among Rural and Urban Veterans.* PMCID: PMC3319196. https://doi.org/10.1111/j.1748-0361.2011.00380.x
 
 [18] Evans, K. D., Roll, S., & Baker, J. (2009). *Work-Related Musculoskeletal Disorders Among Registered Diagnostic Medical Sonographers and Vascular Technologists: A Representative Sample.* Journal of Diagnostic Medical Sonography, 25(6), 287-299. https://doi.org/10.1177/8756479309351748
 
-[19] Zangiabadi, Z., Makki, F., & Tahernejad, S. (2024). *Musculoskeletal disorders among sonographers: a systematic review and meta-analysis.* BMC Health Services Research, 24, 1233. PMID: 39402577.
+[19] Zangiabadi, Z., Makki, F., & Tahernejad, S. (2024). *Musculoskeletal disorders among sonographers: a systematic review and meta-analysis.* BMC Health Services Research, 24, 1233. PMID: 39402577. https://doi.org/10.1186/s12913-024-11666-w
 
 [20] Bagley, J. E., Amos, D., & Baldwin, J. D. (2024). *Exploring the Relationship Between Sonographers' Work-Related Musculoskeletal Disorders and Occupational Burnout.* Journal of Diagnostic Medical Sonography. https://doi.org/10.1177/87564793231211325
 
@@ -206,9 +206,9 @@ References are numbered in first-use order through the body of the note. They ar
 
 These sources are retained for traceability and adjacency context. They are used in the body only as supporting or background material, not to carry a primary scientific claim. The first is a non-cardiac teleultrasound systematic review used to corroborate the general operator-dependence framing; the second is an aggregator-page record of an assistive-acquisition adjacency source whose full bibliographic detail is not preserved in the source materials.
 
-[13] *Tele-ultrasound in resource-limited settings: a systematic review of remote ultrasound access.* (Background: used to support the general claim that ultrasound is operator-dependent and that limited skilled-sonographer availability is a documented teleultrasound bottleneck.) https://pmc.ncbi.nlm.nih.gov/articles/PMC6320468/
+[13] *Tele-ultrasound in resource-limited settings: a systematic review of remote ultrasound access.* (Background: used to support the general claim that ultrasound is operator-dependent and that limited skilled-sonographer availability is a documented teleultrasound bottleneck.) https://doi.org/10.12865/CHSJ.44.02.01
 
-[BG1] *Access-not-replace framing in assistive echocardiography literature.* (Background: used in the original draft to support the framing of AI-guided acquisition as access-extending rather than replacement-oriented; treated here as adjacency context only because the underlying paper's full bibliographic record is not preserved in the source materials.) https://europepmc.org/article/pmc/pmc8204203
+[BG1] *Access-not-replace framing in assistive echocardiography literature.* (Background: used in the original draft to support the framing of AI-guided acquisition as access-extending rather than replacement-oriented; treated here as adjacency context only because the underlying paper's full bibliographic record is not preserved in the source materials.) https://doi.org/10.1001/jamacardio.2021.0185
 
 ## 10. Development Notes and Revision Audit
 
