@@ -185,7 +185,7 @@ The matrix below complements the source map by summarizing what each validation 
 
 ## 9. References
 
-References are numbered in first-use order through the body of the note. Conference abstracts are flagged explicitly. Background-only sources are grouped in a separate block at the end of this section so they cannot accidentally carry a primary scientific claim.
+Reference labels are preserved from the current project source index to avoid renumbering churn while the literature folder is still evolving. The entries below distinguish peer-reviewed reviews and surveys, primary peer-reviewed system and method sources, standards and guideline sources, conference abstracts, and background-only method-space sources so that proposal claims are not accidentally supported by weaker or less directly relevant material. Conference abstracts are flagged explicitly and background-only sources are grouped in a separate block at the end of this section.
 
 **Peer-reviewed reviews and surveys**
 
