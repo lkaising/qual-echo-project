@@ -195,7 +195,7 @@ References are numbered in first-use order through the body of the note. Confere
 
 **Peer-reviewed primary system and method sources**
 
-[3] Hennersperger, C., Fuerst, B., Virga, S., Zettinig, O., Frisch, B., Neff, T., & Navab, N. (2017). *Towards MRI-Based Autonomous Robotic US Acquisitions: A First Feasibility Study.* IEEE Transactions on Medical Imaging, 36(2), 538-548. https://pubmed.ncbi.nlm.nih.gov/27831861/
+[3] Hennersperger, C., Fuerst, B., Virga, S., Zettinig, O., Frisch, B., Neff, T., & Navab, N. (2017). *Towards MRI-Based Autonomous Robotic US Acquisitions: A First Feasibility Study.* IEEE Transactions on Medical Imaging, 36(2), 538-548. https://doi.org/10.1109/tmi.2016.2620723
 
 [4] Amadou, A. A., Pototzky, T., Bendahan, L., Saloux, E., Mertens, L., Cumen, A., Lalande, A., Bernard, O., & Jodoin, P. M. (2024). *Cardiac ultrasound simulation for autonomous ultrasound navigation.* Frontiers in Cardiovascular Medicine, 11, Article 1384421. https://doi.org/10.3389/fcvm.2024.1384421
 
@@ -207,15 +207,15 @@ References are numbered in first-use order through the body of the note. Confere
 
 [8] Su, K., Liu, J., Ren, X., Huo, Y., Du, G., Zhao, W., Wang, X., Liang, B., Li, D., & Liu, P. X. (2024). *A fully autonomous robotic ultrasound system for thyroid scanning.* Nature Communications, 15, Article 4004. https://doi.org/10.1038/s41467-024-48421-y
 
-[9] Smith, S. W., Combs, M. P., Adams, D. B., & Kisslo, J. A. (1994). *Improved cardiac anthropomorphic phantom.* Journal of Ultrasound in Medicine, 13(8), 601-605. https://pubmed.ncbi.nlm.nih.gov/7933027/
+[9] Smith, S. W., Combs, M. P., Adams, D. B., & Kisslo, J. A. (1994). *Improved cardiac anthropomorphic phantom.* Journal of Ultrasound in Medicine, 13(8), 601-605. https://doi.org/10.7863/jum.1994.13.8.601
 
 [10] Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025). *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics.* IEEE Transactions on Medical Robotics and Bionics, 7(3), 1307-1316. https://doi.org/10.1109/TMRB.2025.3590471
 
 [11] Tang, X., Wang, H., Luo, J., Jiang, J., Nian, F., Qi, L., Sang, L., & Gan, Z. (2024). *Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging.* Frontiers in Robotics and AI, 11, Article 1383732. https://doi.org/10.3389/frobt.2024.1383732
 
-[12] Bolwin, K., Czekalla, B., Frohwein, L. J., Büther, F., & Schäfers, K. P. (2018). *Anthropomorphic thorax phantom for cardio-respiratory motion simulation in tomographic imaging.* Physics in Medicine and Biology, 63(3), 035009. https://pubmed.ncbi.nlm.nih.gov/29243665/
+[12] Bolwin, K., Czekalla, B., Frohwein, L. J., Büther, F., & Schäfers, K. P. (2018). *Anthropomorphic thorax phantom for cardio-respiratory motion simulation in tomographic imaging.* Physics in Medicine and Biology, 63(3), 035009. https://doi.org/10.1088/1361-6560/aaa201
 
-[13] Smith, S. W., & Rinaldi, J. E. (1989). *Anthropomorphic Cardiac Ultrasound Phantom.* IEEE Transactions on Biomedical Engineering, 36(10), 1055-1058. https://pubmed.ncbi.nlm.nih.gov/2676843/
+[13] Smith, S. W., & Rinaldi, J. E. (1989). *Anthropomorphic Cardiac Ultrasound Phantom.* IEEE Transactions on Biomedical Engineering, 36(10), 1055-1058. https://doi.org/10.1109/10.40807
 
 [14] Shida, Y., Kumagai, S., Tsumura, R., & Iwata, H. (2023). *Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography.* IEEE Robotics and Automation Letters, 8(8), 5228-5235. https://doi.org/10.1109/LRA.2023.3293319
 
@@ -223,7 +223,7 @@ References are numbered in first-use order through the body of the note. Confere
 
 [18] Jiang, H., Zhao, A., Yang, Q., Yi, X., Inoue, T., Yang, S., Wang, T., Li, X., Wang, L., Wang, B., Yan, Y., Lou, T., Lu, P., Xu, Z., Li, S., Zhao, X., Cui, P., & Wang, J. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications, 16, Article 7893. https://doi.org/10.1038/s41467-025-62865-w
 
-[19] Li, X., Liao, L., Wu, K., Meng, A. T., Jiang, Y., Zhu, Y., Cui, C., Xu, X., Shi, B., & Fei, H. (2025). *An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction.* Quantitative Imaging in Medicine and Surgery, 15(1), 770-785. https://pubmed.ncbi.nlm.nih.gov/39839058/
+[19] Li, X., Liao, L., Wu, K., Meng, A. T., Jiang, Y., Zhu, Y., Cui, C., Xu, X., Shi, B., & Fei, H. (2025). *An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction.* Quantitative Imaging in Medicine and Surgery, 15(1), 770-785. https://doi.org/10.21037/qims-24-512
 
 [20] Sabo, S., Salte, I. M., Østvik, A., Brunvand, H., Skjøtskift, T., Aase, S. A., Smistad, E., Lovstakken, L., Holte, E., & Grenne, B. (2023). *Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions.* European Heart Journal – Imaging Methods and Practice, 1(2), qyad040. https://doi.org/10.1093/ehjimp/qyad040
 
@@ -248,4 +248,3 @@ These sources are retained for traceability and to acknowledge the surrounding m
 [BG1] Illi, J., Bernhard, B., Nguyen, C., Pilgrim, T., Praz, F., Gloeckler, M., Windecker, S., Haeberlin, A., & Gräni, C. (2022). *Translating Imaging Into 3D Printed Cardiovascular Phantoms: A Systematic Review of Applications, Technologies, and Validation.* JACC: Basic to Translational Science, 7(10), 1050-1062. *[Background only: cardiovascular phantom landscape, not specific to closed-loop TTE validation.]* https://doi.org/10.1016/j.jacbts.2022.01.002
 
 [BG2] Solano-Cordero, A., Encina-Baranda, N., Pérez-Liva, M., & Herraiz, J. L. (2025). *Current Development of B-Mode Ultrasound Simulators: A Scoping Review.* Applied Sciences, 15(17), 9554. *[Background only: simulator landscape context, not used to support primary scientific claims about closed-loop TTE validation.]* https://doi.org/10.3390/app15179554
-
