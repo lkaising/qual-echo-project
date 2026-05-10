@@ -48,7 +48,7 @@ Outside TTE, stronger evidence exists for joint image, force, and pose adaptatio
 
 ### 3.5 Echocardiographic perception is mature enough to serve as a control input
 
-Echocardiography perception has advanced to the point that real-time acquisition feedback is a credible control input rather than a speculative one. Madani et al. demonstrated accurate standard-view classification from echocardiograms using deep learning [14]. Labs et al. reported real-time deep-learning guidance for optimizing echocardiographic images, including actionable directional cues to a human operator [15]. Li et al. reported an automatic real-time echocardiography quality scoring system aligned with manual quality scoring [16]. These studies do not close a robotic loop on their own, but they materially weaken any argument that the missing ingredient is simply "better AI recognition." The missing step is control integration under contact and disturbance, not proof that ultrasound images contain view-relevant or quality-relevant information.
+Echocardiography perception has advanced to the point that real-time acquisition feedback is a credible control input rather than a speculative one. Madani et al. demonstrated accurate standard-view classification from echocardiograms using deep learning [14]. Sabo et al. reported real-time deep-learning guidance to standardize echocardiographic acquisitions, including actionable cues delivered to a human operator during scanning [15]. Li et al. reported an automatic real-time echocardiography quality scoring system aligned with manual quality scoring [16]. These studies do not close a robotic loop on their own, but they materially weaken any argument that the missing ingredient is simply "better AI recognition." The missing step is control integration under contact and disturbance, not proof that ultrasound images contain view-relevant or quality-relevant information.
 
 ### 3.6 Recent and near-current work attacks subproblems of the TTE gap directly
 
@@ -199,13 +199,13 @@ Reference labels are preserved from the current project source index for this no
 
 [10] Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025). *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics.* IEEE Transactions on Medical Robotics and Bionics, 7(3), 1307-1316. https://doi.org/10.1109/TMRB.2025.3590471
 
-[12] Su, K., Liu, J., Ren, X., & Liu, P. X. (2024). *A fully autonomous robotic ultrasound system for thyroid scanning.* Nature Communications. https://doi.org/10.1038/s41467-024-48421-y
+[12] Su, K., Liu, J., Ren, X., & Liu, P. X. (2024). *A fully autonomous robotic ultrasound system for thyroid scanning.* Nature Communications, 15(1), Article 4004. https://doi.org/10.1038/s41467-024-48421-y
 
-[13] Jiang, Z., et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications. https://doi.org/10.1038/s41467-025-62865-w
+[13] Jiang, H., et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications, 16(1), Article 7893. https://doi.org/10.1038/s41467-025-62865-w
 
 [14] Madani, A., Arnaout, R., Mofrad, M., & Arnaout, R. (2018). *Fast and accurate view classification of echocardiograms using deep learning.* npj Digital Medicine, 1, 6. https://doi.org/10.1038/s41746-017-0013-1
 
-[15] Labs, A., Brattain, L., Ouyang, D., et al. (2023). *Real-Time Guidance for Optimizing Echocardiographic Images via Deep Learning.* Intelligent Medicine, 3(2), 87-95. https://doi.org/10.1016/j.imed.2021.12.004
+[15] Sabo, S., Pasdeloup, D., Pettersen, H. N., Smistad, E., Østvik, A., Olaisen, S. H., Stølen, S. B., Grenne, B. L., Holte, E., Lovstakken, L., & Dalen, H. (2023). *Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions.* European Heart Journal - Imaging Methods and Practice, 1(2), qyad040. https://doi.org/10.1093/ehjimp/qyad040
 
 [16] Li, X., Liao, L., Wu, K., et al. (2025). *An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction.* Quantitative Imaging in Medicine and Surgery, 15(1), 770-785. https://doi.org/10.21037/qims-24-512
 
@@ -232,8 +232,9 @@ Reference labels are preserved from the current project source index for this no
 - **Source clusters that need follow-up.**
   - [11] is a conference abstract; the proposal should not lean on it as a primary peer-reviewed claim. Confirm whether a journal or full proceedings version is now available before final submission.
   - [17] and [18] are preprint or accepted records. Update bibliographic detail when final versions appear.
-  - [13] author list and exact author ordering should be cross-checked against the published Nature Communications record. The reference here uses the format from the sibling landscape note. The original DOCX listed the author order differently; the discrepancy is flagged for verification.
-  - [12] and [16] DOIs and bibliographic metadata should be cross-verified against the original publisher pages before this note is treated as committee-facing.
+  - [12] and [13] bibliographic metadata verified against Crossref (Nature Communications 15(1):4004 and 16(1):7893 respectively). [13] first-author initial corrected from Z to H (Haojun Jiang). The sibling landscape note still carries the prior "Jiang, Z." rendering; that divergence is intentional pending a separate pass on that file.
+  - [15] originally cited "Labs, A., Brattain, L., Ouyang, D." in *Intelligent Medicine* with DOI 10.1016/j.imed.2021.12.004; that DOI returns 404 from Crossref and no paper exists with that author combination. Replaced with Sabo et al. (2023), which matches the in-text claim about real-time deep-learning guidance to operators. The same fabricated entry still appears in `04_proposal_development/specific_aims/specific_aims.md` and should be corrected there.
+  - [16] DOI and bibliographic metadata should be cross-verified against the original publisher page before this note is treated as committee-facing.
 - **Claims that require caution.**
   - Section 4.6 (validation endpoint inconsistency) draws on a heterogeneous evidence base; the claim is the absence of a shared benchmark, not a contested benchmark, so it should be framed as an integration-gap rather than an empirical disagreement.
   - Section 5's "asymmetry" argument (non-cardiac autonomy stronger than cardiac autonomy) depends on [12, 13] versus [8-11, 18]. If a stronger transthoracic peer-reviewed result appears, the asymmetry claim must be revised.
