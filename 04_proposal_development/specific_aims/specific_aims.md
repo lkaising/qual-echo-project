@@ -20,7 +20,7 @@ This project will establish a bounded engineering foundation for closed-loop rob
 
 [3] R. J. Walsh, C. M. Sommerich, K. D. Evans, and S. C. Roll, "Work systems factors associated with burnout in sonographers working in the United States and Canada," J. Diagn. Med. Sonogr., 2024, doi: 10.1177/87564793241254843.
 
-[4] A. Labs, L. Brattain, D. Ouyang, et al., "Real-time guidance for optimizing echocardiographic images via deep learning," Intell. Med., vol. 3, no. 2, pp. 87–95, 2023, doi: 10.1016/j.imed.2021.12.004.
+[4] S. Sabo, D. Pasdeloup, H. N. Pettersen, et al., "Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions," Eur. Heart J. Imaging Methods Pract., vol. 1, no. 2, p. qyad040, 2023, doi: 10.1093/ehjimp/qyad040.
 
 [5] Y. Han, P. Wen, Z. Liu, R. Yi, Y. Chen, and S. Cao, "From recognition to action: Integrating deep learning and robotic control in transthoracic echocardiography," Ultrasound Med. Biol., vol. 52, no. 4, pp. 727–746, 2026, doi: 10.1016/j.ultrasmedbio.2025.12.007.
 

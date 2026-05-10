@@ -156,7 +156,7 @@ Reference labels are preserved from the current project source index to avoid re
 
 [3] Ning, G., Zhang, X., Zhang, H., & Liao, H. (2021). *Force-guided autonomous robotic ultrasound scanning.* IEEE Transactions on Biomedical Engineering. https://pubmed.ncbi.nlm.nih.gov/34373973/
 
-[5] Jiang, Z. et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications. https://www.nature.com/articles/s41467-025-62865-w
+[5] Jiang, H. et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications, 16(1), Article 7893. https://www.nature.com/articles/s41467-025-62865-w
 
 [6] Lin, X. X. et al. (2025). *Autonomous robotic ultrasound scanning system: a key to standardization and reproducibility.* Frontiers in Robotics and AI. https://doi.org/10.3389/frobt.2025.1527686
 
