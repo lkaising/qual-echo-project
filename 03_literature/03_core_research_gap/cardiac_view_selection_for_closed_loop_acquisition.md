@@ -1,5 +1,3 @@
-> Need to review.
-
 # Cardiac TTE View Selection for Closed-Loop Robotic Acquisition
 
 **File name:** `cardiac_view_selection_for_closed_loop_acquisition.md`
