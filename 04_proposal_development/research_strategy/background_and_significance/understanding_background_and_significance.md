@@ -46,7 +46,7 @@ Every B&S subsection that holds up under pressure executes the same five moves. 
 
 Each move has a characteristic failure mode. The strongest B&S writers spot these failures in their own drafts before a reviewer does.
 
-**Move 1 fails into the pity statistic.** The opening leans on emotional appeal — large numbers, dire phrases, generic crisis vocabulary — without anchoring the burden in a documented, structural problem the work can plausibly affect. The fix is to stake importance through structural evidence: workforce indicators, access gaps, operator dependence, ergonomic burden, documented bottlenecks. *For this project,* the literature-review synthesis at `03_literature/01_significance/sonographer_workforce_and_echo_access_significance_revised.md` is the source of structural evidence; the dramatized version is not.
+**Move 1 fails into the pity statistic.** The opening leans on emotional appeal — large numbers, dire phrases, generic crisis vocabulary — without anchoring the burden in a documented, structural problem the work can plausibly affect. The fix is to stake importance through structural evidence: workforce indicators, access gaps, operator dependence, ergonomic burden, documented bottlenecks. *For this project,* the literature-review synthesis at `03_literature/01_significance/sonographer_workforce_and_echo_access_significance.md` is the source of structural evidence; the dramatized version is not.
 
 **Move 2 fails into the citation parade.** The field-state move becomes a paper-by-paper tour rather than a structured map of what is established and what remains contested. The fix is to organize the field by *category* (autonomy class, anatomical target, sensing modality, validation regime) and to cite representative works rather than every work.
 
@@ -478,7 +478,7 @@ The current articulation of project claims lives across multiple files, not in a
 
 | File | Status | Use in B&S |
 |---|---|---|
-| `03_literature/01_significance/sonographer_workforce_and_echo_access_significance_revised.md` | Current synthesis | Primary source for Move 1 evidence. |
+| `03_literature/01_significance/sonographer_workforce_and_echo_access_significance.md` | Current synthesis | Primary source for Move 1 evidence. |
 | `03_literature/02_current_field/robotic_ultrasound_landscape_and_defensible_tte_gap.md` | Current synthesis | Primary source for Move 2 evidence and field-positioning claims. |
 | `03_literature/03_core_research_gap/closed_loop_tte_core_research_gap.md` | Current synthesis | Primary source for the barrier statement and persistence reasons. |
 | `03_literature/03_core_research_gap/cardiac_view_selection_for_closed_loop_acquisition.md` | Current synthesis | Source for view-selection rationale; consult primarily for Aims-level decisions, secondarily for B&S framing. |
