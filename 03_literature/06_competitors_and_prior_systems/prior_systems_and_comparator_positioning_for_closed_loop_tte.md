@@ -224,17 +224,17 @@ References are numbered in first-use order through the body of the note. They ar
 
 [8] Sharifi, M., Behzadipour, S., Salarieh, H., & Tavakoli, M. (2017). *Tele-echography of moving organs using an impedance-controlled telerobotic system.* Mechatronics. https://doi.org/10.1016/j.mechatronics.2017.05.006
 
-[9] Solvin, H., et al. (2023). *Feasibility of teleoperated robotic echocardiography – A pilot study.* https://www.sciencedirect.com/science/article/pii/S2949668323000186
+[9] Solvin, H., Sajadi, S., Lippert, M., Massey, R., & Brun, H. (2023). *Feasibility of teleoperated robotic echocardiography – A pilot study.* WFUMB Ultrasound Open, 1(2), 100018. https://doi.org/10.1016/j.wfumbo.2023.100018
 
 **Image-guided / visual-servo robotic ultrasound (adjacent methodological prior art)**
 
-[10] Chatelain, P., Krupa, A., & Navab, N. (2015). *Optimization of ultrasound image quality via visual servoing.* In Proceedings of the IEEE International Conference on Robotics and Automation (ICRA). https://doi.org/10.1109/ICRA.2015.7140040
+[10] Chatelain, P., Krupa, A., & Navab, N. (2015). *Optimization of ultrasound image quality via visual servoing.* In Proceedings of the IEEE International Conference on Robotics and Automation (ICRA), 5997–6002. https://doi.org/10.1109/ICRA.2015.7140040
 
 [11] Chatelain, P., Krupa, A., & Navab, N. (2017). *Confidence-driven control of an ultrasound probe.* IEEE Transactions on Robotics, 33(6), 1410–1424. https://doi.org/10.1109/TRO.2017.2723618
 
 [12] Jiang, Z., Grimm, M., Zhou, M., Hu, Y., Esteban, J., & Navab, N. (2020). *Automatic normal positioning of robotic ultrasound probe based only on confidence map optimization and force measurement.* IEEE Robotics and Automation Letters, 5(2), 1342–1349. https://doi.org/10.1109/LRA.2020.2967682
 
-[13] Welleweerd, M. K., de Groot, A. G., de Looijer, S. O. H., Siepel, F. J., & Stramigioli, S. (2020). *Automated robotic breast ultrasound acquisition using ultrasound feedback.* In Proceedings of the IEEE International Conference on Robotics and Automation (ICRA). https://doi.org/10.1109/ICRA40945.2020.9196736
+[13] Welleweerd, M. K., de Groot, A. G., de Looijer, S. O. H., Siepel, F. J., & Stramigioli, S. (2020). *Automated robotic breast ultrasound acquisition using ultrasound feedback.* In Proceedings of the IEEE International Conference on Robotics and Automation (ICRA), 9946–9952. https://doi.org/10.1109/ICRA40945.2020.9196736
 
 **Force-guided / contact-aware robotic ultrasound (adjacent methodological prior art)**
 
@@ -246,7 +246,7 @@ References are numbered in first-use order through the body of the note. They ar
 
 [16] Hennersperger, C., Fuerst, B., Virga, S., Zettinig, O., Frisch, B., Neff, T., & Navab, N. (2017). *Towards MRI-Based Autonomous Robotic US Acquisitions: A First Feasibility Study.* IEEE Transactions on Medical Imaging, 36(2), 538–548. https://doi.org/10.1109/TMI.2016.2620723
 
-[17] Virga, S., Zettinig, O., Esposito, M., Pfister, K., Frisch, B., Neff, T., Navab, N., & Hennersperger, C. (2016). *Automatic force-compliant robotic ultrasound screening of abdominal aortic aneurysms.* In IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). https://doi.org/10.1109/IROS.2016.7759101
+[17] Virga, S., Zettinig, O., Esposito, M., Pfister, K., Frisch, B., Neff, T., Navab, N., & Hennersperger, C. (2016). *Automatic force-compliant robotic ultrasound screening of abdominal aortic aneurysms.* In Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 508–513. https://doi.org/10.1109/IROS.2016.7759101
 
 [18] Huang, Y., Xiao, W., Wang, C., Liu, H., Huang, R., & Sun, Z. (2021). *Towards fully autonomous ultrasound scanning robot with imitation learning based on clinical protocols.* IEEE Robotics and Automation Letters, 6(2), 3671–3678. https://doi.org/10.1109/LRA.2021.3064283
 
