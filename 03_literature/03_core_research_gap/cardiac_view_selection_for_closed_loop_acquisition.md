@@ -79,19 +79,19 @@ These gaps are narrow and defensible. They do not depend on claims that no robot
 
 **Official documentation and standards**
 
-1. *A minimum dataset for a standard adult transthoracic echocardiogram.* British Society of Echocardiography minimum-dataset guidance, deposited at LJMU Research Online (institutional repository record). https://researchonline.ljmu.ac.uk/id/eprint/3916/
-2. *British Society of Echocardiography minimum dataset for a standard adult transthoracic echocardiogram.* PubMed Central, PMC7923056. (Companion record to [1].) https://pmc.ncbi.nlm.nih.gov/articles/PMC7923056/
+1. *A minimum dataset for a standard adult transthoracic echocardiogram.* British Society of Echocardiography minimum-dataset guidance, deposited at LJMU Research Online (institutional repository record). https://doi.org/10.1530/ERP-14-0079
+2. *British Society of Echocardiography minimum dataset for a standard adult transthoracic echocardiogram.* PubMed Central, PMC7923056. (Companion record to [1].) https://doi.org/10.1530/ERP-20-0026
 
 **Primary peer-reviewed sources**
 
-3. **Echo-Robot.** Semi-autonomous apical four-chamber acquisition system using robotic movement plus image-quality and view-feedback control. Direct cardiac robotic acquisition prior art. Full bibliographic record (authors, venue, year, DOI) to be normalized when verified against the original publication.
-4. **Automated PLAX robotic echocardiography study (2023).** Reported feasibility study in five healthy subjects. Full bibliographic record to be normalized when verified against the original publication.
-5. *An AI-powered navigation framework to achieve an automated acquisition of cardiac ultrasound images.* Scientific Reports, 2023. https://www.nature.com/articles/s41598-023-42263-2
-6. *Development and preliminary testing of a prior knowledge-based visual navigation system for cardiac ultrasound scanning.* PubMed Central, PMC10874367, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10874367/
-7. *Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging.* Frontiers in Robotics and AI, 2024. https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2024.1383732/full
-8. **Towards autonomous cardiac ultrasound scanning (2025).** Reported in IEEE Transactions on Medical Robotics and Bionics. Bibliographic record originally located via the principal investigator's institutional page; the primary publication should be cited directly when the formal record is located. https://people.ucas.ac.cn/~shuangyiwang
-10. **Intercostal robotic ultrasound path planning (2026).** Path-planning study of under-rib and intercostal acoustic access, validated in CT or simulation. Full bibliographic record to be normalized when verified against the original publication.
+3. Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025). *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics.* IEEE Transactions on Medical Robotics and Bionics, 7(3), 1307–1316. https://doi.org/10.1109/TMRB.2025.3590471
+4. Shida, Y., Kumagai, S., Tsumura, R., & Iwata, H. “Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography.” IEEE Robotics and Automation Letters, 8(8), 5228–5235, 2023. DOI: 10.1109/LRA.2023.3292568.
+5. *An AI-powered navigation framework to achieve an automated acquisition of cardiac ultrasound images.* Scientific Reports, 2023. https://doi.org/10.1038/s41598-023-42263-2
+6. *Development and preliminary testing of a prior knowledge-based visual navigation system for cardiac ultrasound scanning.* PubMed Central, PMC10874367, 2024. https://doi.org/10.1007/s13534-023-00338-z
+7. *Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging.* Frontiers in Robotics and AI, 2024. https://doi.org/10.3389/frobt.2024.1383732
+8. **Towards autonomous cardiac ultrasound scanning (2025).** Reported in IEEE Transactions on Medical Robotics and Bionics. Bibliographic record originally located via the principal investigator's institutional page; the primary publication should be cited directly when the formal record is located. https://doi.org/10.1109/TMRB.2025.3556539
+10. Bi, Y., Qian, C., Zhang, Z., Navab, N., & Jiang, Z. (2026). *Autonomous path planning for intercostal robotic ultrasound imaging using reinforcement learning.* Scientific Reports, 16, 6356. https://doi.org/10.1038/s41598-026-37702-9
 
 **Background and conference- or abstract-level (not used to support primary scientific claims)**
 
-9. **Robot-arm-assisted echocardiography proof-of-concept.** Conference- or abstract-level work reporting parasternal and apical echo acquisition feasibility in 31 volunteers with a human in the loop. Retained for traceability. Full bibliographic record to be normalized when verified against the original publication.
+9. **Robot-arm-assisted echocardiography proof-of-concept.** Conference- or abstract-level work reporting parasternal and apical echo acquisition feasibility in 31 volunteers with a human in the loop. Retained for traceability. Full bibliographic record to be normalized when verified against the original publication. https://doi.org/10.1093/ehjci/jeae333.014
