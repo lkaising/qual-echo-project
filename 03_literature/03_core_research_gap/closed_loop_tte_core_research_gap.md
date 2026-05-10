@@ -1,5 +1,3 @@
-> Need to review.
-
 # Core Research Gap for Closed-Loop Robotic TTE Acquisition: Runtime Integration Under Realistic Cardiac Disturbances
 
 **File name:** `closed_loop_tte_core_research_gap_revised.md`
@@ -220,27 +218,3 @@ Reference labels are preserved from the current project source index for this no
 [17] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* arXiv:2103.00718. https://doi.org/10.48550/arXiv.2103.00718
 
 [18] Cao, Z., Wu, Z., Wang, Y., Lin, P.-H., Zhang, L., Xie, Z., Zhao, H., & Ding, H. (2026). *Anatomical Prior-Driven Framework for Autonomous Robotic Cardiac Ultrasound Standard View Acquisition.* arXiv:2603.21134. Accepted for IEEE International Conference on Robotics and Automation (ICRA 2026). https://doi.org/10.48550/arXiv.2603.21134
-
----
-
-## 10. Development Notes and Revision Audit
-
-> Optional and temporary. Include only during active drafting, early revision passes, or active reorganization of the source cluster. Remove, relocate to `99_archive/`, or clearly mark as removable before this note is treated as a stable proposal-facing reference. See Section 9 of `literature_note_template_and_source_mapping_guide.md` for the full removal and archival policy.
-
-- **What structure worked well in this revision.** Splitting the unresolved-gap argument into six narrow sub-issues (Sections 4.1-4.6) and then resolving them with a system-by-system gap matrix (Section 4.7) gave the integration-gap claim a falsifiable, visual form. The three-way separation between landscape note (field map), methods note (technical substrate), and this core-gap note (integration claim) is now cleaner and avoids overlapping claims.
-- **Strong source clusters.** Reviews [1-3]; force/runtime-loop primary sources [4, 5, 7]; non-cardiac integrated autonomy [12, 13]; cardiac-adjacent acquisition [9, 10]; perception-as-feedback [14-16].
-- **Source clusters that need follow-up.**
-  - [11] is a conference abstract; the proposal should not lean on it as a primary peer-reviewed claim. Confirm whether a journal or full proceedings version is now available before final submission.
-  - [17] and [18] are preprint or accepted records. Update bibliographic detail when final versions appear.
-  - [12] and [13] bibliographic metadata verified against Crossref (Nature Communications 15(1):4004 and 16(1):7893 respectively). [13] first-author initial corrected from Z to H (Haojun Jiang). The sibling landscape note still carries the prior "Jiang, Z." rendering; that divergence is intentional pending a separate pass on that file.
-  - [15] originally cited "Labs, A., Brattain, L., Ouyang, D." in *Intelligent Medicine* with DOI 10.1016/j.imed.2021.12.004; that DOI returns 404 from Crossref and no paper exists with that author combination. Replaced with Sabo et al. (2023), which matches the in-text claim about real-time deep-learning guidance to operators. The same fabricated entry still appears in `04_proposal_development/specific_aims/specific_aims.md` and should be corrected there.
-  - [16] DOI and bibliographic metadata should be cross-verified against the original publisher page before this note is treated as committee-facing.
-- **Claims that require caution.**
-  - Section 4.6 (validation endpoint inconsistency) draws on a heterogeneous evidence base; the claim is the absence of a shared benchmark, not a contested benchmark, so it should be framed as an integration-gap rather than an empirical disagreement.
-  - Section 5's "asymmetry" argument (non-cardiac autonomy stronger than cardiac autonomy) depends on [12, 13] versus [8-11, 18]. If a stronger transthoracic peer-reviewed result appears, the asymmetry claim must be revised.
-- **What to improve in the next revision.**
-  - Verify all DOIs and author orderings against publisher records.
-  - If Cao et al. [18] is published in final form, replace the preprint citation.
-  - Consider tightening any remaining four-or-more-source citation bundles in Sections 4 and 5 by splitting into more specific sub-claims when the evidence supports it.
-  - Once specific aims are drafted, return and ensure that the six-axis gap framing in Section 4 maps cleanly to the aim structure.
-- **What should be folded into the project-wide template, if anything.** A "cross-system gap matrix" pattern of the kind used in Section 4.7 may be useful as an optional sub-section for other core-gap notes. If multiple core-gap notes adopt it, consider adding it as a named optional section in `literature_note_template_and_source_mapping_guide.md`.
