@@ -1,5 +1,3 @@
-> Need to review.
-
 # Staged Validation Models for Closed-Loop Robotic TTE Acquisition
 
 **File name:** `staged_validation_models_for_closed_loop_tte_acquisition.md`
