@@ -191,7 +191,7 @@ Reference labels are preserved from the current project source index for this no
 
 [6] Ning, G.-Z., Zhang, X., & Liao, H. (2021). *Autonomic Robotic Ultrasound Imaging System Based on Reinforcement Learning.* IEEE Transactions on Biomedical Engineering, 68(9), 2787-2797. https://doi.org/10.1109/TBME.2021.3054413
 
-[7] Ning, G., Liang, H., Zhang, X., & Liao, H. (2023). *Autonomous Robotic Ultrasound Vascular Imaging System With Decoupled Control Strategy for External-Vision-Free Environments.* IEEE Transactions on Biomedical Engineering, 70(11), 3166-3177.
+[7] Ning, G., Liang, H., Zhang, X., & Liao, H. (2023). *Autonomous Robotic Ultrasound Vascular Imaging System With Decoupled Control Strategy for External-Vision-Free Environments.* IEEE Transactions on Biomedical Engineering, 70(11), 3166-3177. https://doi.org/10.1109/tbme.2023.3279114
 
 [8] Soemantoro, R., Reddy, S., Zolgharni, M., et al. (2023). *An AI-powered navigation framework to achieve autonomous acquisition of echocardiography images.* Scientific Reports, 13, 16857. https://doi.org/10.1038/s41598-023-42263-2
 
@@ -201,7 +201,7 @@ Reference labels are preserved from the current project source index for this no
 
 [12] Su, K., Liu, J., Ren, X., & Liu, P. X. (2024). *A fully autonomous robotic ultrasound system for thyroid scanning.* Nature Communications. https://doi.org/10.1038/s41467-024-48421-y
 
-[13] Jiang, Z., et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications. https://www.nature.com/articles/s41467-025-62865-w
+[13] Jiang, Z., et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications. https://doi.org/10.1038/s41467-025-62865-w
 
 [14] Madani, A., Arnaout, R., Mofrad, M., & Arnaout, R. (2018). *Fast and accurate view classification of echocardiograms using deep learning.* npj Digital Medicine, 1, 6. https://doi.org/10.1038/s41746-017-0013-1
 
@@ -217,7 +217,7 @@ Reference labels are preserved from the current project source index for this no
 
 **Preprints and accepted preprint or conference records (cautious use)**
 
-[17] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* arXiv:2103.00718. https://arxiv.org/abs/2103.00718
+[17] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* arXiv:2103.00718. https://doi.org/10.48550/arXiv.2103.00718
 
 [18] Cao, Z., Wu, Z., Wang, Y., Lin, P.-H., Zhang, L., Xie, Z., Zhao, H., & Ding, H. (2026). *Anatomical Prior-Driven Framework for Autonomous Robotic Cardiac Ultrasound Standard View Acquisition.* arXiv:2603.21134. Accepted for IEEE International Conference on Robotics and Automation (ICRA 2026). https://doi.org/10.48550/arXiv.2603.21134
 
