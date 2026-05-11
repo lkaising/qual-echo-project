@@ -5,7 +5,7 @@ Single source of truth for every unique citation used anywhere in this qualifyin
 **Current corpus:** 96 unique works across 144 local citation slots in the seven literature files under `03_literature/`.
 **Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M96]` support proposal drafting.
 
-Detailed Phase 2 discrepancy resolutions and metadata-fix history should live in `99_archive/phase2_citation_hygiene_log.md`. Active unresolved tasks should live in `citation_todo.md`.
+Active unresolved tasks should live in `citation_todo.md`.
 
 ---
 
