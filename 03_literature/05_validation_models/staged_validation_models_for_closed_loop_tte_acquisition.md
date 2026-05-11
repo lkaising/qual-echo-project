@@ -187,7 +187,7 @@ Reference labels are preserved from the current project source index to avoid re
 
 **Peer-reviewed reviews and surveys**
 
-[1] Jiang, Z., Salcudean, S. E., & Navab, N. (2023). *Robotic ultrasound imaging: State-of-the-art and future perspectives.* Medical Image Analysis, 88, 102878. https://doi.org/10.1016/j.media.2023.102878
+[1] Jiang, Z., Salcudean, S. E., & Navab, N. (2023). *Robotic ultrasound imaging: State-of-the-art and future perspectives.* Medical Image Analysis, 89, 102878. https://doi.org/10.1016/j.media.2023.102878
 
 [2] Qin, Y., Dang, L., Ren, F., Li, Z., Duan, L., Wang, H., & Han, J. (2026). *A Review and Perspective of Techniques for Autonomous Robotic Ultrasound Acquisitions.* Sensors, 26(7), 2081. https://doi.org/10.3390/s26072081
 
@@ -215,7 +215,7 @@ Reference labels are preserved from the current project source index to avoid re
 
 [13] Smith, S. W., & Rinaldi, J. E. (1989). *Anthropomorphic Cardiac Ultrasound Phantom.* IEEE Transactions on Biomedical Engineering, 36(10), 1055-1058. https://doi.org/10.1109/10.40807
 
-[14] Shida, Y., Kumagai, S., Tsumura, R., & Iwata, H. (2023). *Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography.* IEEE Robotics and Automation Letters, 8(8), 5228-5235. https://doi.org/10.1109/LRA.2023.3293319
+[14] Shida, Y., Kumagai, S., Tsumura, R., & Iwata, H. (2023). *Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography.* IEEE Robotics and Automation Letters, 8(8), 5228-5235. https://doi.org/10.1109/LRA.2023.3292568
 
 [15] Solvin, H., Sajadi, S. M. R., Lippert, M., Massey, R., Holmstrøm, H., Elle, O. J., Mathiassen, K., & Brun, H. (2023). *Feasibility of teleoperated robotic echocardiography – A pilot study.* WFUMB Ultrasound Open, 1(2), 100018. https://doi.org/10.1016/j.wfumbo.2023.100018
 
@@ -223,19 +223,19 @@ Reference labels are preserved from the current project source index to avoid re
 
 [19] Li, X., Liao, L., Wu, K., Meng, A. T., Jiang, Y., Zhu, Y., Cui, C., Xu, X., Shi, B., & Fei, H. (2025). *An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction.* Quantitative Imaging in Medicine and Surgery, 15(1), 770-785. https://doi.org/10.21037/qims-24-512
 
-[20] Sabo, S., Salte, I. M., Østvik, A., Brunvand, H., Skjøtskift, T., Aase, S. A., Smistad, E., Lovstakken, L., Holte, E., & Grenne, B. (2023). *Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions.* European Heart Journal – Imaging Methods and Practice, 1(2), qyad040. https://doi.org/10.1093/ehjimp/qyad040
+[20] Sabo, S., Pasdeloup, D., Pettersen, H. N., Smistad, E., Østvik, A., Olaisen, S. H., Stølen, S. B., Grenne, B. L., Holte, E., Lovstakken, L., & Dalen, H. (2023). *Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions.* European Heart Journal – Imaging Methods and Practice, 1(2), qyad040. https://doi.org/10.1093/ehjimp/qyad040
 
 [21] Ulrich, C. M., & Struijk, L. N. S. A. (2021). *Probe contact forces during obstetric ultrasound scans: A design parameter for robot-assisted ultrasound.* International Journal of Industrial Ergonomics, 86, 103224. https://doi.org/10.1016/j.ergon.2021.103224
 
 **Standards and guideline sources**
 
-[22] Robinson, S., Rana, B., Oxborough, D., Steeds, R., Monaghan, M., Stout, M., Pearce, K., Harkness, A., Ring, L., Paton, M., Akhtar, W., Bedair, R., Battacharyya, S., Collins, K., Oxley, C., Sandoval, J., Schofield, R., Siva, A., Parker, K., Willis, J., & Augustine, D. X. (2020). *A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset.* Echo Research and Practice, 7(4), G59-G93. https://doi.org/10.1530/ERP-20-0026
+[22] Robinson, S., Rana, B., Oxborough, D., Steeds, R., Monaghan, M., Stout, M., Pearce, K., Harkness, A., Ring, L., Paton, M., Akhtar, W., Bedair, R., Bhattacharyya, S., Collins, K., Oxley, C., Sandoval, J., Schofield, R., Siva, A., Parker, K., Willis, J., & Augustine, D. X. (2020). *A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset.* Echo Research and Practice, 7(4), G59-G93. https://doi.org/10.1530/ERP-20-0026
 
 **Conference abstracts requiring explicit early-stage labeling**
 
 These items are conference abstracts, not full peer-reviewed validation studies. They are retained because they provide the most directly relevant available cardiac robotic-acquisition human-stage observations, but they should be cited explicitly as conference abstracts in any committee-facing material and should not be presented as mature validation evidence.
 
-[16] Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal – Cardiovascular Imaging, 26(Supplement 1), jeae333.014. *[Conference abstract.]* https://doi.org/10.1093/ehjci/jeae333.014
+[16] Windram, J., Ahmed, A., Becher, H., Foster, B., Noega, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal – Cardiovascular Imaging, 26(Supplement 1), jeae333.014. *[Conference abstract.]* https://doi.org/10.1093/ehjci/jeae333.014
 
 [17] Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2026). *Robotic assisted echocardiography, a pilot clinical validation study.* European Heart Journal – Cardiovascular Imaging, 27(Supplement 1), jeaf367.005. *[Conference abstract.]* https://doi.org/10.1093/ehjci/jeaf367.005
 
@@ -245,4 +245,4 @@ These sources are retained for traceability and to acknowledge the surrounding m
 
 [BG1] Illi, J., Bernhard, B., Nguyen, C., Pilgrim, T., Praz, F., Gloeckler, M., Windecker, S., Haeberlin, A., & Gräni, C. (2022). *Translating Imaging Into 3D Printed Cardiovascular Phantoms: A Systematic Review of Applications, Technologies, and Validation.* JACC: Basic to Translational Science, 7(10), 1050-1062. *[Background only: cardiovascular phantom landscape, not specific to closed-loop TTE validation.]* https://doi.org/10.1016/j.jacbts.2022.01.002
 
-[BG2] Solano-Cordero, A., Encina-Baranda, N., Pérez-Liva, M., & Herraiz, J. L. (2025). *Current Development of B-Mode Ultrasound Simulators: A Scoping Review.* Applied Sciences, 15(17), 9554. *[Background only: simulator landscape context, not used to support primary scientific claims about closed-loop TTE validation.]* https://doi.org/10.3390/app15179554
+[BG2] Solano-Cordero, C. M., Encina-Baranda, N., Pérez-Liva, M., & Herraiz, J. L. (2025). *Recent Advances in B-Mode Ultrasound Simulators.* Applied Sciences, 15(23), 12535. *[Background only: simulator landscape context, not used to support primary scientific claims about closed-loop TTE validation.]* https://doi.org/10.3390/app152312535

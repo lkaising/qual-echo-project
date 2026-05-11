@@ -191,7 +191,7 @@ Reference labels are preserved from the current project source index for this no
 
 [7] Ning, G., Liang, H., Zhang, X., & Liao, H. (2023). *Autonomous Robotic Ultrasound Vascular Imaging System With Decoupled Control Strategy for External-Vision-Free Environments.* IEEE Transactions on Biomedical Engineering, 70(11), 3166-3177. https://doi.org/10.1109/tbme.2023.3279114
 
-[8] Soemantoro, R., Reddy, S., Zolgharni, M., et al. (2023). *An AI-powered navigation framework to achieve autonomous acquisition of echocardiography images.* Scientific Reports, 13, 16857. https://doi.org/10.1038/s41598-023-42263-2
+[8] Soemantoro, R., Kardos, A., Tang, G., & Zhao, Y. (2023). *An AI-powered navigation framework to achieve an automated acquisition of cardiac ultrasound images.* Scientific Reports, 13, Article 15008. https://doi.org/10.1038/s41598-023-42263-2
 
 [9] Tang, X., Wang, H., Luo, J., Jiang, J., Nian, F., Qi, L., Sang, L., & Gan, Z. (2024). *Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging.* Frontiers in Robotics and AI, 11, 1383732. https://doi.org/10.3389/frobt.2024.1383732
 
@@ -211,7 +211,7 @@ Reference labels are preserved from the current project source index for this no
 
 **Conference abstracts and proceedings (cautious use)**
 
-[11] Windram, J., Ahmed, A., Becher, H., et al. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal - Cardiovascular Imaging, 26(Suppl 1), i21-i22. Conference abstract. https://doi.org/10.1093/ehjci/jeae333.014
+[11] Windram, J., Ahmed, A., Becher, H., Foster, B., Noega, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal - Cardiovascular Imaging, 26(Supplement_1), jeae333.014. Conference abstract. https://doi.org/10.1093/ehjci/jeae333.014
 
 **Preprints and accepted preprint or conference records (cautious use)**
 

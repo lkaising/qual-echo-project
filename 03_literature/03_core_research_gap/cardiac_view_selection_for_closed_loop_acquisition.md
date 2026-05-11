@@ -97,7 +97,7 @@ References are numbered in first-use order through the body of the note. They ar
 
 [6] Wharton, G., Steeds, R., Allen, J., Phillips, H., Jones, R., Kanagala, P., Lloyd, G., Masani, N., Mathew, T., Oxborough, D., Rana, B., Sandoval, J., Wheeler, R., O'Gallagher, K., & Sharma, V. (2015). *A minimum dataset for a standard adult transthoracic echocardiogram: a guideline protocol from the British Society of Echocardiography.* Echo Research & Practice, 2(1), G9-G24. https://doi.org/10.1530/ERP-14-0079
 
-[7] Robinson, S., Rana, B., Oxborough, D., Steeds, R., Monaghan, M., Stout, M., Pearce, K., Harkness, A., Ring, L., Paton, M., Akhtar, W., Bedair, R., Bhattacharyya, S., Collins, K., Oxley, C., Sandoval, J., Schofield, R., Siva, A., Parker, K., Willis, J., & Daniel, A. X. (2020). *A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset.* Echo Research & Practice, 7(4), G59-G93. https://doi.org/10.1530/ERP-20-0026
+[7] Robinson, S., Rana, B., Oxborough, D., Steeds, R., Monaghan, M., Stout, M., Pearce, K., Harkness, A., Ring, L., Paton, M., Akhtar, W., Bedair, R., Bhattacharyya, S., Collins, K., Oxley, C., Sandoval, J., Schofield, R., Siva, A., Parker, K., Willis, J., & Augustine, D. X. (2020). *A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset.* Echo Research & Practice, 7(4), G59-G93. https://doi.org/10.1530/ERP-20-0026
 
 **Background-only sources (not used to support primary scientific claims)**
 

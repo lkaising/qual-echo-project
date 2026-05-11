@@ -200,7 +200,7 @@ References are numbered in first-use order through the body of the note. They ar
 
 **Field-level review**
 
-[1] Jiang, Z., Salcudean, S. E., & Navab, N. (2023). *Robotic ultrasound imaging: State-of-the-art and future perspectives.* Medical Image Analysis, 86, 102878. https://doi.org/10.1016/j.media.2023.102878
+[1] Jiang, Z., Salcudean, S. E., & Navab, N. (2023). *Robotic ultrasound imaging: State-of-the-art and future perspectives.* Medical Image Analysis, 89, 102878. https://doi.org/10.1016/j.media.2023.102878
 
 **Cardiac and TTE-adjacent robotic acquisition systems (direct comparator cluster)**
 
@@ -222,7 +222,7 @@ References are numbered in first-use order through the body of the note. They ar
 
 [8] Sharifi, M., Behzadipour, S., Salarieh, H., & Tavakoli, M. (2017). *Tele-echography of moving organs using an impedance-controlled telerobotic system.* Mechatronics. https://doi.org/10.1016/j.mechatronics.2017.05.006
 
-[9] Solvin, H., Sajadi, S., Lippert, M., Massey, R., & Brun, H. (2023). *Feasibility of teleoperated robotic echocardiography – A pilot study.* WFUMB Ultrasound Open, 1(2), 100018. https://doi.org/10.1016/j.wfumbo.2023.100018
+[9] Solvin, H., Sajadi, S. M. R., Lippert, M., Massey, R., Holmstrøm, H., Elle, O. J., Mathiassen, K., & Brun, H. (2023). *Feasibility of teleoperated robotic echocardiography – A pilot study.* WFUMB Ultrasound Open, 1(2), 100018. https://doi.org/10.1016/j.wfumbo.2023.100018
 
 **Image-guided / visual-servo robotic ultrasound (adjacent methodological prior art)**
 

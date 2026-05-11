@@ -154,7 +154,7 @@ Reference labels are preserved from the current project source index to avoid re
 
 **Primary peer-reviewed system and method sources**
 
-[3] Ning, G., Zhang, X., Zhang, H., & Liao, H. (2021). *Force-guided autonomous robotic ultrasound scanning.* IEEE Transactions on Biomedical Engineering. https://pubmed.ncbi.nlm.nih.gov/34373973/
+[3] Ning, G., Chen, J., Zhang, X., & Liao, H. (2021). *Force-guided autonomous robotic ultrasound scanning control method for soft uncertain environment.* International Journal of Computer Assisted Radiology and Surgery, 16(12), 2189–2199. https://doi.org/10.1007/s11548-021-02462-6
 
 [5] Jiang, H. et al. (2025). *Towards expert-level autonomous carotid ultrasonography with large-scale learning-based robotic system.* Nature Communications, 16(1), Article 7893. https://www.nature.com/articles/s41467-025-62865-w
 
@@ -164,9 +164,9 @@ Reference labels are preserved from the current project source index to avoid re
 
 [9] Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025). *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics.* IEEE Transactions on Medical Robotics and Bionics, 7(3), 1307-1316. https://doi.org/10.1109/TMRB.2025.3590471
 
-[10] Madani, A. et al. (2018). *Fast and accurate view classification of echocardiograms using deep learning.* npj Digital Medicine, 1, Article 6. https://www.nature.com/articles/s41746-017-0013-1
+[10] Madani, A. et al. (2018). *Fast and accurate view classification of echocardiograms using deep learning.* npj Digital Medicine, 1, Article 6. https://doi.org/10.1038/s41746-017-0013-1
 
-[11] Ouyang, D. et al. (2020). *Video-based AI for beat-to-beat assessment of cardiac function.* Nature, 580, 252-256. https://www.nature.com/articles/s41586-020-2145-8
+[11] Ouyang, D. et al. (2020). *Video-based AI for beat-to-beat assessment of cardiac function.* Nature, 580, 252-256. https://doi.org/10.1038/s41586-020-2145-8
 
 [18] Finocchi, R., Aalamifar, F., Fang, T. Y., Taylor, R. H., & Boctor, E. M. (2017). *Co-robotic ultrasound imaging: A cooperative force control approach.* In *Medical Imaging 2017: Image-Guided Procedures, Robotic Interventions, and Modeling*, Proceedings of SPIE, 10135, 1013510. https://doi.org/10.1117/12.2255271
 
