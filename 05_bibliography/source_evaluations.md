@@ -1,6 +1,6 @@
-# Reference Evaluations
+# Source Evaluations
 
-**File:** `05_bibliography/reference_evaluations.md`
+**File:** `05_bibliography/source_evaluations.md`
 
 **Schema:** `99_archive/raw_dumps/5-12/reference_evaluation_schema.md`
 
