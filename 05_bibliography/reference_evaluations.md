@@ -2,13 +2,9 @@
 
 **File:** `05_bibliography/reference_evaluations.md`
 
-**Schema:** `05_bibliography/reference_evaluation_schema.md`
+**Schema:** `99_archive/raw_dumps/5-12/reference_evaluation_schema.md`
 
 **Primary source:** `05_bibliography/master_sources.md`
-
-**Status:** Working evaluation pass, ordered by master number rather than total score.
-
-**Verification note:** Targeted metadata verification was performed on preprints, conference abstracts, vendor/web sources, and selected 2026 records before scoring. Source-strength scores use the corrected metadata now recorded in `master_sources.md`.
 
 ---
 
