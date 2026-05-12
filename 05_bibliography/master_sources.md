@@ -15,7 +15,7 @@ Active unresolved tasks should live in `citation_todo.md`.
 - Use the citekey to search, discuss, or organize source-specific notes.
 - Use `Cited in` to trace where a source appears in the literature-review corpus.
 - Treat `Type` as the source class and `tier` as the source's role within a specific literature file.
-- Do not record resolved metadata-audit history here; archive those details in `99_archive/phase2_citation_hygiene_log.md`.
+- Do not record resolved metadata-audit history here; archive those details by creating seperate file.
 
 ---
 
@@ -169,7 +169,7 @@ Master numbers cited in each literature note (unique, sorted ascending). File-sh
 - **F2** (current field, 18 slots): [M23], [M24], [M25], [M26], [M27], [M28], [M29], [M30], [M31], [M32], [M33], [M34], [M35], [M36], [M37], [M38], [M39], [M91]
 - **F3a** (cardiac view selection, 10 slots): [M28], [M30], [M40], [M41], [M42], [M43], [M44], [M45], [M46], [M47]
 - **F3b** (closed-loop core gap, 19 slots): [M17], [M23], [M25], [M26], [M28], [M29], [M30], [M31], [M41], [M42], [M47], [M48], [M49], [M50], [M51], [M52], [M53], [M54], [M55]
-- **F4** (enabling tech, 26 slots → 25 unique M's; two local slots map to [M62]): [M24], [M30], [M42], [M48], [M49], [M52], [M56], [M57], [M58], [M59], [M60], [M61], [M62], [M63], [M64], [M65], [M66], [M67], [M68], [M69], [M70], [M71], [M72], [M73], [M74]
+- **F4** (enabling tech, 25 slots): [M24], [M30], [M42], [M48], [M49], [M52], [M56], [M57], [M58], [M59], [M60], [M61], [M62], [M63], [M64], [M65], [M66], [M67], [M68], [M69], [M70], [M71], [M72], [M73], [M74]
 - **F5** (validation models, 24 slots): [M17], [M23], [M26], [M30], [M40], [M41], [M42], [M45], [M47], [M49], [M50], [M51], [M54], [M55], [M70], [M75], [M76], [M77], [M78], [M79], [M80], [M81], [M82], [M83]
 - **F6** (prior systems, 25 slots): [M17], [M22], [M23], [M26], [M30], [M40], [M41], [M42], [M50], [M51], [M54], [M80], [M84], [M85], [M86], [M87], [M88], [M89], [M90], [M91], [M92], [M93], [M94], [M95], [M96]
 - **F7** (methods extraction, 20 slots): [M17], [M26], [M27], [M28], [M30], [M40], [M42], [M51], [M54], [M55], [M56], [M57], [M58], [M62], [M80], [M84], [M91], [M97], [M98], [M99]
