@@ -150,7 +150,7 @@ Reference labels are preserved from the current project source index to avoid re
 
 [2] Monsky, W. L., James, R. C., Krishnan, A. U., & Seslar, S. P. (2025). *Remote and Telerobotic Ultrasound Imaging.* Methodist DeBakey Cardiovascular Journal, 21(5), 60-70. https://doi.org/10.14797/mdcvj.1645
 
-[12] Bi, Y., Jiang, Z., Duelmer, F., Huang, D., & Navab, N. (2024). *Machine Learning in Robotic Ultrasound Imaging: Challenges and Perspectives.* arXiv:2401.02376. https://doi.org/10.48550/arXiv.2401.02376
+[12] Bi, Y., Jiang, Z., Duelmer, F., Huang, D., & Navab, N. (2024). *Machine Learning in Robotic Ultrasound Imaging: Challenges and Perspectives.* Annual Review of Control, Robotics, and Autonomous Systems, 7, 335-357. https://doi.org/10.1146/annurev-control-091523-100042
 
 **Primary peer-reviewed system and method sources**
 
@@ -172,7 +172,7 @@ Reference labels are preserved from the current project source index to avoid re
 
 **Preprints and accepted conference work requiring cautious use**
 
-[4] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* arXiv:2103.00718. https://arxiv.org/abs/2103.00718
+[4] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* In *2021 IEEE International Conference on Robotics and Automation (ICRA)*, 8302-8308. https://doi.org/10.1109/ICRA48506.2021.9561295
 
 [8] Cao, Z., Wu, Z., Wang, Y., Lin, P.-H., Zhang, L., Xie, Z., Zhao, H., & Ding, H. (2026). *Anatomical Prior-Driven Framework for Autonomous Robotic Cardiac Ultrasound Standard View Acquisition.* arXiv:2603.21134. Accepted for IEEE International Conference on Robotics and Automation (ICRA 2026). https://doi.org/10.48550/arXiv.2603.21134
 
@@ -180,11 +180,11 @@ Reference labels are preserved from the current project source index to avoid re
 
 These sources establish that a broader method space exists around closed-loop robotic TTE acquisition. They are listed for traceability and to avoid the appearance of dismissing prior method-space work. None of them should carry a primary scientific claim in this note. Detailed engagement with this method space belongs in the sibling methods note in `03_literature/04_methods_and_control/`.
 
-[13] Muratore, F. et al. *Robot Learning from Randomized Simulations: A Review.* arXiv preprint, 2021. https://arxiv.org/pdf/2111.00956
+[13] Muratore, F., Ramos, F., Turk, G., Yu, W., Gienger, M., & Peters, J. (2022). *Robot Learning From Randomized Simulations: A Review.* Frontiers in Robotics and AI, 9, 799893. https://doi.org/10.3389/frobt.2022.799893
 
 [14] Chen, L. et al. *Decision Transformer: Reinforcement Learning via Sequence Modeling.* NeurIPS Proceedings, 2021. https://proceedings.neurips.cc/paper/2021/hash/7f489f642a0ddb10272b5c31057f0663-Abstract.html
 
-[15] Chi, C. et al. *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion.* arXiv preprint, 2023. https://arxiv.org/abs/2303.04137
+[15] Chi, C., Xu, Z., Feng, S., Cousineau, E., Du, Y., Burchfiel, B., Tedrake, R., & Song, S. (2025). *Diffusion policy: Visuomotor policy learning via action diffusion.* The International Journal of Robotics Research, 44(10-11). https://doi.org/10.1177/02783649241273668
 
 [16] Brohan, A. et al. *RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control.* arXiv preprint, 2023. https://arxiv.org/abs/2307.15818
 

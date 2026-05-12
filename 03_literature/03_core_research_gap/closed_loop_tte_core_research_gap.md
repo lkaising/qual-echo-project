@@ -215,6 +215,6 @@ Reference labels are preserved from the current project source index for this no
 
 **Preprints and accepted preprint or conference records (cautious use)**
 
-[17] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* arXiv:2103.00718. https://doi.org/10.48550/arXiv.2103.00718
+[17] Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* In *2021 IEEE International Conference on Robotics and Automation (ICRA)*, 8302-8308. https://doi.org/10.1109/ICRA48506.2021.9561295
 
 [18] Cao, Z., Wu, Z., Wang, Y., Lin, P.-H., Zhang, L., Xie, Z., Zhao, H., & Ding, H. (2026). *Anatomical Prior-Driven Framework for Autonomous Robotic Cardiac Ultrasound Standard View Acquisition.* arXiv:2603.21134. Accepted for IEEE International Conference on Robotics and Automation (ICRA 2026). https://doi.org/10.48550/arXiv.2603.21134

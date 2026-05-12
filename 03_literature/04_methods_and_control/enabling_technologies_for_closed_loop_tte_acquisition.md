@@ -56,7 +56,7 @@ A key constraint for closed-loop TTE acquisition is the temporal alignment betwe
 
 Beyond classical visual servoing, several recent systems treat probe guidance as a learned policy problem. These systems are useful as illustrative examples of distinct method directions for acquisition control, not as required project commitments.
 
-EchoWorld trains a motion-aware world model on large-scale ultrasound data using masked anatomical-volume prediction, explicitly modeling the causal relationship between six-degree-of-freedom probe kinematics and subsequent visual changes [9]. By learning how specific probe adjustments alter acoustic shadowing and anatomical visibility, world models of this form may reduce the dependence of guidance policies on noisy raw demonstration trajectories. UltraStar approaches the demonstration-noise problem differently, abandoning sequential trajectory regression in favor of an anchor-based topological "Star Graph" that treats historical scanning keyframes as spatial references and enforces geometric constraints between the current view and learned anchors [10]. SonoSelect formulates ultrasound acquisition as active perception under a partially observable Markov decision process, fusing sequential 2D slices into a 3D spatial memory and selecting the next-best-view to maximize anatomical coverage and resolve occlusions [11]. DAISS introduces phase-aware imitation learning with a dynamic mask loss for bimanual ultrasound-guided interventions, shifting representational focus across phases of a procedure [12].
+EchoWorld trains a motion-aware world model on large-scale ultrasound data using masked anatomical-volume prediction, explicitly modeling the causal relationship between six-degree-of-freedom probe kinematics and subsequent visual changes [9]. By learning how specific probe adjustments alter acoustic shadowing and anatomical visibility, world models of this form may reduce the dependence of guidance policies on noisy raw demonstration trajectories. UltraStar approaches the demonstration-noise problem differently, abandoning sequential trajectory regression in favor of an anchor-based topological "Star Graph" that treats historical scanning keyframes as spatial references and enforces geometric constraints between the current view and learned anchors [10]. The withdrawn SonoSelect preprint frames ultrasound acquisition as active perception under a partially observable Markov decision process, but should be used only as cautious context [11]. DAISS introduces phase-aware imitation learning with a dynamic mask loss for bimanual ultrasound-guided interventions, shifting representational focus across phases of a procedure [12].
 
 Each of these systems demonstrates a distinct facet of acquisition control: causal motion modeling, geometry-grounded localization, active perception under uncertainty, and phase-aware policy structure. Style-transfer Sim2Real frameworks for robotic ultrasound image analysis show that synthetic-to-real adaptation is feasible for some perception subtasks [21]. Several of these systems remain at preprint or early conference acceptance stage, and their evidentiary weight should be calibrated accordingly.
 
@@ -225,9 +225,9 @@ References are numbered in first-use order through the body of the note. They ar
 
 [10] Wang, T., Jiang, H., Li, C., Wang, D., Tang, Y., Sun, Z., Deng, Y., Song, S., & Huang, G. (2026). *UltraStar: Semantic-Aware Star Graph Modeling for Echocardiography Navigation.* arXiv:2603.01461. https://doi.org/10.48550/arXiv.2603.01461
 
-[11] Zhang, Y., Hou, Y., Li, L., Qin, Z., Liu, Y., & Yao, Y. (2026). *SonoSelect: Efficient Ultrasound Perception via Active Probe Exploration.* arXiv:2604.05933. https://doi.org/10.48550/arXiv.2604.05933
+[11] Zhang, Y., Hou, Y., Li, L., Qin, Z., Liu, Y., & Yao, Y. (2026). *SonoSelect: Efficient Ultrasound Perception via Active Probe Exploration.* Withdrawn arXiv preprint: 2604.05933. https://doi.org/10.48550/arXiv.2604.05933
 
-[12] Li, K., Gao, J., & Wang, D. (2026). *DAISS: Phase-Aware Imitation Learning for Dual-Arm Robotic Ultrasound-Guided Interventions.* arXiv:2603.07663. Listed as accepted for ICLR 2026. https://doi.org/10.48550/arXiv.2603.07663
+[12] Li, F., Liu, P., Wang, S., Wang, N., Jiang, Z., Navab, N., & Bi, Y. (2026). *DAISS: Phase-Aware Imitation Learning for Dual-Arm Robotic Ultrasound-Guided Interventions.* arXiv:2603.07663. https://doi.org/10.48550/arXiv.2603.07663
 
 [13] Christensen, M., Vukadinovic, M., Yuan, N., & Ouyang, D. (2023). *Multimodal Foundation Models For Echocardiogram Interpretation.* arXiv:2308.15670. https://doi.org/10.48550/arXiv.2308.15670
 
@@ -241,9 +241,9 @@ References are numbered in first-use order through the body of the note. They ar
 
 [20] Wang, F., Zhou, P., Qi, J., Lyu, S., Navarro-Alarcon, D., & Guo, G. (2026). *Think Proprioceptively: Embodied Visual Reasoning for VLA Manipulation.* arXiv:2602.06575. https://doi.org/10.48550/arXiv.2602.06575
 
-[21] Li, J., Uddin, M. M. E., Howe, R. D. J., & Fan, R. E. (2023). *Style Transfer Enabled Sim2Real Framework for Efficient Learning of Robotic Ultrasound Image Analysis Using Simulated Data.* arXiv:2305.09169. https://doi.org/10.48550/arXiv.2305.09169
+[21] Li, J., Uddin, M. M. E., Howe, R. D. J., & Fan, R. E. (2023). *Style transfer-enabled Sim2Real framework for efficient learning of robotic transesophageal echocardiography using simulation.* Procedia Computer Science, 226, 99-105. https://doi.org/10.1016/j.procs.2023.10.642
 
-[23] Duelmer, F., Azampour, M. F., & Navab, N. (2025). *UltraRay: Full-Path Ray Tracing for Enhancing Realism in Ultrasound Simulation.* arXiv:2501.05828. Companion record at MICCAI 2025. https://doi.org/10.48550/arXiv.2501.05828
+[23] Duelmer, F., Azampour, M. F., Wysocki, M., & Navab, N. (2025). *UltraRay: Introducing Full-Path Ray Tracing in Physics-Based Ultrasound Simulation.* In *Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025*, Lecture Notes in Computer Science, 15961, 653-662. https://doi.org/10.1007/978-3-032-04937-7_62
 
 [24] Bertramo, N., Duguey, G., & Gopalakrishnan, V. (2025). *DiffUS: Differentiable Ultrasound Rendering from Volumetric Imaging.* arXiv:2508.06768. Accepted for MICCAI ASMUS 2025. https://doi.org/10.48550/arXiv.2508.06768
 

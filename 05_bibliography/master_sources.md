@@ -86,7 +86,7 @@ Tier is assigned per provenance entry, not globally.
 - [M62] `christensen2024visionlanguage` — Vision-language echo foundation model (Nat Med; arXiv companion recorded)
 - [M16] `constantinescu2018teleultrasonography` — Tele-ultrasonography developments review
 - [M15] `dewyer2021telehealth` — Cardiac telehealth Uganda LMIC
-- [M71] `duelmer2025ultraray` — UltraRay ray tracing US simulation (MICCAI 2025)
+- [M71] `duelmer2025ultraray` — UltraRay full-path ray tracing US simulation (MICCAI 2025)
 - [M8]  `evans2009musculoskeletal` — WRMSDs among sonographers and vascular techs
 - [M76] `fang2017forceassisted` — Force-assisted US dual force + admittance control
 - [M39] `finocchi2017corobotic` — Co-robotic US cooperative force control (SPIE 2017)
@@ -103,9 +103,9 @@ Tier is assigned per provenance entry, not globally.
 - [M63] `kim2025echofm` — EchoFM foundation model for echo analysis
 - [M12] `labs2023assessment` — Automated TTE image quality assessment via DNN
 - [M30] `laurent2025echorobot` — Echo-Robot semi-autonomous cardiac US acquisition
-- [M69] `li-j2023style` — Style transfer Sim2Real for robotic US image analysis
+- [M69] `li-j2023style` — Style transfer Sim2Real for robotic TEE simulation
 - [M25] `li-k2021navigation` — DRL probe navigation to standard scan planes
-- [M61] `li-k2026daiss` — DAISS phase-aware imitation for dual-arm US-guided interventions
+- [M61] `li-f2026daiss` — DAISS phase-aware imitation for dual-arm US-guided interventions
 - [M55] `li-x2025quality` — Automatic real-time echo quality scoring (LVEF)
 - [M27] `lin2025standardization` — Autonomous robotic US scanning for standardization/reproducibility
 - [M1]  `lowry2022echocardiography` — Echocardiography (Medicine clinical review)
@@ -157,7 +157,7 @@ Tier is assigned per provenance entry, not globally.
 - [M58] `yue2025echoworld` — EchoWorld motion-aware world models for echo probe guidance (CVPR 2025)
 - [M98] `zakeri2026visualservoing` — Deep RL-based US visual servoing for autonomous robotic echo
 - [M9]  `zangiabadi2024musculoskeletal` — MSDs among sonographers systematic review
-- [M60] `zhang2026sonoselect` — SonoSelect efficient US perception via active probe exploration
+- [M60] `zhang2026sonoselect` — SonoSelect efficient US perception via active probe exploration (withdrawn)
 
 ---
 
@@ -389,6 +389,23 @@ Narang, A., Bae, R., Hong, H., Thomas, Y., Surette, S., Cadieu, C., Chaudhry, A.
 
 ---
 
+#### `li-k2021navigation` — [M25]
+
+**Citation:**
+Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* In *2021 IEEE International Conference on Robotics and Automation (ICRA)*, 8302-8308.
+
+**Identifiers:** DOI: 10.1109/ICRA48506.2021.9561295; arXiv: 2103.00718
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- F2 [4] — tier: supporting
+- F3b [17] — tier: supporting
+
+**Notes:** ICRA 2021 conference paper; Li-K citekey distinguishes this entry from Li-X and Li-J entries.
+
+---
+
 #### `jiang-h2025carotid` — [M26]
 
 **Citation:**
@@ -509,6 +526,22 @@ Chen, L. et al. *Decision Transformer: Reinforcement Learning via Sequence Model
 - F2 [14] — tier: background
 
 **Notes:** NeurIPS 2021 conference proceedings. Background-tier cite per F2's source map (method-space context only).
+
+---
+
+#### `chi2023diffusion` — [M36]
+
+**Citation:**
+Chi, C., Xu, Z., Feng, S., Cousineau, E., Du, Y., Burchfiel, B., Tedrake, R., & Song, S. (2025). *Diffusion policy: Visuomotor policy learning via action diffusion.* The International Journal of Robotics Research, 44(10-11).
+
+**Identifiers:** DOI: 10.1177/02783649241273668; arXiv: 2303.04137
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- F2 [15] — tier: background
+
+**Notes:** Extended journal version of the original RSS 2023 paper; background-tier cite per F2.
 
 ---
 
@@ -771,6 +804,38 @@ Kim, S., Jin, P., Song, S., Chen, C., Li, Y., Ren, H., Li, X., Liu, T., & Li, Q.
 
 **Cited in:**
 - F4 [15] — tier: primary
+
+---
+
+#### `li-j2023style` — [M69]
+
+**Citation:**
+Li, J., Uddin, M. M. E., Howe, R. D. J., & Fan, R. E. (2023). *Style transfer-enabled Sim2Real framework for efficient learning of robotic transesophageal echocardiography using simulation.* Procedia Computer Science, 226, 99-105.
+
+**Identifiers:** DOI: 10.1016/j.procs.2023.10.642; arXiv: 2305.09169
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- F4 [21] — tier: supporting
+
+**Notes:** Published proceedings article; Li-J citekey distinguishes this entry from Li-K and Li-X.
+
+---
+
+#### `duelmer2025ultraray` — [M71]
+
+**Citation:**
+Duelmer, F., Azampour, M. F., Wysocki, M., & Navab, N. (2025). *UltraRay: Introducing Full-Path Ray Tracing in Physics-Based Ultrasound Simulation.* In *Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025*, Lecture Notes in Computer Science, 15961, 653-662.
+
+**Identifiers:** DOI: 10.1007/978-3-032-04937-7_62; arXiv: 2501.05828
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- F4 [23] — tier: supporting
+
+**Notes:** MICCAI 2025 conference paper; validation detail is limited.
 
 ---
 
@@ -1219,6 +1284,34 @@ Monsky, W. L., James, R. C., Krishnan, A. U., & Seslar, S. P. (2025). *Remote an
 
 ---
 
+#### `bi2024machine` — [M33]
+
+**Citation:**
+Bi, Y., Jiang, Z., Duelmer, F., Huang, D., & Navab, N. (2024). *Machine Learning in Robotic Ultrasound Imaging: Challenges and Perspectives.* Annual Review of Control, Robotics, and Autonomous Systems, 7, 335-357.
+
+**Identifiers:** DOI: 10.1146/annurev-control-091523-100042; arXiv: 2401.02376
+
+**Type:** peer-reviewed-review
+
+**Cited in:**
+- F2 [12] — tier: supporting
+
+---
+
+#### `muratore2021robot` — [M34]
+
+**Citation:**
+Muratore, F., Ramos, F., Turk, G., Yu, W., Gienger, M., & Peters, J. (2022). *Robot Learning From Randomized Simulations: A Review.* Frontiers in Robotics and AI, 9, 799893.
+
+**Identifiers:** DOI: 10.3389/frobt.2022.799893; arXiv: 2111.00956
+
+**Type:** peer-reviewed-review
+
+**Cited in:**
+- F2 [13] — tier: background
+
+---
+
 #### `munir2025survey` — [M48]
 
 **Citation:**
@@ -1303,23 +1396,6 @@ Illi, J., Bernhard, B., Nguyen, C., Pilgrim, T., Praz, F., Gloeckler, M., Windec
 
 ### Type: preprint
 
-#### `li-k2021navigation` — [M25]
-
-**Citation:**
-Li, K., Wang, J., Xu, Y., Qin, H., Liu, D., Liu, L., & Meng, M. Q.-H. (2021). *Autonomous Navigation of an Ultrasound Probe Towards Standard Scan Planes with Deep Reinforcement Learning.* arXiv:2103.00718.
-
-**Identifiers:** DOI: 10.48550/arXiv.2103.00718; arXiv: 2103.00718
-
-**Type:** preprint
-
-**Cited in:**
-- F2 [4] — tier: supporting
-- F3b [17] — tier: supporting
-
-**Notes:** Li-K citekey distinguishes this entry from Li-X and Li-J entries.
-
----
-
 #### `cao2026anatomical` — [M29]
 
 **Citation:**
@@ -1334,48 +1410,6 @@ Cao, Z., Wu, Z., Wang, Y., Lin, P.-H., Zhang, L., Xie, Z., Zhao, H., & Ding, H. 
 - F3b [18] — tier: supporting
 
 **Notes:** Accepted at ICRA 2026; treat as preprint until a published proceedings DOI is available.
-
----
-
-#### `bi2024machine` — [M33]
-
-**Citation:**
-Bi, Y., Jiang, Z., Duelmer, F., Huang, D., & Navab, N. (2024). *Machine Learning in Robotic Ultrasound Imaging: Challenges and Perspectives.* arXiv:2401.02376.
-
-**Identifiers:** DOI: 10.48550/arXiv.2401.02376; arXiv: 2401.02376
-
-**Type:** preprint
-
-**Cited in:**
-- F2 [12] — tier: supporting
-
----
-
-#### `muratore2021robot` — [M34]
-
-**Citation:**
-Muratore, F. et al. *Robot Learning from Randomized Simulations: A Review.* arXiv preprint, 2021.
-
-**Identifiers:** arXiv: 2111.00956
-
-**Type:** preprint
-
-**Cited in:**
-- F2 [13] — tier: background
-
----
-
-#### `chi2023diffusion` — [M36]
-
-**Citation:**
-Chi, C. et al. *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion.* arXiv preprint, 2023.
-
-**Identifiers:** arXiv: 2303.04137
-
-**Type:** preprint
-
-**Cited in:**
-- F2 [15] — tier: background
 
 ---
 
@@ -1437,12 +1471,14 @@ Zhang, Y., Hou, Y., Li, L., Qin, Z., Liu, Y., & Yao, Y. (2026). *SonoSelect: Eff
 **Cited in:**
 - F4 [11] — tier: supporting
 
+**Notes:** arXiv record was withdrawn due to incorrect institutional affiliation information; use cautiously or replace before relying on it.
+
 ---
 
-#### `li-k2026daiss` — [M61]
+#### `li-f2026daiss` — [M61]
 
 **Citation:**
-Li, K., Gao, J., & Wang, D. (2026). *DAISS: Phase-Aware Imitation Learning for Dual-Arm Robotic Ultrasound-Guided Interventions.* arXiv:2603.07663. Listed as accepted for ICLR 2026.
+Li, F., Liu, P., Wang, S., Wang, N., Jiang, Z., Navab, N., & Bi, Y. (2026). *DAISS: Phase-Aware Imitation Learning for Dual-Arm Robotic Ultrasound-Guided Interventions.* arXiv:2603.07663.
 
 **Identifiers:** DOI: 10.48550/arXiv.2603.07663; arXiv: 2603.07663
 
@@ -1451,7 +1487,7 @@ Li, K., Gao, J., & Wang, D. (2026). *DAISS: Phase-Aware Imitation Learning for D
 **Cited in:**
 - F4 [12] — tier: supporting
 
-**Notes:** Accepted at ICLR 2026; treat as preprint until a published proceedings DOI is available.
+**Notes:** ArXiv preprint; earlier ICLR-acceptance note was not confirmed in the targeted metadata check.
 
 ---
 
@@ -1528,38 +1564,6 @@ Wang, F., Zhou, P., Qi, J., Lyu, S., Navarro-Alarcon, D., & Guo, G. (2026). *Thi
 - F4 [20] — tier: supporting
 
 **Notes:** Wang-F citekey distinguishes this entry from Wang-T.
-
----
-
-#### `li-j2023style` — [M69]
-
-**Citation:**
-Li, J., Uddin, M. M. E., Howe, R. D. J., & Fan, R. E. (2023). *Style Transfer Enabled Sim2Real Framework for Efficient Learning of Robotic Ultrasound Image Analysis Using Simulated Data.* arXiv:2305.09169.
-
-**Identifiers:** DOI: 10.48550/arXiv.2305.09169; arXiv: 2305.09169
-
-**Type:** preprint
-
-**Cited in:**
-- F4 [21] — tier: supporting
-
-**Notes:** Li-J citekey distinguishes this entry from Li-K and Li-X.
-
----
-
-#### `duelmer2025ultraray` — [M71]
-
-**Citation:**
-Duelmer, F., Azampour, M. F., & Navab, N. (2025). *UltraRay: Full-Path Ray Tracing for Enhancing Realism in Ultrasound Simulation.* arXiv:2501.05828. Companion record at MICCAI 2025.
-
-**Identifiers:** DOI: 10.48550/arXiv.2501.05828; arXiv: 2501.05828
-
-**Type:** preprint
-
-**Cited in:**
-- F4 [23] — tier: supporting
-
-**Notes:** MICCAI 2025 companion record; arXiv identifier retained.
 
 ---
 
