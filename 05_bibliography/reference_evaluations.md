@@ -114,3 +114,130 @@
 | M98 | zakeri2026visualservoing | Robotic echo visual servoing | Direct project anchor | 5 | 3 | 4 | 12 | DRL visual servoing |
 | M99 | alquwaynim2026fusion | Robotic multi-apical fusion echo | Direct project anchor | 4 | 3 | 4 | 11 | Robotic-assisted echo system |
 
+## Category Tables
+
+Rows below are ranked within each category by `total` descending, then `relevance`, `reuse`, `source_strength`, and `M#`.
+
+### Direct project anchor
+
+| M# | citekey | relevance | reuse | source_strength | total |
+|---|---|---:|---:|---:|---:|
+| M30 | laurent2025echorobot | 5 | 5 | 4 | 14 |
+| M40 | shida2023parasternal | 5 | 5 | 4 | 14 |
+| M42 | tang2024posture | 5 | 5 | 4 | 14 |
+| M41 | soemantoro2023aipowered | 5 | 4 | 4 | 13 |
+| M84 | shida2025navigation | 5 | 4 | 4 | 13 |
+| M97 | an2026posture | 5 | 3 | 4 | 12 |
+| M98 | zakeri2026visualservoing | 5 | 3 | 4 | 12 |
+| M80 | solvin2023teleoperated | 4 | 4 | 4 | 12 |
+| M43 | hao2025physician | 4 | 3 | 4 | 11 |
+| M94 | shida2023posture | 4 | 3 | 4 | 11 |
+| M99 | alquwaynim2026fusion | 4 | 3 | 4 | 11 |
+| M85 | arbeille2014teleoperated | 3 | 3 | 4 | 10 |
+| M47 | windram2025proofofconcept | 4 | 3 | 2 | 9 |
+| M81 | windram2026pilot | 4 | 3 | 2 | 9 |
+| M29 | cao2026anatomical | 4 | 2 | 3 | 9 |
+| M46 | hao2024visual | 3 | 2 | 3 | 8 |
+
+### Supporting technical method
+
+| M# | citekey | relevance | reuse | source_strength | total |
+|---|---|---:|---:|---:|---:|
+| M17 | sabo2023guidance | 5 | 5 | 4 | 14 |
+| M51 | akbari2021force | 5 | 5 | 4 | 14 |
+| M26 | jiang-h2025carotid | 4 | 5 | 5 | 14 |
+| M54 | su2024thyroid | 4 | 5 | 5 | 14 |
+| M55 | li-x2025quality | 5 | 4 | 4 | 13 |
+| M50 | hennersperger2017mribased | 4 | 4 | 5 | 13 |
+| M58 | yue2025echoworld | 4 | 4 | 5 | 13 |
+| M28 | bi2026intercostal | 4 | 4 | 4 | 12 |
+| M91 | ning2021forcecontrol | 4 | 4 | 4 | 12 |
+| M22 | narang2021utility | 4 | 3 | 5 | 12 |
+| M31 | madani2018classification | 4 | 3 | 5 | 12 |
+| M88 | chatelain2017confidencedriven | 4 | 3 | 5 | 12 |
+| M95 | moravi2023guidance | 4 | 3 | 5 | 12 |
+| M27 | lin2025standardization | 4 | 4 | 3 | 11 |
+| M76 | fang2017forceassisted | 4 | 3 | 4 | 11 |
+| M87 | chatelain2015visualservoing | 4 | 3 | 4 | 11 |
+| M89 | jiang-z2020normal | 4 | 3 | 4 | 11 |
+| M92 | virga2016forcecompliant | 4 | 3 | 4 | 11 |
+| M96 | jiang-h2024cardiaccopilot | 4 | 3 | 4 | 11 |
+| M12 | labs2023assessment | 4 | 3 | 3 | 10 |
+| M25 | li-k2021navigation | 4 | 2 | 4 | 10 |
+| M52 | ning2021autonomic | 4 | 2 | 4 | 10 |
+| M53 | ning2023vascular | 3 | 3 | 4 | 10 |
+| M86 | sharifi2017teleechography | 3 | 3 | 4 | 10 |
+| M90 | welleweerd2020breast | 3 | 3 | 4 | 10 |
+| M93 | huang2021imitation | 3 | 3 | 4 | 10 |
+| M59 | wang-t2026ultrastar | 4 | 2 | 2 | 8 |
+| M39 | finocchi2017corobotic | 3 | 2 | 3 | 8 |
+| M61 | li-f2026daiss | 3 | 2 | 2 | 7 |
+| M60 | zhang2026sonoselect | 2 | 2 | 1 | 5 |
+
+### Validation / phantom / simulation
+
+| M# | citekey | relevance | reuse | source_strength | total |
+|---|---|---:|---:|---:|---:|
+| M77 | smith1994improvedphantom | 5 | 3 | 4 | 12 |
+| M78 | bolwin2018thorax | 4 | 3 | 4 | 11 |
+| M70 | solanocordero2025bmode | 4 | 3 | 3 | 10 |
+| M71 | duelmer2025ultraray | 4 | 2 | 4 | 10 |
+| M75 | amadou2024simulation | 4 | 2 | 4 | 10 |
+| M79 | smith1989anthropomorphic | 4 | 2 | 4 | 10 |
+| M82 | ulrich2021probecontact | 4 | 2 | 4 | 10 |
+| M83 | illi2022translating | 3 | 1 | 5 | 9 |
+| M69 | li-j2023style | 3 | 2 | 3 | 8 |
+| M72 | bertramo2025diffus | 3 | 2 | 2 | 7 |
+| M73 | urrea2026sparse | 2 | 2 | 2 | 6 |
+
+### Clinical / significance
+
+| M# | citekey | relevance | reuse | source_strength | total |
+|---|---|---:|---:|---:|---:|
+| M9 | zangiabadi2024musculoskeletal | 5 | 3 | 5 | 13 |
+| M13 | picard2011ase | 5 | 3 | 5 | 13 |
+| M45 | robinson2020practical | 5 | 3 | 5 | 13 |
+| M6 | won2024soundalarm | 5 | 3 | 4 | 12 |
+| M44 | wharton2015minimum | 5 | 2 | 5 | 12 |
+| M4 | asrt2023staffing | 4 | 3 | 4 | 11 |
+| M5 | asrt2025staffing | 4 | 3 | 4 | 11 |
+| M7 | walsh2024burnout | 4 | 3 | 4 | 11 |
+| M8 | evans2009musculoskeletal | 4 | 3 | 4 | 11 |
+| M11 | alsaikhan2024prevalence | 4 | 3 | 4 | 11 |
+| M19 | bremer2016credentialing | 4 | 3 | 4 | 11 |
+| M21 | okrah2011echocardiogram | 4 | 3 | 4 | 11 |
+| M2 | bls2024diagnostic | 4 | 2 | 5 | 11 |
+| M14 | rouse2018pediatric | 3 | 3 | 4 | 10 |
+| M15 | dewyer2021telehealth | 3 | 3 | 4 | 10 |
+| M3 | bls2024cardiovascular | 3 | 2 | 5 | 10 |
+| M20 | aneja2011cardiologist | 3 | 2 | 5 | 10 |
+| M1 | lowry2022echocardiography | 3 | 2 | 4 | 9 |
+| M10 | bagley2024exploring | 3 | 2 | 3 | 8 |
+| M18 | tran2024burnout | 3 | 2 | 3 | 8 |
+
+### Field landscape / background
+
+| M# | citekey | relevance | reuse | source_strength | total |
+|---|---|---:|---:|---:|---:|
+| M23 | jiang-z2023robotic | 5 | 4 | 5 | 14 |
+| M56 | han2026recognition | 5 | 4 | 4 | 13 |
+| M49 | qin2026review | 4 | 4 | 4 | 12 |
+| M62 | christensen2024visionlanguage | 3 | 4 | 5 | 12 |
+| M48 | munir2025survey | 4 | 3 | 4 | 11 |
+| M33 | bi2024machine | 4 | 2 | 5 | 11 |
+| M24 | monsky2025telerobotic | 3 | 3 | 4 | 10 |
+| M63 | kim2025echofm | 3 | 2 | 5 | 10 |
+| M57 | munim2026echojepa | 3 | 4 | 2 | 9 |
+| M32 | ouyang2020videobased | 2 | 2 | 5 | 9 |
+| M16 | constantinescu2018teleultrasonography | 3 | 2 | 3 | 8 |
+| M35 | chen2021decision | 2 | 1 | 5 | 8 |
+| M36 | chi2023diffusion | 2 | 1 | 5 | 8 |
+| M34 | muratore2021robot | 2 | 1 | 4 | 7 |
+| M64 | osullivan2026marcus | 2 | 2 | 2 | 6 |
+| M65 | sapkota2025visionlanguageaction | 2 | 2 | 2 | 6 |
+| M37 | brohan2023rt2 | 2 | 1 | 2 | 5 |
+| M66 | bjorck2025gr00t | 1 | 2 | 2 | 5 |
+| M67 | xiang2025parallels | 1 | 2 | 2 | 5 |
+| M68 | wang-f2026proprioceptively | 1 | 2 | 2 | 5 |
+| M38 | nvidia-isaacsim | 1 | 1 | 1 | 3 |
+| M74 | nvidia-isaachealthcare | 1 | 1 | 1 | 3 |
