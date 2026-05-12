@@ -283,8 +283,7 @@ Reference management for the qualifying-exam project. Holds the project's author
 ### What belongs here
 - `master_sources.md` — the deduplicated single source of truth for every cited work. Each entry carries stable handles (`[Mxx]` and citekey), a `type` value, a `tier` per provenance, and full bibliographic detail with a multi-ID block (DOI, arXiv, PMID, URL). Every literature note in `03_literature/` defers to this file for canonical metadata.
 - `citation_todo.md` — active citation cleanup tasks and proposal-facing citation decisions only.
-- `annotated_bibliography.md` — sidelined for now per `05_bibliography/master_citation_system_comprehensive_plan.md` §2; revisit when a source-centric annotation format is defined (see the Optional section of `citation_todo.md`).
-- `master_citation_system_comprehensive_plan.md` — the design document that governs how `master_sources.md` is built, indexed, and maintained.
+- `annotated_bibliography.md` — currently sidelined for now.
 
 ### Why this folder matters
 Separating **citation control** from **knowledge gathering** keeps both activities cleaner. The master list also decouples canonical metadata from per-note display, so future re-ordering, renumbering, or splitting of literature notes does not invalidate citations elsewhere in the project.
