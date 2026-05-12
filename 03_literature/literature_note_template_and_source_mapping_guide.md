@@ -23,7 +23,7 @@ If you need more detail at any step, consult the corresponding section below:
 - For section-by-section writing guidance, see Section 3.
 - For citation rules and source-map standards, see Section 4.
 - For project-specific allowed and forbidden language, see Section 5.
-- For the differences between landscape, core-gap, methods, validation, competitor, and significance notes, see Section 6.
+- For the differences between landscape, core-gap, methods, validation, competitor, significance, methods-extraction, and hardware-architecture notes, see Section 6.
 - For file naming and folder placement, see Section 7.
 - For length and scope expectations, see Section 8.
 - For the optional development-notes section and when to remove it, see Section 9.
@@ -369,6 +369,8 @@ When a draft uses any phrase from the second list, the phrase must be revised. W
 
 The literature folder will contain notes of several distinct types. The template in Section 2 applies to all of them, but the emphasis and risk profile differ. The note types below align with the subfolder structure in `qual_project_navigation_guide.md`.
 
+Types A through F are framing notes: they position the project against the literature by establishing field landscape, identifying gaps, surveying method classes, mapping validation stages, comparing prior systems, and motivating significance. Types G and H are extraction notes: they mine specific methodological or hardware detail from a curated pool of prior systems for direct use in proposal design. Framing notes and extraction notes have different drift modes. Framing notes risk surveying too broadly. Extraction notes risk inconsistent depth across entries or pool inflation without Aim accountability.
+
 ### Type A. Landscape and field-mapping notes
 
 **Folder:** `03_literature/02_current_field/`. Notes that span multiple subfolders may live at the top level of `03_literature/`.
@@ -441,6 +443,30 @@ The literature folder will contain notes of several distinct types. The template
 
 **Useful source-map structure:** group sources by significance dimension (workforce shortage, geographic access, operator dependence and inter-operator variability, sonographer ergonomic injury, demand for echocardiography).
 
+### Type G. Methods-extraction notes
+
+**Folder:** `03_literature/07_methods_extraction/`.
+
+**Main job:** extract reproducible methodological detail from a curated pool of prior systems, including endpoint definitions, measurement procedures, instrumentation choices, statistical analysis, replication structure, supervision protocols, and safety procedures. These notes are not field surveys or competitive positioning. They are engineering reference notes that feed directly into Aim methodology design.
+
+**Sections to emphasize:** Section 3 (what the literature establishes about how prior systems were measured and evaluated), Section 6 (claim guardrails, especially against overgeneralizing single-system methods to the project), Section 7 (implications for specific Aims and methodology subsections).
+
+**Common drift to avoid:** turning the note into a generic methods review, listing every paper that touches the topic, and letting extraction depth vary across systems without an explicit rubric.
+
+**Useful source-map structure:** one row per extracted system, with columns for autonomy class, anatomy or clinical focus, endpoint definition, measurement procedure, statistical analysis, validation stage, and which Aim the extraction feeds. Use the same rubric across all full-extraction entries.
+
+### Type H. Hardware-and-architecture notes
+
+**Folder:** `03_literature/08_hardware_and_system_architecture/`.
+
+**Main job:** extract per-system hardware and system-architecture detail from a curated pool of prior systems, including robotic platform, force and torque sensing, ultrasound system interface, real-time control stack, inference compute, time synchronization, and safety architecture. These notes are engineering reference notes that feed the proposal's system-design and architecture-matrix sections.
+
+**Sections to emphasize:** Section 3 (what the literature establishes about hardware-stack choices and trade-offs), Section 6 (claim guardrails, especially against treating specific platforms or products as required project architecture), Section 7 (implications for system-design choices in Aim 2 and Aim 3).
+
+**Common drift to avoid:** framing specific products or platforms as project commitments, conflating prototype-grade hardware with deployment-grade hardware, and missing the autonomy class or validation setting that constrains how each prior system's hardware was used.
+
+**Useful source-map structure:** one row per extracted system, with columns matching the architecture-matrix schema (robotic platform, F/T sensing, US system interface, control stack, inference compute, time synchronization, safety architecture).
+
 ---
 
 ## 7. File Naming and Placement Conventions
@@ -469,8 +495,12 @@ Place the note in the `03_literature/` subfolder that matches its primary role:
 - `04_methods_and_control/` for methods and control notes (Type C).
 - `05_validation_models/` for validation and model-system notes (Type D).
 - `06_competitors_and_prior_systems/` for competitor and prior-system notes (Type E).
+- `07_methods_extraction/` for methods-extraction notes (Type G).
+- `08_hardware_and_system_architecture/` for hardware-and-architecture notes (Type H).
 
 If a note's primary role spans multiple subfolders, place it in the subfolder that matches its dominant role and reference the related notes from Section 7 of the file.
+
+`99_archive/` is not a primary note folder. It holds development-note relocations from Section 10 audits (per Section 9). A note's primary folder should never be `99_archive/`.
 
 **One file, one role.** A literature note should have one primary project role. If a draft is trying to be both a landscape note and a methods note, split it into two files and let each cover one role properly.
 
