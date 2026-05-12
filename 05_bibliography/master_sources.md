@@ -1506,7 +1506,7 @@ Urrea, S., Basarab, A., Liebgott, H., & Arguello, H. (2026). *End-to-end optimiz
 #### `windram2025proofofconcept` — [M47]
 
 **Citation:**
-Windram, J., Ahmed, A., Becher, H., Foster, B., Noega, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal – Cardiovascular Imaging, 26(Supplement_1), jeae333.014.
+Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal – Cardiovascular Imaging, 26(Supplement_1), jeae333.014.
 
 **Identifiers:** DOI: 10.1093/ehjci/jeae333.014
 
@@ -1533,7 +1533,7 @@ Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger
 **Cited in:**
 - F5 [17] — tier: primary
 
-**Notes:** Conference abstract; use cautiously. Author spelling remains an active citation-todo item.
+**Notes:** Conference abstract; use cautiously and do not present as mature validation evidence.
 
 ---
 

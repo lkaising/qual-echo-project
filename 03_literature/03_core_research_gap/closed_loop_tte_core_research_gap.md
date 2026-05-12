@@ -211,7 +211,7 @@ Reference labels are preserved from the current project source index for this no
 
 **Conference abstracts and proceedings (cautious use)**
 
-[11] Windram, J., Ahmed, A., Becher, H., Foster, B., Noega, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal - Cardiovascular Imaging, 26(Supplement_1), jeae333.014. Conference abstract. https://doi.org/10.1093/ehjci/jeae333.014
+[11] Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal - Cardiovascular Imaging, 26(Supplement_1), jeae333.014. Conference abstract. https://doi.org/10.1093/ehjci/jeae333.014
 
 **Preprints and accepted preprint or conference records (cautious use)**
 

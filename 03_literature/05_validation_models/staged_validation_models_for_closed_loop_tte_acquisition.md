@@ -235,7 +235,7 @@ Reference labels are preserved from the current project source index to avoid re
 
 These items are conference abstracts, not full peer-reviewed validation studies. They are retained because they provide the most directly relevant available cardiac robotic-acquisition human-stage observations, but they should be cited explicitly as conference abstracts in any committee-facing material and should not be presented as mature validation evidence.
 
-[16] Windram, J., Ahmed, A., Becher, H., Foster, B., Noega, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal – Cardiovascular Imaging, 26(Supplement 1), jeae333.014. *[Conference abstract.]* https://doi.org/10.1093/ehjci/jeae333.014
+[16] Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal – Cardiovascular Imaging, 26(Supplement 1), jeae333.014. *[Conference abstract.]* https://doi.org/10.1093/ehjci/jeae333.014
 
 [17] Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2026). *Robotic assisted echocardiography, a pilot clinical validation study.* European Heart Journal – Cardiovascular Imaging, 27(Supplement 1), jeaf367.005. *[Conference abstract.]* https://doi.org/10.1093/ehjci/jeaf367.005
 

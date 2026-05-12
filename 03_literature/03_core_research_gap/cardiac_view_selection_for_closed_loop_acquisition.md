@@ -101,4 +101,4 @@ References are numbered in first-use order through the body of the note. They ar
 
 **Background-only sources (not used to support primary scientific claims)**
 
-[9] Windram, J., Ahmed, A., Becher, H., Foster, B., Noega, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal - Cardiovascular Imaging, 26(Supplement_1), jeae333.014. https://doi.org/10.1093/ehjci/jeae333.014
+[9] Windram, J., Ahmed, A., Becher, H., Foster, B., Noga, M., Almajed, N., Boulanger, P., & Punithakumar, K. (2025). *Robotic acquisition of echocardiographic images, a proof of concept and safety study.* European Heart Journal - Cardiovascular Imaging, 26(Supplement_1), jeae333.014. https://doi.org/10.1093/ehjci/jeae333.014

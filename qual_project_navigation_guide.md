@@ -260,17 +260,16 @@ This folder contains the written and visual materials developed for the qualifyi
 ## `05_bibliography/`
 
 ### Purpose
-Contains citation management and source-tracking files.
+Reference management for the qualifying-exam project. Holds the project's authoritative bibliography, the active cleanup state for it, and the placeholder for any future source-centric annotations.
 
 ### What belongs here
-- Master bibliography files.
-- Annotated bibliography notes.
-- Citation tracking sheets.
-- Lists of missing references.
-- Claim-to-citation mapping files.
+- `master_sources.md` — the deduplicated single source of truth for every cited work. Each entry carries stable handles (`[Mxx]` and citekey), a `type` value, a `tier` per provenance, and full bibliographic detail with a multi-ID block (DOI, arXiv, PMID, URL). Every literature note in `03_literature/` defers to this file for canonical metadata.
+- `citation_todo.md` — active citation cleanup tasks and proposal-facing citation decisions only.
+- `annotated_bibliography.md` — sidelined for now per `05_bibliography/master_citation_system_comprehensive_plan.md` §2; revisit when a source-centric annotation format is defined (see the Optional section of `citation_todo.md`).
+- `master_citation_system_comprehensive_plan.md` — the design document that governs how `master_sources.md` is built, indexed, and maintained.
 
 ### Why this folder matters
-Separating **citation control** from **knowledge gathering** keeps both activities cleaner.
+Separating **citation control** from **knowledge gathering** keeps both activities cleaner. The master list also decouples canonical metadata from per-note display, so future re-ordering, renumbering, or splitting of literature notes does not invalidate citations elsewhere in the project.
 
 ---
 
