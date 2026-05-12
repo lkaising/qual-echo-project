@@ -2,8 +2,8 @@
 
 Single source of truth for every unique citation used anywhere in this qualifying-exam project.
 
-**Current corpus:** 96 unique works across 144 local citation slots in the seven literature files under `03_literature/`.
-**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M96]` support proposal drafting.
+**Current corpus:** 99 unique works across 184 local citation slots in the nine literature files under `03_literature/`.
+**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M99]` support proposal drafting.
 
 Active unresolved tasks should live in `citation_todo.md`.
 
@@ -24,7 +24,7 @@ Active unresolved tasks should live in `citation_todo.md`.
 ### Stable handles
 
 - **Citekey:** `firstauthorYearWord`, all lowercase. Hyphenated first-initial disambiguators are used only when needed for duplicate last names, e.g., `jiang-z` vs. `jiang-h`.
-- **Master number:** `[M1]` through `[M96]`. Numbers are stable identity handles only; they do not imply topic, importance, or citation order.
+- **Master number:** `[M1]` through `[M99]`. Numbers are stable identity handles only; they do not imply topic, importance, or citation order.
 
 ### `type` values
 
@@ -52,14 +52,18 @@ Tier is assigned per provenance entry, not globally.
 - **F4** = `03_literature/04_methods_and_control/enabling_technologies_for_closed_loop_tte_acquisition.md`
 - **F5** = `03_literature/05_validation_models/staged_validation_models_for_closed_loop_tte_acquisition.md`
 - **F6** = `03_literature/06_competitors_and_prior_systems/prior_systems_and_comparator_positioning_for_closed_loop_tte.md`
+- **F7** = `03_literature/07_methods_extraction/methods_corpus.md`
+- **F8** = `03_literature/08_hardware_and_system_architecture/architecture_corpus.md`
 
 ---
 
 ## 2. Index 1 — by citekey (alphabetical)
 
 - [M51] `akbari2021force` — Robotic ultrasound scanning with real-time image-based force adjustment
+- [M99] `alquwaynim2026fusion` — Robotic-arm assisted multi-apical 3-D fusion echo for LV assessment
 - [M11] `alsaikhan2024prevalence` — MSK pain prevalence among cardiac sonographers (Saudi Arabia)
 - [M75] `amadou2024simulation` — Cardiac ultrasound simulation for autonomous navigation
+- [M97] `an2026posture` — Automatic robotic echo: patient posture ID + respiratory compensation (DL)
 - [M20] `aneja2011cardiologist` — US cardiologist workforce, geographic maldistribution
 - [M85] `arbeille2014teleoperated` — Tele-operated echocardiography over internet
 - [M4]  `asrt2023staffing` — ASRT Radiologic Sciences Workplace and Staffing Survey 2023
@@ -151,6 +155,7 @@ Tier is assigned per provenance entry, not globally.
 - [M6]  `won2024soundalarm` — Sound the Alarm: Sonographer Shortage
 - [M67] `xiang2025parallels` — Parallels between VLA post-training and human motor learning
 - [M58] `yue2025echoworld` — EchoWorld motion-aware world models for echo probe guidance (CVPR 2025)
+- [M98] `zakeri2026visualservoing` — Deep RL-based US visual servoing for autonomous robotic echo
 - [M9]  `zangiabadi2024musculoskeletal` — MSDs among sonographers systematic review
 - [M60] `zhang2026sonoselect` — SonoSelect efficient US perception via active probe exploration
 
@@ -167,6 +172,8 @@ Master numbers cited in each literature note (unique, sorted ascending). File-sh
 - **F4** (enabling tech, 26 slots → 25 unique M's; two local slots map to [M62]): [M24], [M30], [M42], [M48], [M49], [M52], [M56], [M57], [M58], [M59], [M60], [M61], [M62], [M63], [M64], [M65], [M66], [M67], [M68], [M69], [M70], [M71], [M72], [M73], [M74]
 - **F5** (validation models, 24 slots): [M17], [M23], [M26], [M30], [M40], [M41], [M42], [M45], [M47], [M49], [M50], [M51], [M54], [M55], [M70], [M75], [M76], [M77], [M78], [M79], [M80], [M81], [M82], [M83]
 - **F6** (prior systems, 25 slots): [M17], [M22], [M23], [M26], [M30], [M40], [M41], [M42], [M50], [M51], [M54], [M80], [M84], [M85], [M86], [M87], [M88], [M89], [M90], [M91], [M92], [M93], [M94], [M95], [M96]
+- **F7** (methods extraction, 20 slots): [M17], [M26], [M27], [M28], [M30], [M40], [M42], [M51], [M54], [M55], [M56], [M57], [M58], [M62], [M80], [M84], [M91], [M97], [M98], [M99]
+- **F8** (hardware and system architecture, 20 slots): [M17], [M26], [M27], [M28], [M30], [M40], [M42], [M51], [M54], [M55], [M56], [M57], [M58], [M62], [M80], [M84], [M91], [M97], [M98], [M99]
 
 ---
 
@@ -302,6 +309,8 @@ Sabo, S., Pasdeloup, D., Pettersen, H. N., Smistad, E., Østvik, A., Olaisen, S.
 - F3b [15] — tier: supporting
 - F5 [20] — tier: primary
 - F6 [24] — tier: primary
+- F7 [8] — tier: primary
+- F8 [15] — tier: primary
 
 **Notes:** AI-guidance and acquisition-standardization paper; primary in validation and prior-systems contexts.
 
@@ -394,6 +403,8 @@ Jiang, H., Zhao, A., Yang, Q., Yi, X., Inoue, T., Yang, S., Wang, T., Li, X., Wa
 - F3b [13] — tier: primary
 - F5 [18] — tier: supporting
 - F6 [20] — tier: primary
+- F7 [13] — tier: primary
+- F8 [10] — tier: primary
 
 **Notes:** Large-scale autonomous carotid-ultrasound comparator; useful as adjacent robotic-US evidence.
 
@@ -410,6 +421,8 @@ Lin, X. X. et al. (2025). *Autonomous robotic ultrasound scanning system: a key 
 
 **Cited in:**
 - F2 [6] — tier: primary
+- F7 [15] — tier: primary
+- F8 [12] — tier: primary
 
 ---
 
@@ -426,6 +439,8 @@ Bi, Y., Qian, C., Zhang, Z., Navab, N., & Jiang, Z. (2026). *Autonomous path pla
 - F2 [7] — tier: primary
 - F3a [10] — tier: supporting
 - F3b [19] — tier: supporting
+- F7 [19] — tier: primary
+- F8 [14] — tier: primary
 
 ---
 
@@ -445,6 +460,8 @@ Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025)
 - F4 [4] — tier: primary
 - F5 [10] — tier: primary
 - F6 [6] — tier: primary
+- F7 [2] — tier: primary
+- F8 [1] — tier: primary
 
 **Notes:** Most-cited paper in the project corpus. Direct cardiac robotic echo comparator; semi-autonomous, not fully autonomous.
 
@@ -524,6 +541,8 @@ Shida, Y., Kumagai, S., Tsumura, R., & Iwata, H. (2023). *Automated Image Acquis
 - F3a [2] — tier: primary
 - F5 [14] — tier: primary
 - F6 [3] — tier: primary
+- F7 [3] — tier: primary
+- F8 [2] — tier: primary
 
 **Notes:** Direct robotic echocardiography PLAX acquisition comparator.
 
@@ -563,6 +582,8 @@ Tang, X., Wang, H., Luo, J., Jiang, J., Nian, F., Qi, L., Sang, L., & Gan, Z. (2
 - F4 [5] — tier: primary
 - F5 [11] — tier: supporting
 - F6 [5] — tier: primary
+- F7 [5] — tier: primary
+- F8 [3] — tier: primary
 
 **Notes:** Cardiac-imaging robotic system using posture recognition and image servo control.
 
@@ -627,6 +648,8 @@ Akbari, M., Carriere, J., Meyer, T., Sloboda, R., Husain, S., Usmani, N., & Tava
 - F3b [5] — tier: primary
 - F5 [7] — tier: primary
 - F6 [14] — tier: primary
+- F7 [7] — tier: primary
+- F8 [13] — tier: primary
 
 **Notes:** Robotic ultrasound force-adjustment comparator.
 
@@ -676,6 +699,8 @@ Su, K., Liu, J., Ren, X., Huo, Y., Du, G., Zhao, W., Wang, X., Liang, B., Li, D.
 - F3b [12] — tier: primary
 - F5 [8] — tier: supporting
 - F6 [19] — tier: primary
+- F7 [12] — tier: primary
+- F8 [9] — tier: primary
 
 **Notes:** Fully autonomous thyroid-scanning comparator; adjacent non-cardiac robotic-US evidence.
 
@@ -693,6 +718,8 @@ Li, X., Liao, L., Wu, K., Meng, A. T., Jiang, Y., Zhu, Y., Cui, C., Xu, X., Shi,
 **Cited in:**
 - F3b [16] — tier: supporting
 - F5 [19] — tier: primary
+- F7 [9] — tier: primary
+- F8 [16] — tier: primary
 
 ---
 
@@ -707,6 +734,8 @@ Yue, Y., Wang, Y., Jiang, H., Liu, P., Song, S., & Huang, G. (2025). *EchoWorld:
 
 **Cited in:**
 - F4 [9] — tier: primary
+- F7 [16] — tier: primary
+- F8 [17] — tier: primary
 
 **Notes:** CVPR 2025 conference paper with arXiv companion recorded in identifiers.
 
@@ -724,6 +753,8 @@ Christensen, M., Vukadinovic, M., Yuan, N., & Ouyang, D. (2024). *Vision-languag
 **Cited in:**
 - F4 [13] — tier: supporting
 - F4 [14] — tier: supporting
+- F7 [17] — tier: primary
+- F8 [19] — tier: primary
 
 **Notes:** Published Nature Medicine version; arXiv companion recorded in identifiers.
 
@@ -829,6 +860,8 @@ Solvin, H., Sajadi, S. M. R., Lippert, M., Massey, R., Holmstrøm, H., Elle, O. 
 **Cited in:**
 - F5 [15] — tier: primary
 - F6 [9] — tier: primary
+- F7 [14] — tier: primary
+- F8 [8] — tier: primary
 
 **Notes:** Teleoperated robotic echocardiography pilot study.
 
@@ -859,6 +892,8 @@ Shida, Y., Kumagai, S., & Iwata, H. (2025). *Robotic navigation with deep reinfo
 
 **Cited in:**
 - F6 [4] — tier: primary
+- F7 [4] — tier: primary
+- F8 [5] — tier: primary
 
 **Notes:** Distinct from Shida 2023 PLAX ([M40]) and Shida 2023 seated-style system ([M94]).
 
@@ -966,6 +1001,8 @@ Ning, G., Chen, J., Zhang, X., & Liao, H. (2021). *Force-guided autonomous robot
 **Cited in:**
 - F2 [3] — tier: primary
 - F6 [15] — tier: primary
+- F7 [10] — tier: primary
+- F8 [11] — tier: primary
 
 **Notes:** Force-guided autonomous robotic ultrasound scanning; PMID recorded with DOI. Distinct from `ning2021autonomic` ([M52]).
 
@@ -1046,6 +1083,57 @@ Jiang, H., Sun, Z., Jia, N., et al. (2024). *Cardiac Copilot: Automatic Probe Gu
 - F6 [25] — tier: primary
 
 **Notes:** MICCAI 2024 conference proceedings with arXiv companion recorded in identifiers.
+
+---
+
+#### `an2026posture` — [M97]
+
+**Citation:**
+An, S., & Ko, S. Y. (2026). *Automatic Robotic Scanning System for Echocardiography: Patient Posture Identification and Respiratory Compensation Using Deep Learning.* Mechatronics, 117, 103513.
+
+**Identifiers:** DOI: 10.1016/j.mechatronics.2026.103513
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- F7 [6] — tier: primary
+- F8 [4] — tier: primary
+
+**Notes:** Cardiac robotic-US system with patient posture identification and respiratory compensation via deep learning.
+
+---
+
+#### `zakeri2026visualservoing` — [M98]
+
+**Citation:**
+Zakeri, E., Spilkin, A., Elmekki, H., Zanuttini, A., Xie, W. F., Kadem, L., Bentahar, J., & Pibarot, P. (2026). *Deep Reinforcement Learning-Based Ultrasound Visual Servoing Scheme for Autonomous Robotic Echocardiography.* IEEE Transactions on Medical Robotics and Bionics, 8(1), 151-166.
+
+**Identifiers:** DOI: 10.1109/TMRB.2025.3646715
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- F7 [11] — tier: primary
+- F8 [6] — tier: primary
+
+**Notes:** Deep RL-based ultrasound visual servoing scheme for autonomous robotic echocardiography.
+
+---
+
+#### `alquwaynim2026fusion` — [M99]
+
+**Citation:**
+Alquwaynim, K., Noga, M., Becher, H., Windram, J., Alharkan, W., Foster, B., & Punithakumar, K. (2026). *Robotic-Arm Assisted Multi-Apical View 3-D Fusion of Echocardiography for Enhanced Left Ventricular Assessment Using Wavelet.* Ultrasound in Medicine & Biology, 52(4), 947-953.
+
+**Identifiers:** DOI: 10.1016/j.ultrasmedbio.2026.01.006
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- F7 [20] — tier: primary
+- F8 [7] — tier: primary
+
+**Notes:** Robotic-arm assisted multi-apical view 3-D fusion echocardiography for enhanced LV assessment.
 
 ---
 
@@ -1173,6 +1261,8 @@ Han, Y., Wen, P., Liu, Z., Yi, R., Chen, Y., & Cao, S. (2026). *From Recognition
 
 **Cited in:**
 - F4 [1] — tier: primary
+- F7 [1] — tier: primary
+- F8 [18] — tier: primary
 
 **Notes:** Synthesis/review paper integrating deep-learning perception with robotic control for TTE.
 
@@ -1314,6 +1404,8 @@ Munim, A., Fallahpour, A., Szasz, T., Attarpour, A., Jiang, R., Sooriyakanthan, 
 
 **Cited in:**
 - F4 [8] — tier: supporting
+- F7 [18] — tier: primary
+- F8 [20] — tier: primary
 
 ---
 

@@ -61,7 +61,9 @@ qual_echo_project/
 │   ├── 03_core_research_gap/
 │   ├── 04_methods_and_control/
 │   ├── 05_validation_models/
-│   └── 06_competitors_and_prior_systems/
+│   ├── 06_competitors_and_prior_systems/
+│   ├── 07_methods_extraction/
+│   └── 08_hardware_and_system_architecture/
 ├── 04_proposal_development/
 │   ├── specific_aims/
 │   ├── research_strategy/
@@ -210,6 +212,22 @@ Examples:
 
 #### `06_competitors_and_prior_systems/`
 For prior systems that the proposal may need to compare against or position itself relative to.
+
+#### `07_methods_extraction/`
+For methods-extraction notes that pull reproducible methodological detail from a curated pool of prior systems. These are engineering reference notes, not field surveys or competitive positioning, and they feed Aim methodology design in the Approach section.
+
+Examples:
+- Endpoint definitions and measurement procedures.
+- Instrumentation choices and statistical analysis.
+- Replication structure, supervision protocols, and safety procedures.
+
+#### `08_hardware_and_system_architecture/`
+For hardware-and-architecture notes that pull per-system hardware and system-architecture detail from a curated pool of prior systems. These notes feed the system-design and architecture-matrix sections of Aim 2 and Aim 3.
+
+Examples:
+- Robotic platform, force/torque sensing, ultrasound system interface.
+- Real-time control stack and inference compute.
+- Time synchronization and safety architecture.
 
 ### What does not belong here
 - Draft proposal writing.

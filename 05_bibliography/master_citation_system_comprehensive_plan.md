@@ -2,7 +2,7 @@
 
 ## 1. The problem
 
-The qualifying exam project has 7 literature review files in `03_literature/`, each maintaining its own locally-numbered IEEE-style reference list (`[1]`, `[2]`, …). Across those 7 files:
+The qualifying exam project has 9 literature review files in `03_literature/` (the original 7 positioning notes plus 2 newer methods/architecture extraction notes added under `07_methods_extraction/` and `08_hardware_and_system_architecture/`), each maintaining its own locally-numbered IEEE-style reference list (`[1]`, `[2]`, …). Across those 9 files:
 
 - Roughly 140 in-text reference slots exist; the true unique-source count is estimated at **~60–80**.
 - Many sources are cited in multiple files. [Echo-Robot (Laurent 2025)](https://doi.org/10.1109/TMRB.2025.3590471) appears in 6 files; [Jiang, Salcudean, Navab (2023)](https://doi.org/10.1016/j.media.2023.102878) appears in 4 files; many others repeat 2–4 times.
@@ -172,7 +172,7 @@ For preprint-plus-published cases the `Identifiers` block carries both:
 
 ### Phase 1 — Inventory + dedupe + discrepancy log (no edits to literature files)
 
-1. Extract every reference from all 7 literature files into a working table: source-file, local-number, raw citation text, extracted DOI/arXiv/PMID/URL, first-author lastname, year, short title.
+1. Extract every reference from all 9 literature files into a working table: source-file, local-number, raw citation text, extracted DOI/arXiv/PMID/URL, first-author lastname, year, short title.
 2. Group by canonical identifier. Output:
    - **Proto-master list** (one row per unique work, with proposed citekey).
    - **Discrepancy log** (rows where the same work was cited differently across files).
