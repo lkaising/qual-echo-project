@@ -262,3 +262,264 @@ The next pass will:
 - Produce a flat title list under each of the 12 sections, ready for schema-and-content drafting in the pass after that.
 
 Schema design (per-claim entry fields), citation attachment, content drafting, and updates to `claim_bank.md` itself are all explicitly deferred to passes after the title inventory.
+
+---
+
+## 10. Claim Title Inventory
+
+This section enumerates candidate claim titles under each of the 12 locked sections, with the lit-anchor F-file and candidate `[Mxx]` source cluster attached per title. Source clusters here are **candidates**, not finalized assignments — the schema-and-content drafting pass will downgrade or promote individual sources after a closer read of each claim's evidence.
+
+**Conventions used in this section:**
+- "Baseline" in the lit-anchor column = the claim is project-defined and does not require external evidence. The baseline doc that authorizes it is named.
+- A bare `[Mxx]` in the source column means that source is the candidate primary. Supporting sources follow.
+- Multi-home claims (claims that have an equally good home in another section) are flagged at the bottom of each section.
+
+### §1 — Core project-defining claims (3 titles)
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 1A | Central hypothesis (summary form) | Baseline | `central_hypothesis.md` |
+| 1B | Critical barrier / gap statement | Baseline | `project_brief.md` |
+| 1C | Contribution framing: closed-loop perception-control integration, not hardware novelty | Baseline | `project_brief.md`, `scope_and_non_goals.md` |
+
+### §2 — Significance and motivation claims (6 titles)
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 2A | Echocardiography is a frontline cardiac diagnostic modality | F1 | [M1], [M13] |
+| 2B | Sonographer workforce capacity is structurally constrained (vacancy + pipeline lag) | F1 | [M2], [M4], [M5], [M6]; supp [M3] |
+| 2C | TTE acquisition is highly operator-dependent | F1 | [M1], [M12], [M13], [M19] |
+| 2D | Tele-echocardiography cannot remove the patient-side acquisition bottleneck | F1 | [M14], [M15], [M16] |
+| 2E | Sonographer musculoskeletal burden and burnout are high and tied to retention | F1 | [M7], [M8], [M9], [M11]; supp [M10], [M18] |
+| 2F | Geographic and institutional access disparities persist for cardiac imaging | F1 | [M20], [M21] |
+
+### §3 — Why robotics is necessary (4 titles)
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 3A | Physical interaction counterfactual: robotics is structurally necessary (software alone cannot manipulate a probe under contact) | Baseline | `project_brief.md` |
+| 3B | Telerobotic / robot-assisted echo precedent demonstrates feasibility | F1, F6 | [M85], [M80], [M81]; supp [M24], [M86] |
+| 3C | Autonomous-acquisition is an active but not clinically mature frontier | F2, F4 | [M23], [M48], [M49], [M56] |
+| 3D | Acquisition-side robotic assistance aligns with access-extension framing, not replacement | F1 | [M1], [M17] |
+
+### §4 — Field positioning and the integration gap (10 titles)
+
+Field-positioning sub-block (4 titles):
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 4A | Robotic ultrasound is an established multi-class field (teleoperated, semi-autonomous, research-grade autonomous) | F2 | [M23], [M24]; supp [M48], [M33] |
+| 4B | Cardiac robotic and AI-guided acquisition is active adjacent research, not clinically mature | F4, F2 | [M23], [M48], [M49], [M56] |
+| 4C | Echocardiographic perception substrate is mature offline; latency/stability under acquisition-time conditions remains unproven | F3b, F4 | [M12], [M17], [M55]; supp [M31] |
+| 4D | Non-cardiac anatomies show stronger integrated-autonomy human-subject validation than cardiac | F3b, F6 | [M26], [M54]; supp [M91] |
+
+Integration-gap sub-block (6 sub-claims from F3b's six-part synthesis):
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 4E | Integration gap: latency-aware perception for control | F3b, F4 | [M55], [M17]; supp [M12] |
+| 4F | Integration gap: runtime image-quality–driven force-pose coupling in cardiac TTE | F3b, F6 | [M30], [M42], [M51]; supp [M84] |
+| 4G | Integration gap: contact-aware joint adaptation of image, pose, and force | F3b, F6 | [M30], [M42], [M53]; supp [M51] |
+| 4H | Integration gap: view *attainment* vs. sustained *maintenance* under disturbance | F3b, F4, F6 | [M30], [M40], [M42] |
+| 4I | Integration gap: realistic TTE disturbance stack (rib/lung/respiration/coupling) rarely jointly evaluated | F3b | [M30], [M40], [M97]; supp [M28] |
+| 4J | Integration gap: endpoint heterogeneity prevents standardized cross-system comparison | F3b, F5 | [M49], [M30], [M40] |
+
+### §5 — Comparator positioning claims (16 titles)
+
+Direct cardiac/TTE comparators (13 titles, one per named system):
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 5A | Echo-Robot positioning (anchor comparator: what it did + what it did not close) | F6 | [M30] |
+| 5B | Shida 2023 PLAX positioning | F6 | [M40] |
+| 5C | Tang 2024 cardiac scanning robot positioning (force-pose-image, ROI-emphasis) | F6 | [M42] |
+| 5D | Shida 2025 DRL TTE navigation positioning (heart-component search) | F6 | [M84] |
+| 5E | Soemantoro 2023 AI navigation positioning (simulation-stage) | F6 | [M41] |
+| 5F | Hao 2025 physician+ML positioning (attainment-oriented) | F6 | [M43] |
+| 5G | Hao 2024 visual navigation positioning (preliminary, operator-driven) | F3a | [M46] |
+| 5H | Shida 2023 posture positioning (seated-style access management) | F6 | [M94] |
+| 5I | Cao 2026 anatomical-prior positioning (sim+phantom, preprint) | F6 | [M29] |
+| 5J | Windram 2025 PoC + Windram 2026 pilot positioning (abstract-level cardiac robotic) | F3a, F5 | [M47], [M81] |
+| 5K | An+Ko 2026 respiratory-compensation positioning | F7, F8 | [M97] |
+| 5L | Zakeri 2026 DRL visual-servo positioning (sim+phantom) | F7, F8 | [M98] |
+| 5M | Alquwaynim 2026 fusion-echo positioning (operator-controlled probe) | F7, F8 | [M99] |
+
+Comparator clusters (3 titles, one per class):
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 5N | Teleoperation cluster positioning: robot-mediated cardiac acquisition under continuous human control | F6 | [M85], [M80], [M86] |
+| 5O | Non-cardiac autonomous cluster positioning: anatomy-specific autonomy raises the bar without solving TTE | F3b, F6 | [M26], [M54]; supp [M50], [M92], [M93] |
+| 5P | AI-guided human-operator cluster positioning: real-time feedback improves human scanning but does not constitute embodied robotic acquisition | F6 | [M17], [M22], [M95], [M96] |
+
+### §6 — Hypothesis-aligned predictions (5 titles)
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 6A | Primary performance prediction: diagnostic-quality views at rates comparable to matched baselines | Baseline | `central_hypothesis.md` |
+| 6B | Higher view-attainment reliability vs. less-integrated baselines | Baseline | `central_hypothesis.md` |
+| 6C | Better view maintenance under perturbation | Baseline | `central_hypothesis.md` |
+| 6D | Less performance degradation across variable acquisition conditions | Baseline | `central_hypothesis.md` |
+| 6E | Perception-control integration is the scientific core (not perception alone, not control alone) | Baseline | `central_hypothesis.md`, `project_brief.md` |
+
+### §7 — View-subset and scope-boundary claims (11 titles)
+
+View-subset positive claims (4 titles):
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 7A | Target view subset: PLAX + mid-papillary PSAX + A4C (with PLAX+A4C two-view fallback) | F3a, baseline | [M44], [M45]; baseline `scope_and_non_goals.md` |
+| 7B | PLAX and A4C precedent: well-supported as cardiac robotic acquisition targets | F3a | [M30], [M40] |
+| 7C | Mid-papillary PSAX adds within-window rotation/level-selection control problem | F3a | [M44], [M45]; supp [M46] |
+| 7D | Rib/intercostal acoustic access motivates contact-aware control for parasternal acquisition | F3a | [M28], [M40] |
+
+Scope-boundary claims (7 titles):
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 7E | Autonomy boundary: shared/bounded autonomy under human oversight, not full autonomy | Baseline | `scope_and_non_goals.md` |
+| 7F | Workforce boundary: extending access and reducing operator dependence, not sonographer replacement | Baseline | `scope_and_non_goals.md` |
+| 7G | Endpoint boundary: engineering-scientific acquisition metrics, not downstream clinical outcomes | Baseline | `scope_and_non_goals.md` |
+| 7H | Patient and setting boundary: claims apply only to populations/conditions tested at each stage | Baseline | `scope_and_non_goals.md` |
+| 7I | Robotics boundary: contribution is closed-loop integration, not hardware novelty | Baseline | `scope_and_non_goals.md` (cross-ref 1C) |
+| 7J | Translational boundary: no clinical deployment, regulatory submission, or productization claims | Baseline | `scope_and_non_goals.md` |
+| 7K | Architecture-commitment boundary: no commitment to specific algorithms, model architectures, or simulation platforms | Baseline | `scope_and_non_goals.md` |
+
+### §8 — Validation-strategy claims (8 titles)
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 8A | Staged validation logic: simulation → benchtop → cardiac phantom → motion phantom → healthy-volunteer feasibility | F5, baseline | `project_brief.md`; [M49], [M23] |
+| 8B | Simulation stage: algorithm logic, ablations, latency characterization; not clinical validity | F5, F4 | [M70], [M71], [M72], [M75] |
+| 8C | Benchtop / contact-force stage: force regulation and quality-signal characterization | F5 | [M76], [M82] |
+| 8D | Cardiac phantom stage: repeatable view-attainment testing | F5 | [M77]; supp [M79], [M83] |
+| 8E | Motion / disturbance phantom stage: maintenance + perturbation recovery under controlled severity | F5 | [M78] |
+| 8F | Healthy-volunteer feasibility stage: real-anatomy contact, safety, comfort under supervision | F5 | [M47], [M80], [M81]; supp [M26], [M54] |
+| 8G | No single model captures all relevant TTE constraints simultaneously | F5 | [M77], [M78], [M83] |
+| 8H | Validation-stage realism dimensions distribute across the chain (no shortcut to clinical validity) | F5 | [M70], [M77], [M80] |
+
+### §9 — Measurement and endpoint claims (11 titles)
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 9A | Engineering-scientific endpoint frame: view quality, time-to-view, success rate, maintenance duration, force metrics | F5, F7, baseline | `scope_and_non_goals.md`; [M49] |
+| 9B | Diagnostic quality operationalization via BSE/ASE clinical guidelines | F3a, F5 | [M44], [M45] |
+| 9C | Image-quality scoring operationalization (DL view-classifier confidence, expert-rated rubrics, feature-engineered scalar) | F7 | [M12], [M55]; supp [M17], [M30] |
+| 9D | Latency operationalization (per-frame inference, end-to-end sensor-to-actuator) | F7, F4, F8 | [M55], [M97] |
+| 9E | View-attainment success rate operationalization | F7 | [M30], [M40], [M42] |
+| 9F | Time-to-view operationalization | F7 | [M30], [M40] |
+| 9G | View-maintenance duration operationalization (project-defined; no consensus precedent) | F7 | (project-defined; precedent thin) |
+| 9H | Perturbation recovery time operationalization (project-defined; no consensus precedent) | F7 | (project-defined; precedent thin) |
+| 9I | Contact-force metrics operationalization (peak, mean, variance, safety bounds) | F7, F8 | [M82], [M51]; supp [M91] |
+| 9J | Repeatability and reproducibility methods (ICC, Bland-Altman, paired analyses) | F7 | [M27], [M40], [M80] |
+| 9K | Acquisition-side endpoints, not clinical outcomes (mirror of 7G) | Baseline | `scope_and_non_goals.md` |
+
+### §10 — Hardware and architecture-bracket claims (10 titles)
+
+| ID | Claim title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 10A | Platform bracket: six- or seven-DOF collaborative arm (UR family or Franka), end-effector mass < 1 kg | F8 | [M30], [M42], [M40]; supp [M84] |
+| 10B | Force/torque sensing topology: end-effector six-axis F/T or joint-torque, with hardware-bounded force caps | F8 | [M30], [M51], [M91]; supp [M76] |
+| 10C | Ultrasound interface: clinical phased-array cardiac scanner via frame-grabbed B-mode (no RF/IQ access required) | F8 | [M30], [M40], [M42], [M80] |
+| 10D | Compute substrate: workstation-class GPU for real-time perception | F8 | [M30], [M55], [M97] |
+| 10E | Control architecture: two-rate hierarchy (fast force/impedance loop + slower image-driven adjustment loop) | F8 | [M30], [M42], [M97]; supp [M91] |
+| 10F | Safety architecture: hardware E-stops + force caps + continuous supervisory operator | F8 | [M80]; supp [M97] |
+| 10G | External sensing: optional, used for initialization only in cardiac systems (RGB-D more common non-cardiac) | F8 | [M42], [M97]; supp [M54], [M27] |
+| 10H | Respiratory motion handling: prediction or compensation strategy required; precedent on simulator only | F8, F7 | [M97]; supp [M78] |
+| 10I | Gel/coupling management: manual at this stage; no automated coupling precedent in cardiac corpus | F8 | (no precedent — gap call-out) |
+| 10J | Platform-neutrality: no commitment to specific products, vendors, or named algorithms | Baseline, F8 | `scope_and_non_goals.md`; F8 corpus synthesis |
+
+### §11 — Claims to avoid (11 forbidden-phrasing rows)
+
+Single table (kept in the current §7 format). Each row pairs a forbidden phrasing with its preferred alternative.
+
+| ID | Forbidden phrasing | Why dangerous | Preferred alternative | Cross-ref |
+|---|---|---|---|---|
+| 11A | "Fully autonomous echocardiography" | Triggers scope, feasibility, and ethical objections | "Closed-loop acquisition under shared autonomy" | 7E |
+| 11B | "Replace sonographers" / "eliminate operator dependence" | Workforce-politics pushback | "Extend access," "reduce variability" | 7F, 3D |
+| 11C | "Build a robot" / hardware-first framing | "Gadget-building" failure mode | Center the perception-control integration | 1C, 7I |
+| 11D | "Improve patient outcomes" (as measured endpoint) | No outcomes data; not the project's scope | "Improve acquisition reliability and diagnostic quality" | 7G, 9K |
+| 11E | "All views / all patients / all settings" | Overclaims scope | "A defined subset of standard TTE views" | 7A, 7H |
+| 11F | "Solve the echocardiography access problem" | Not credible at qualifier scope | "Address a specific technical barrier in the acquisition bottleneck" | 1B |
+| 11G | "Novel robot" / "our robotic platform" (as innovation) | Implies hardware is the contribution | Describe matter-of-factly; center integration | 1C, 10J |
+| 11H | "Clinically ready" / "deployment-ready" | Staged validation, not translational | "Validated under progressively realistic conditions" | 7J, 8A |
+| 11I | "First robotic ultrasound" / "first robotic echo" | Strawman novelty; the field is established | "Bounded integration within an established field" | 4A, 4B |
+| 11J | "Solved by [X system]" | Misreads comparator coverage | "Addresses subproblem X; does not close integration Y" | §5 |
+| 11K | Regulatory / FDA-specific claims without primary records | Unverified high-risk regulatory phrasing | Soften to "telerobotic platforms have established clinical precedent" or remove | 3B |
+
+### §12 — Framing principles and committee strategy (5 titles)
+
+| ID | Principle title | Lit anchor | Candidate sources |
+|---|---|---|---|
+| 12A | Defensible motivation over impressive technology | Baseline | `committee_rubric.md` |
+| 12B | One crisp barrier, not diffuse ambition | Baseline | `committee_rubric.md`, 1B |
+| 12C | Science (hypothesis testing), not product development | Baseline | `committee_rubric.md`, 6A–6E |
+| 12D | Distinctness from dissertation work | Baseline | `rutgers_qual_rules.md` |
+| 12E | Graceful degradation as a generalizability defense (oral-defense tactic) | Baseline | `committee_rubric.md` |
+
+### Maturity and support-status summary
+
+Single status table — synthesized from §1–§12 at draft time, not enumerated here.
+
+---
+
+## 11. Inventory Summary and Multi-Home Flags
+
+### 11.1 Per-section title count
+
+| Section | Title count |
+|---|---|
+| §1 Core project-defining | 3 |
+| §2 Significance and motivation | 6 |
+| §3 Why robotics is necessary | 4 |
+| §4 Field positioning and integration gap | 10 (4 field + 6 gap sub-claims) |
+| §5 Comparator positioning | 16 (13 named + 3 clusters) |
+| §6 Hypothesis-aligned predictions | 5 |
+| §7 View-subset and scope-boundary | 11 (4 view + 7 boundary) |
+| §8 Validation-strategy | 8 |
+| §9 Measurement and endpoint | 11 |
+| §10 Hardware and architecture-bracket | 10 |
+| §11 Claims to avoid | 11 (table rows) |
+| §12 Framing principles | 5 |
+| **Total** | **100** |
+
+### 11.2 Multi-home flags (to resolve at schema-and-content drafting)
+
+Claims that have an equally defensible home in another section. Resolved by: pick a canonical home and add a cross-reference, or repeat with section-specific framing if the proposal use genuinely differs.
+
+- **1C (contribution framing) ↔ 7I (robotics boundary).** Same underlying claim — keep canonical at 1C, cross-ref from 7I.
+- **3D (access-extension framing) ↔ 7F (workforce boundary).** Positive framing vs. negative guardrail. Keep both; they serve different proposal sections.
+- **4H (attainment vs. maintenance gap) ↔ 8H (validation-stage realism distributes).** Same observation, different uses. Keep both.
+- **4J (endpoint heterogeneity gap) ↔ 9A (engineering endpoint frame).** Field-level gap vs. project-level commitment. Keep both.
+- **7G (endpoint boundary) ↔ 9K (acquisition-side endpoints).** Mirror claims; keep both because §7 is guardrail and §9 is positive operationalization.
+- **5K, 5L, 5M (An+Ko, Zakeri, Alquwaynim) ↔ §10 hardware claims.** These systems also contribute hardware-bracket evidence (10A, 10E, 10H). Keep comparator entries in §5; reference [Mxx] from §10 hardware claims where they cite the same systems for different purposes.
+- **9G, 9H (view-maintenance duration; perturbation recovery time).** Both project-defined; no consensus precedent. Flag explicitly at content-drafting time that these are operationalizations the project introduces.
+- **10I (gel/coupling management).** No precedent in cardiac corpus. May read as a gap call-out rather than a positive claim — content drafting decides whether to keep as a claim or move to a section commentary.
+
+### 11.3 Citation-coverage spot-check
+
+Master corpus is `[M1]–[M99]`. Walking the inventory, the following sources are **not** referenced anywhere in the title list and warrant a content-pass review:
+
+- [M32] `ouyang2020videobased` — disembodied AI; cited in F2 as background. Possibly used in 4C or retired as inventory background.
+- [M33] `bi2024machine` — ML in robotic US review; F2 background. Likely supporting in 4A.
+- [M34]–[M38] (Muratore, Chen, Chi, Brohan, Isaac Sim) — F2/F4 background only; treated as method-space context, not load-bearing for any claim. Verify all stay background-only.
+- [M39] `finocchi2017corobotic` — cited in F2; possibly supporting in 10B or 4F.
+- [M52] `ning2021autonomic` — RL US precedent; possibly supporting in 4F or 5O.
+- [M57]–[M68] (foundation models, VLA cluster) — F4 background. Verify all stay background-only.
+- [M69] `li-j2023style` — Sim2Real for robotic TEE; possibly supporting in 8B.
+- [M73] `urrea2026sparse` — sparse probe optimization; F4/F5 background only.
+- [M74] `nvidia-isaachealthcare` — vendor doc; F4 background only.
+- [M86]–[M90], [M92], [M93] partial coverage — visual-servoing and force-control precedents already partially in §5O and §10B; verify completeness.
+
+This list is a checklist for the content-drafting pass: each unattached `[Mxx]` should be either deliberately background-only (treated as inventory context in `annotated_bibliography.md` only) or attached to a specific claim. None should be silently orphaned.
+
+---
+
+## 12. Next pass
+
+With categories locked (§9) and titles inventoried (§10), the next pass is **schema design + content drafting** on the revised `claim_bank.md` itself. That pass will:
+
+1. Decide the per-claim entry fields (priority, readiness, use-in, lit-anchor, evidence cluster, guardrail, cross-claim) — resolving deferred decisions on provenance and status vocabulary from §7.
+2. Promote the title inventory in §10 above into full claim entries: lift-ready prose, `[Mxx]` citations attached, phrasing guardrails specified.
+3. Replace the current `claim_bank.md` content with the revised structure.
+4. Retire this report to `99_archive/` once the revised claim bank stabilizes.
