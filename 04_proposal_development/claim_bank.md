@@ -2,9 +2,9 @@
 
 **File:** `04_proposal_development/claim_bank.md`
 
-**Role:** Claim-indexed, source-attached drafting workbench for proposal sections (Specific Aims, Significance, Innovation, Approach) and oral-defense preparation. One row equals one claim. Sources cluster under the claim, not the other way around — this file is the inverse index of `05_bibliography/annotated_bibliography.md`.
+**Role:** Claim-indexed, source-attached drafting workbench for proposal sections (Specific Aims, Significance, Innovation, Approach) and oral-defense preparation. One row equals one claim. Sources cluster under the claim, not the other way around.
 
-**Status:** Active (rewrite dated 2026-05-18). Replaces the May-3 version, which predated the 99-source corpus and the F1–F8 literature reviews. §1–§3 are fully populated. §4–§12 are scaffolded (titles + table shells) pending downstream content-drafting chunks.
+**Status:** Active (rewrite + housekeeping pass dated 2026-05-18). 54 claim entries populated across §1–§12, with five inline supporting tables, §11 guardrail registers, §12 framing principles, and the maturity-status summary in place. Supersedes the May-3 version, which predated the 99-source corpus and the F1–F8 literature reviews.
 
 ---
 

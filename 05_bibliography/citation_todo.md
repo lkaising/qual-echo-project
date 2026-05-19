@@ -12,7 +12,7 @@ _All previously open High-priority items are resolved (5-12-2026)._
 
 ## Optional / low priority
 
-- [ ] Decide whether `annotated_bibliography.md` is needed; if yes, define a source-centric annotation format.
+- [x] Decide whether `annotated_bibliography.md` is needed — **resolved 2026-05-18:** sidelined for this proposal cycle. The literature-integrated `claim_bank.md` + `master_sources.md` together cover the claim-indexed lookup function the annotated bibliography was originally meant to serve. Forward references to `annotated_bibliography.md` removed from `claim_bank.md`.
 - [ ] Add accessed dates for URL-only government, society, and vendor sources if required by final citation style.
 
 ## Proposal-draft citation checks
