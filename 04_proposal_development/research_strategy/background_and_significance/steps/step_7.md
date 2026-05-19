@@ -18,6 +18,10 @@ Prior-step artifacts:
 - Step 5 paragraph architecture: `04_proposal_development/research_strategy/background_and_significance/outputs/step_5_paragraph_architecture.md`
 - Step 6 draft v0: `04_proposal_development/research_strategy/background_and_significance/outputs/step_6_draft_v0.md`
 
+Protocol:
+
+- Invoke the B&S Evidence Retrieval Protocol from `README.md` for the Test 4 citation-load audit. The audit checks citation load against the Step 4 budget; it does not re-descend per claim.
+
 ## Task
 
 Run the six guide §6 tests as one integrated audit:
@@ -56,5 +60,6 @@ Audit memo:
 - The draft passes the substitution test.
 - The funnel narrows from opening to close.
 - Required structural revisions are reflected in Draft v1.
+- Test 4 follows the B&S Evidence Retrieval Protocol.
 
 Drift warnings: see guide §7, Drift 1, Drift 3, Drift 4, Drift 5, Drift 6, Drift 7, Drift 11, Drift 12.

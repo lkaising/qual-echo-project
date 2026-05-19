@@ -22,6 +22,10 @@ Prior-step artifacts:
 - Step 4 evidence bins and citation budget: `04_proposal_development/research_strategy/background_and_significance/outputs/step_4_evidence_and_citation_budget.md`
 - Step 7 audit memo and Draft v1: `04_proposal_development/research_strategy/background_and_significance/outputs/step_7_audit_and_draft_v1.md`
 
+Protocol:
+
+- Invoke the B&S Evidence Retrieval Protocol from `README.md` for the citation pass. Apply Q7 (fidelity check) to every cited claim.
+
 ## Task
 
 Run three focused passes.
@@ -63,5 +67,6 @@ Discipline memo:
 - Every citation has an argumentative role.
 - Citation density follows guide §8.
 - Parked material is labeled for Innovation, Approach, or oral defense.
+- Citation pass follows the B&S Evidence Retrieval Protocol Q7 fidelity check.
 
 Drift warnings: see guide §7, Drift 1, Drift 3, Drift 4, Drift 5, Drift 6, Drift 7, Drift 8, Drift 9, Drift 11.

@@ -29,7 +29,7 @@ Protocol:
 
 ## Task
 
-Build a claim-evidence-citation table organized by B&S move. Use guide §8 for citation discipline and guide §11B for literature-folder routing.
+Build a claim-evidence-citation table organized by B&S move. Use guide §8 for citation discipline and guide §11B for literature-folder routing. Step 4 carries the bulk of the descent work for the pipeline; Step 6 should be able to lift its citations from this step's budget without re-descending. If a claim cannot be supported after a Step 4 descent, surface it here rather than deferring to Step 6.
 
 For each claim, identify whether the citation is establishing or positioning. Use claim-bank `Priority` and `Readiness` fields as the screening fields. Do not add a separate ranking system.
 

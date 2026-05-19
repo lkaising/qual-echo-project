@@ -33,6 +33,7 @@ While drafting:
 
 - Keep the paragraph word budgets visible.
 - Use the Step 4 citation plan rather than adding citations opportunistically.
+- Treat fresh evidence descents during drafting as a Step 4 gap. Log the gap in the draft log and return to Step 4 rather than patching in place.
 - Run guide §11D as an inline vocabulary filter while sentences are written.
 - Put unresolved citation details or factual checks into a draft log instead of guessing.
 - Keep proposal-specific method choices out of the prose unless they are only named at the bounded opportunity level.

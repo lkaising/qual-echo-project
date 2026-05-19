@@ -27,9 +27,9 @@ Step 1 has no prior-step artifacts; the guide, this README, and `step_1.md` are 
 
 ### Tier 2 — Load if this step touches evidence
 
-Steps 3, 4, and 6 invoke the B&S Evidence Retrieval Protocol below. For those steps, also load:
+Steps 3, 4, 6, 7, and 8 invoke the B&S Evidence Retrieval Protocol below. For those steps, also load:
 
-- `04_proposal_development/claim_bank.md`.
+- `04_proposal_development/claim_bank.md` (if not already in Tier 1 Canonical files).
 
 For other steps, the claim bank is a Tier 3 resource.
 
@@ -78,15 +78,11 @@ Step artifacts are saved as markdown files in the sibling `outputs/` folder (`04
 
 ## B&S Evidence Retrieval Protocol
 
-Use this protocol whenever a step needs claims, citations, numerical details, caveats, or literature positioning.
+The protocol governs how claims, citations, numbers, quotations, comparator names, and caveats reach the draft. It defines the lookup order (`claim_bank.md` → `master_sources.md` → F-file synthesis), the fidelity check that prevents drift between draft phrasing and the F-file, the handling of stale claim_bank entries, and the sub-agent delegation rules.
 
-1. Start with `04_proposal_development/claim_bank.md` for lift-ready claims.
-2. Use the claim bank's `Priority` and `Readiness` fields as the only screening fields.
-3. If a needed number, quotation, metadata detail, or citation identity is missing, use `05_bibliography/master_sources.md` to locate the stable `[Mxx]` source.
-4. Use the relevant `03_literature/` F-file synthesis for surrounding narrative, source caveats, and authoritative evidence traces.
-5. Do not invent unsupported citations or strengthen a claim beyond the source caveats.
+Full decision tree, sub-agent gate, and output discipline: see `EVIDENCE_PROTOCOL.md` in this folder.
 
-Steps 3, 4, and 6 must explicitly invoke the B&S Evidence Retrieval Protocol.
+Steps 3, 4, 6, 7, and 8 must invoke this protocol. Step 4 carries the bulk of the evidence descents; Step 6 lifts from the Step 4 citation budget. If Step 6 needs fresh descents, that is a Step 4 gap — surface it in the draft log and return to Step 4.
 
 ## Step Sequence
 
