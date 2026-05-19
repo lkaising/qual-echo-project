@@ -333,47 +333,308 @@ Five inline tables carry per-instance detail that does not earn a standalone cla
 
 ## 4. Field Positioning and the Integration Gap
 
-*(Scaffold only — schema-based entries to be filled in subsequent chunks.)*
+This section combines field-level positioning (4A, 4B), six integration-gap sub-claims under the project's central intellectual spine (4C–4H), and one method-space adjacency claim (4I). The integration gap is the proposal's defensible niche — the unresolved residue after acknowledging adjacent prior art.
 
-- 4A — Robotic ultrasound is an established multi-class field, but cardiac robotic + AI-guided acquisition remains active adjacent research, not clinically mature
-- 4B — Echocardiographic perception substrate is mature offline; latency/stability under acquisition-time conditions remains unproven
-- 4C — Integration gap: latency-aware perception for control
-- 4D — Integration gap: runtime image-quality–driven force-pose coupling in cardiac TTE
-- 4E — Integration gap: contact-aware joint adaptation of image, pose, and force
-- 4F — Integration gap: view attainment vs. sustained maintenance under disturbance
-- 4G — Integration gap: realistic TTE disturbance stack (rib/lung/respiration/coupling) rarely jointly evaluated
-- 4H — Integration gap: endpoint heterogeneity prevents standardized cross-system comparison
-- 4I — Learned probe guidance / world models as adjacent method space (not project commitments)
+---
+
+### 4A. Robotic ultrasound is an established multi-class field, but cardiac robotic + AI-guided acquisition remains active adjacent research, not clinically mature
+
+**Claim:** Robotic ultrasound is an established research field spanning teleoperation, semi-autonomous and image-guided control, force-guided contact, and supervised-autonomous acquisition across multiple anatomies. Cardiac robotic acquisition and AI-guided cardiac scanning are active within that field but remain adjacent research without broad clinical validation. The field is non-empty; the project sits within it, not outside it.
+
+**Priority:** Core. **Readiness:** Ready now.
+
+**Use in:** Significance (field-positioning), innovation, oral defense ("isn't this already done?").
+
+**Lit anchor:** F2, F3b, F4.
+
+**Evidence:**
+- Primary: [M23], [M48], [M49]
+- Supporting: [M24], [M33], [M56]
+
+**Guardrail:** Do not claim "first robotic ultrasound," "first cardiac robot," or "no one has tried this" — the corpus contains multiple cardiac-targeted systems (see §5 matrix) and substantial non-cardiac autonomy precedent (5D). Conversely, do not overstate cardiac maturity — non-cardiac autonomy shows stronger integrated human-subject validation than cardiac. Frame as "established field, cardiac-incomplete frontier."
+
+**Cross-claim:** 1B, 3C, 5A, 5D, 11I.
+
+---
+
+### 4B. Echocardiographic perception substrate is mature offline; latency/stability under acquisition-time conditions remains unproven
+
+**Claim:** Deep-learning echocardiographic view classification, real-time view-quality scoring, and operator-guidance signals have advanced to the point that perception output is a credible candidate for control input. What has not been characterized is the latency, stability, and uncertainty behavior of these signals under acquisition-time conditions where they must drive safe contact-aware adaptation. Strong offline analytic accuracy is not equivalent to a usable control feedback signal.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Significance, innovation, approach (perception design rationale), oral defense.
+
+**Lit anchor:** F3b, F4.
+
+**Evidence:**
+- Primary: [M55], [M17], [M31]
+- Supporting: [M12]
+
+**Guardrail:** Do not present offline view-classification or quality-scoring accuracy as proof that the closed-loop control problem is solved. The unresolved step is control-time usability — latency budget, signal stability across views, behavior under degradation — not perception-side analytic strength.
+
+**Cross-claim:** 4C, 9B, 9C.
+
+---
+
+### 4C. Integration gap — latency-aware perception for control
+
+**Claim:** Perception latency, update rate, and uncertainty are rarely treated as explicit control-design variables for robotic TTE acquisition. Prior systems demonstrate that a view-quality score or class can be produced; few prove that the signal is timely and stable enough to drive safe contact-aware runtime adaptation under the bandwidth that cardiac and respiratory motion impose on the feedback loop.
+
+**Priority:** Core. **Readiness:** Needs operationalization (project-side latency budget and characterization protocol owed).
+
+**Use in:** Innovation (gap component), aims (problem statement), approach (perception-control design).
+
+**Lit anchor:** F3b, F4.
+
+**Evidence:**
+- Primary: [M55], [M17]
+- Supporting: [M12]
+
+**Guardrail:** Frame as a control-design dimension prior systems have not characterized, not as a deficiency of perception models themselves. The perception substrate exists (4B); the gap is its integration as a usable control signal under bandwidth constraints.
+
+**Cross-claim:** 4B, 4D, 9C.
+
+---
+
+### 4D. Integration gap — runtime image-quality–driven force-pose coupling in cardiac TTE
+
+**Claim:** Few if any prior cardiac/TTE systems jointly use runtime image-quality feedback to drive both pose adjustment and contact-force adaptation for a defined subset of standard TTE views. Tang integrates image-servo orientation with axial admittance compensation but emphasizes ROI localization and window optimization rather than diagnostic-view endpoints. Echo-Robot couples image-quality scoring to orientation refinement, but its z-axis-only constant-force compliance is explicitly decoupled from the image-quality CNN, and the authors identify admittance control as future work.
+
+**Priority:** Core. **Readiness:** Ready now (gap framing); project-side controller specification is operationalization downstream.
+
+**Use in:** Innovation (core gap), aims (barrier statement), oral defense ("isn't this what Echo-Robot / Tang already do?").
+
+**Lit anchor:** F3b, F6.
+
+**Evidence:**
+- Primary: [M30], [M42]
+- Supporting: [M51], [M52], [M84], [M87], [M88]
+
+**Guardrail:** Be specific about what each prior system actually integrates. Do not strawman Tang or Echo-Robot. Echo-Robot's explicit statement that admittance control is "future work" and that single-axis compliance can cause patient discomfort is the corpus-supported anchor for this claim — cite it precisely. Do not generalize to "no one has coupled force and pose"; they have, just not driven from image-quality feedback for selected TTE views.
+
+**Cross-claim:** 4E, 4F, 5B, 10B, 10D.
+
+---
+
+### 4E. Integration gap — contact-aware joint adaptation of image, pose, and force
+
+**Claim:** Even in the strongest prior systems, force, image-search, and pose-optimization are decomposed across separate subsystems rather than jointly adapted from a single image-quality signal. Ning's vascular system uses a decoupled image-orientation + force-posture strategy; Akbari adjusts force while lateral position is held fixed; non-cardiac thyroid/carotid systems fuse vision and force more tightly but operate in anatomies with broader acoustic windows and less obstruction than TTE. A transthoracic cardiac controller that jointly adapts normal force, lateral translation, axial rotation, and angular orientation in response to ongoing image-quality degradation is not demonstrated with strong evidence.
+
+**Priority:** Core. **Readiness:** Needs operationalization.
+
+**Use in:** Innovation, approach (controller design rationale), oral defense.
+
+**Lit anchor:** F3b, F6.
+
+**Evidence:**
+- Primary: [M30], [M42], [M53]
+- Supporting: [M51], [M89]
+
+**Guardrail:** This is a TTE-specific integration claim. Do not extend to "no one has done force-pose-image integration" — non-cardiac systems have (5D). The gap is TTE-specific because of intercostal access, rib shadowing, narrow acoustic windows, and combined cardiac/respiratory motion. State the anatomy condition explicitly when making the claim.
+
+**Cross-claim:** 4D, 5D, 10B.
+
+---
+
+### 4F. Integration gap — view attainment vs. sustained maintenance under disturbance
+
+**Claim:** Prior cardiac/TTE work concentrates on finding a target view, detecting that a good frame has been reached, or short-horizon optimization along a search path — not on sustaining a clinically acceptable view over time while chest wall, heart, and respiration perturb it. Reported endpoints emphasize search efficiency, success rate, or one-shot attainment; sustained quality stability, perturbation recovery latency, and maintenance duration are rarely measured. Echo-Robot's published method is, by its own design, a single-acquisition pipeline that converges on a view and ends.
+
+**Priority:** Core. **Readiness:** Needs operationalization (project-side maintenance and recovery metric definitions owed; see 9E).
+
+**Use in:** Innovation, aims (Aim 2 framing), approach (perturbation experiments), oral defense.
+
+**Lit anchor:** F3b, F4, F6.
+
+**Evidence:**
+- Primary: [M30], [M40], [M42]
+
+**Guardrail:** Attainment-vs-maintenance is the project's structural distinction. Keep the two terms separable throughout drafting — do not collapse "view-attainment success rate" and "view-maintenance duration" into a single "scan success" metric, which would erase the gap. Frame Echo-Robot's single-acquisition design as a fair description of its published scope, not a weakness of the system.
+
+**Cross-claim:** 4G, 5B, 6B, 6C, 9D, 9E.
+
+---
+
+### 4G. Integration gap — realistic TTE disturbance stack rarely jointly evaluated
+
+**Claim:** Respiratory motion, rib interference, lung interference, dynamic acoustic coupling drift, and recovery after view loss are the disturbances that make TTE acquisition difficult — but they are rarely jointly evaluated in the closest cardiac/TTE prior art. Shida 2025 addresses rib- and lung-induced local optima as a search problem; An+Ko 2026 addresses respiratory compensation; Bi 2026 addresses intercostal path planning under ribs in simulation. No accessible cardiac/TTE prior system tests a coordinated bundle of these disturbances under transthoracic conditions with a consistent endpoint set.
+
+**Priority:** Core. **Readiness:** Ready now (gap framing); project-side perturbation protocol is operationalization downstream.
+
+**Use in:** Innovation, approach (perturbation design), oral defense.
+
+**Lit anchor:** F3b, F7, F8.
+
+**Evidence:**
+- Primary: [M30], [M40], [M97]
+- Supporting: [M28]
+
+**Guardrail:** Acknowledge prior systems that address individual disturbances (Shida 2025 ribs/lungs; An+Ko respiration; Bi intercostal planning). The gap is the *joint* evaluation of the disturbance stack under transthoracic conditions, not the absence of any disturbance work. Do not claim "no one has addressed respiration in robotic echo."
+
+**Cross-claim:** 4F, 8E, 9E, 10E.
+
+---
+
+### 4H. Integration gap — endpoint heterogeneity prevents standardized cross-system comparison
+
+**Claim:** Closed-loop cardiac robotic systems report fragmented endpoints — registration accuracy, force tracking, search efficiency, localization success rate, view-classification confidence, image-quality score, comfort, repeatability — but no consistent benchmark set spans the staged validation chain (simulation → phantom → volunteer) the project plans to use. Cross-system comparison is structurally limited by this measurement heterogeneity, not by an absence of measurement.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Approach (endpoint design rationale), innovation, oral defense ("how will you compare to prior systems?").
+
+**Lit anchor:** F3b, F5.
+
+**Evidence:**
+- Primary: [M49], [M30], [M40]
+
+**Guardrail:** This is a measurement-side gap, not a critique of individual papers. Each prior system measured what its scope allowed. The proposal's response is internal baselines on matched endpoints under matched conditions, not external benchmark forcing across systems with different scope.
+
+**Cross-claim:** 5A, 9A, 9D, 9E, 9F.
+
+---
+
+### 4I. Learned probe guidance / world models as adjacent method space (not project commitments)
+
+**Claim:** Learned probe-guidance models, ultrasound world models, and vision-language-action systems for robotic acquisition are emerging as an adjacent method space for runtime acquisition guidance. They are present in the literature as explicit method commitments in some recent systems and as a research direction in others. The proposal acknowledges this method space as context but does not adopt any specific learned-guidance architecture as a project commitment — the contribution is integration-claim-driven and remains algorithm- and platform-agnostic.
+
+**Priority:** Guardrail. **Readiness:** Ready now.
+
+**Use in:** Innovation (method-space framing), approach (boundary on what's not a project commitment), oral defense (preempts "should you use a world model?").
+
+**Lit anchor:** F4.
+
+**Evidence:**
+- Primary: [M58]
+- Supporting: [M59], [M60], [M61]
+
+**Guardrail:** Do not commit the project to any specific learned-guidance architecture, world-model framework, or VLA system. The platform-neutrality posture (1C, §10 hardware-details "Platform-neutrality" row) extends to perception architectures. Cite this method space to demonstrate awareness, not to declare a methods commitment.
+
+**Cross-claim:** 1C, 7K, 11G.
 
 ---
 
 ## 5. Comparator Positioning
 
-*(Scaffold only — schema-based entries and matrix body to be filled in subsequent chunks.)*
+Five synthesis-class claims position the proposal relative to prior systems, and one inline comparator matrix (a) gives per-system detail for the 13 named systems most likely to come up in committee discussion. The standalone claims earn their own entries because each carries a distinct guardrail and a distinct proposal use; the matrix carries the per-system specifics that would over-inflate the section as separate claim entries.
 
-- 5A — Cardiac robotic precedent is fragmented across PLAX-only, navigation-only, and force-only systems
-- 5B — Echo-Robot `[M30]` anchor: most complete cardiac demonstration; what it did and did not close
-- 5C — Teleoperation cluster: robot-mediated remote acquisition ≠ closed-loop acquisition
-- 5D — Non-cardiac autonomous cluster: anatomy-specific autonomy raises the bar without solving TTE
-- 5E — AI-guided human-operator cluster: real-time feedback improves human scanning ≠ embodied robotic acquisition
+---
+
+### 5A. Cardiac robotic precedent is fragmented across PLAX-only, navigation-only, and force-only systems
+
+**Claim:** The cardiac robotic acquisition literature exists but is fragmented across substantively different system designs — a simulation-stage view-navigation framework (Soemantoro), a PLAX-specific robotic acquisition pipeline (Shida 2023), a DRL-based heart-component search system (Shida 2025), a force-pose-image cardiac scanning robot (Tang), a posture-managed seated-access system (Shida posture), a semi-autonomous TTE local-search pipeline from manual initialization (Echo-Robot), and adjacent robot-arm-assisted feasibility work (Windram, Alquwaynim). No single system covers the integration target — runtime image-quality-driven force-pose adaptation for selected standard TTE views with explicit maintenance and recovery endpoints.
+
+**Priority:** Core. **Readiness:** Ready now.
+
+**Use in:** Significance (field-positioning paragraph), innovation (gap synthesis), oral defense (frames the matrix).
+
+**Lit anchor:** F3b, F6.
+
+**Evidence:**
+- Primary: [M30], [M40], [M41], [M42]
+- Supporting: [M84], [M94], [M29], [M43], [M46], [M47], [M81]
+
+**Guardrail:** "Fragmented" describes scope coverage of the integration target, not the rigor of individual systems within their scope. Each cited system advances a real subproblem. Always pair the fragmentation claim with the comparator matrix entries — do not let it stand alone as a global dismissal.
+
+**Cross-claim:** 4F, 5B, 5D, 5E.
+
+---
+
+### 5B. Echo-Robot `[M30]` anchor: most complete cardiac demonstration; what it did and what it did not close
+
+**Claim:** Echo-Robot is the most complete cardiac robotic acquisition system in the current peer-reviewed corpus and the comparator a well-prepared committee member is most likely to cite. It demonstrates a UR16e collaborative manipulator with ultrasound-only sensing, an image-quality CNN and apical-view CNN, spiral position search, and stepwise orientation refinement for A4Ch and A2Ch on a cardiac simulator (~78% A4Ch diagnostic-quality rate in a 6×6 cm starting zone). It does *not* close: joint image-quality-driven force-pose adaptation (force is z-axis-only constant-force compliance, decoupled from the image-quality CNN), sustained view maintenance under perturbation (single-acquisition pipeline by published design), or human-subject validation (HeartWorks phantom, single body model). The authors themselves identify patient motion as unaddressed and propose admittance control as future work.
+
+**Priority:** Core. **Readiness:** Ready now.
+
+**Use in:** Significance, innovation (dedicated anchor-comparator paragraph), oral defense (dedicated answer to "what about Echo-Robot?").
+
+**Lit anchor:** F3b, F6.
+
+**Evidence:**
+- Primary: [M30]
+
+**Guardrail:** Cite Echo-Robot precisely, not as a strawman. The "what it did + what it did not close" framing is the corpus-supported position drawn from the authors' own published limitations. Do not soften "did not close" — the limits are explicit in the paper. Do not exaggerate either: the system is meaningfully cardiac-targeted and produces real ~78% A4Ch attainment in its tested zone. Treat as the most important named anchor in the comparator set.
+
+**Cross-claim:** 4D, 4F, 4G, 5A.
+
+---
+
+### 5C. Teleoperation cluster: robot-mediated remote acquisition ≠ closed-loop acquisition
+
+**Claim:** Teleoperated and telerobotic ultrasound systems (Arbeille tele-echocardiography, Sharifi impedance-controlled moving-organ tele-echography, Solvin teleoperated robotic echo pilot) demonstrate robot-mediated remote acquisition under continuous human control. They solve a workflow / access problem, not a closed-loop acquisition problem. The human remains the online perception-action controller; the robot redistributes that controller spatially.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Significance (preempts "you could just teleoperate"), innovation (boundary), oral defense.
+
+**Lit anchor:** F6.
+
+**Evidence:**
+- Primary: [M85], [M80], [M86]
+
+**Guardrail:** Position teleoperation respectfully as solving a different problem class, not as failed autonomy. Do not present lower image quality in teleoperated studies as evidence that robot-mediated echo is ineffective — that misreads the comparator. The 5C distinction is "human-in-the-loop spatial redistribution ≠ closed-loop perception-control integration."
+
+**Cross-claim:** 3B, 11J.
+
+---
+
+### 5D. Non-cardiac autonomous cluster: anatomy-specific autonomy raises the bar without solving TTE
+
+**Claim:** Non-cardiac autonomous robotic ultrasound systems (Su thyroid, Jiang carotid, Hennersperger MRI-guided, Virga aortic, Huang carotid imitation-learning, Welleweerd breast acquisition, Ning soft-tissue force) demonstrate that anatomy-specific autonomy with real-time image-driven, force-aware adaptation can reach high performance and human-subject reproducibility. They target anatomies with materially different access geometry, broader acoustic windows, lower respiratory and cardiac motion contributions, and less rib occlusion than TTE. Treating these as evidence that TTE acquisition has been solved is a category error; treating them as background feasibility evidence and method analogue is the defensible interpretation. Non-cardiac autonomy raises the integration bar for cardiac without solving it.
+
+**Priority:** Core. **Readiness:** Ready now.
+
+**Use in:** Significance (preempts "didn't Su / Jiang solve this?"), innovation (sharpens TTE-specific gap), oral defense (mandatory answer).
+
+**Lit anchor:** F3b, F6.
+
+**Evidence:**
+- Primary: [M26], [M54]
+- Supporting: [M50], [M90], [M91], [M92], [M93]
+
+**Guardrail:** Acknowledge non-cardiac autonomy as strong integration evidence in easier anatomies. Do not dismiss as "different problem" without naming the specific anatomical and acoustic asymmetry — intercostal access, rib shadowing, narrow acoustic windows, combined cardiac and respiratory motion. Naming the asymmetry is the answer: it concedes the integration class is tractable while preserving the TTE-specific gap.
+
+**Cross-claim:** 3C, 4E, 4F, 5A, 11J.
+
+---
+
+### 5E. AI-guided human-operator cluster: real-time feedback improves human scanning ≠ embodied robotic acquisition
+
+**Claim:** Real-time AI-guidance systems for echocardiography (Narang novice guidance, Mor-Avi diagnostic-suitability guidance, Sabo experienced-operator standardization, Cardiac Copilot world-model probe guidance) demonstrate that runtime acquisition-side feedback materially improves human scanning across novice and experienced operator levels. They are strong evidence for the value of runtime acquisition feedback. They leave physical execution to a person and therefore do not constitute embodied robotic acquisition under contact, force, and execution constraints.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Significance, innovation (positions where the perception signal has been shown to add value for humans), oral defense.
+
+**Lit anchor:** F6.
+
+**Evidence:**
+- Primary: [M22], [M17], [M95], [M96]
+
+**Guardrail:** Treat AI-guidance systems as strong comparators for any claim about runtime acquisition feedback — they prove the value of the signal class. Distinguish "disembodied guidance to a human" from "embodied control by a robot" on first mention. Do not present AI-guided systems as robotic systems and do not present them as solving the closed-loop acquisition problem.
+
+**Cross-claim:** 4B, 11J.
+
+---
 
 ### Comparator matrix (a)
 
 | System | Sources `[Mxx]` | Anatomy | Autonomy class | What it demonstrated | What it did NOT close | Proposal use |
 |---|---|---|---|---|---|---|
-| Echo-Robot | [M30] | | | | | |
-| Shida 2023 PLAX | [M40] | | | | | |
-| Tang 2024 cardiac scanning robot | [M42] | | | | | |
-| Shida 2025 DRL TTE navigation | [M84] | | | | | |
-| Soemantoro 2023 AI navigation | [M41] | | | | | |
-| Hao 2025 physician+ML | [M43] | | | | | |
-| Hao 2024 visual navigation | [M46] | | | | | |
-| Shida 2023 posture | [M94] | | | | | |
-| Cao 2026 anatomical-prior | [M29] | | | | | |
-| Windram 2025 PoC / 2026 pilot | [M47], [M81] | | | | | |
-| An+Ko 2026 respiratory | [M97] | | | | | |
-| Zakeri 2026 DRL visual-servo | [M98] | | | | | |
-| Alquwaynim 2026 fusion-echo | [M99] | | | | | |
+| Echo-Robot | [M30] | TTE; A4Ch primary, A2Ch by rotation | Semi-autonomous (manual init + spiral search + stepwise orientation refinement) | UR16e + ultrasound-only sensing + image-quality CNN + apical-view CNN; ~78% A4Ch diagnostic-quality rate in 6×6 cm starting zone on cardiac simulator | Joint image-quality-driven force-pose adaptation (force = z-axis constant-force only, decoupled from CNN); view maintenance and perturbation recovery (single-acquisition pipeline by design); human-subject validation (phantom only); patient motion (authors flag as unaddressed) | Anchor comparator — dedicated paragraph in significance and oral defense; closest named TTE system |
+| Shida 2023 PLAX | [M40] | TTE / PLAX | Semi-autonomous to supervised autonomous robotic acquisition | One of the few named robotic TTE standard-view acquisition systems; PLAX acquisition pipeline with reported per-cohort success | Selected-view-set scope; sustained view maintenance and recovery; full force-pose-image joint adaptation; broad cohort generalization | Cited to prevent "first robotic PLAX" overreach; PLAX precedent for §7 view-subset (7B) |
+| Tang 2024 cardiac scanning robot | [M42] | Cardiac imaging region | Supervised autonomous | Physical cardiac robot integrating image-servo orientation with axial admittance compensation; posture recognition + body-surface point-cloud path planning; validated on human and cardiac models | Defined selected-TTE-view diagnostic-quality endpoints; explicit view maintenance and perturbation recovery; image-quality-driven force adaptation (force is admittance-compensated, not image-driven) | Cited to prevent "no one has cardiac force-pose-image integration" overreach; closest direct comparator alongside Echo-Robot |
+| Shida 2025 DRL TTE navigation | [M84] | TTE / heart-component search | Supervised autonomous (DRL) | DRL navigation reduces time cost and avoids local optima from ribs, lungs, fat; ethics-approved human-participant study with optimal-solution rate, confidence loss, inspection time as endpoints | Selected-view diagnostic-quality attainment with full image-quality scoring; sustained maintenance; joint force-pose adaptation | Cited to prevent "no one has addressed rib/lung optima in robotic TTE search" overreach; supports 4G disturbance-stack framing |
+| Soemantoro 2023 AI navigation | [M41] | Cardiac standard views (PLAX, PSAX, A4Ch, A2Ch, A3Ch) | Simulation-stage autonomous navigation framework | Explicit cardiac standard-view navigation framework with image-quality grading, probe localization, search algorithm; model accuracies and search-area behavior on HeartWorks simulator | Physical robot embodiment; force / contact realism; volunteer or phantom evaluation; rib / coupling / respiration disturbance handling | Cited to prevent "no one has formulated standard-view cardiac navigation logic" overreach; logic-level direct comparator only |
+| Hao 2025 physician + ML | [M43] | Cardiac ultrasound scanning | Semi-autonomous (physician expertise + machine intelligence hybrid) | Hybrid attainment-oriented cardiac US scanning combining physician inputs with ML | Autonomous closed-loop perception-control integration; selected TTE diagnostic-view endpoints; maintenance under disturbance | Cited as adjacent hybrid attainment work; positions the project's autonomy class against physician-in-loop hybrids |
+| Hao 2024 visual navigation | [M46] | Cardiac ultrasound | Preliminary visual navigation (operator-driven) | Prior-knowledge-based visual navigation system for cardiac US scanning; preliminary testing reported | Robotic embodied acquisition (operator drives probe); diagnostic-quality endpoint set; integration with force control | Cited as early visual-navigation precedent for cardiac US; weight as preliminary record |
+| Shida 2023 seated-style posture | [M94] | TTE access via seated patient configuration | Semi-autonomous (posture-management bounded autonomy) | Bounded autonomy for cardiac acquisition setup; posture-controlled seated cardiac access with body-burden indicators | Runtime view-quality control; selected diagnostic-view attainment; closed-loop acquisition during scanning (focuses on access/setup) | Cited in posture/access subdomain; not a runtime view-quality controller; distinct from Shida 2023 PLAX and Shida 2025 DRL |
+| Cao 2026 anatomical-prior | [M29] | Cardiac standard views | Autonomous cardiac view acquisition framework | Anatomical-prior-driven framework for cardiac standard-view acquisition; simulation and phantom validation | Human TTE evaluation; sustained view maintenance; consistent endpoint set across staged validation | Cited as emerging cardiac autonomy work; weight as preprint / accepted record |
+| Windram 2025 PoC / 2026 pilot | [M47], [M81] | Cardiac echo (parasternal + apical) | Robot-arm-assisted, human-in-the-loop | Proof-of-concept (31 volunteers) and pilot human-subject evaluation of robot-arm-assisted echo; mostly diagnostic-quality images, low-force acquisition, with continuing sonographer probe control | Closed-loop autonomy (sonographer continues to manipulate probe remotely in real time); image-quality-driven force-pose adaptation; sustained maintenance under autonomous control | Cited as robot-assisted human-subject feasibility evidence; conference abstract + pilot record — weight cautiously |
+| An+Ko 2026 respiratory | [M97] | TTE cardiac scanning | Supervised autonomous (cardiac robotic-US system) | Patient posture identification + respiratory motion compensation via deep learning; cardiac robotic-US system targeting the respiratory disturbance | Joint diagnostic-view attainment + maintenance + force-pose integration as one closed loop; broader TTE disturbance bundle; selected-view endpoint set | Cited in disturbance-stack discussion (4G); direct comparator for respiratory subproblem |
+| Zakeri 2026 DRL visual-servo | [M98] | Cardiac echo | Supervised autonomous (DRL visual-servoing) | DRL-based ultrasound visual-servoing scheme for autonomous robotic echo; simulation and phantom validation | Human-subject validation; force-pose joint adaptation under contact realism; sustained view maintenance and recovery | Cited as recent DRL visual-servo precedent; sim+phantom scope only |
+| Alquwaynim 2026 fusion-echo | [M99] | TTE LV multi-apical | Robot-arm-assisted (operator-controlled probe) | Robotic-arm-assisted multi-apical-view 3-D fusion echocardiography for enhanced LV assessment | Autonomous robotic acquisition (operator controls probe); image-quality-driven closed loop; selected-view attainment endpoint set | Cited in fusion / robot-assisted subdomain; positions the project's autonomy class above operator-controlled robot-arm work |
 
 ---
 
