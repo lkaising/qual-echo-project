@@ -469,8 +469,10 @@ The project's literature is organized in `03_literature/` by proposal function. 
 | `04_methods_and_control/` | Approach, not B&S | Methods substrate. Read so the writer can correctly route this material *out* of B&S. |
 | `05_validation_models/` | Approach, not B&S | Validation regime. Out of B&S. |
 | `06_competitors_and_prior_systems/` | Innovation (and selectively Move 2 if needed) | Direct comparator analysis. Largely Innovation. |
+| `07_methods_extraction/` | Approach, not B&S | Methods-corpus extraction. Out of B&S. |
+| `08_hardware_and_system_architecture/` | Approach, not B&S | Hardware and architecture corpus. Out of B&S. |
 
-If the writer is reaching for a citation from `04_methods_and_control/` to make a B&S point, the point is almost certainly an Approach point in disguise.
+If the writer is reaching for a citation from `04_methods_and_control/`, `05_validation_models/`, `07_methods_extraction/`, or `08_hardware_and_system_architecture/` to make a B&S point, the point is almost certainly an Approach point in disguise.
 
 ### C. Project-claim sources
 
@@ -483,6 +485,10 @@ The current articulation of project claims lives across multiple files, not in a
 | `03_literature/03_core_research_gap/closed_loop_tte_core_research_gap.md` | Current synthesis | Primary source for the barrier statement and persistence reasons. |
 | `03_literature/03_core_research_gap/cardiac_view_selection_for_closed_loop_acquisition.md` | Current synthesis | Source for view-selection rationale; consult primarily for Aims-level decisions, secondarily for B&S framing. |
 | `03_literature/04_methods_and_control/enabling_technologies_for_closed_loop_tte_acquisition.md` | Current synthesis | Methods substrate. Read so the writer can route methods material *out* of B&S; rarely cited directly in B&S itself. |
+| `03_literature/05_validation_models/staged_validation_models_for_closed_loop_tte_acquisition.md` | Current synthesis | Validation-regime substrate. Largely Approach; rarely cited directly in B&S. May inform Move 4 (persistence) where the validation gap is part of why the integration barrier persists. |
+| `03_literature/06_competitors_and_prior_systems/prior_systems_and_comparator_positioning_for_closed_loop_tte.md` | Current synthesis | Comparator positioning. Largely Innovation; selectively cited in Move 2 (field state) when distinguishing prior cardiac/TTE-adjacent systems from the proposed work. Primary source for the Step 8 comparator pass. |
+| `03_literature/07_methods_extraction/methods_corpus.md` | Current synthesis | Methods substrate. Out of B&S; routed to Approach. |
+| `03_literature/08_hardware_and_system_architecture/architecture_corpus.md` | Current synthesis | Hardware and architecture substrate. Out of B&S; routed to Approach. |
 | `04_proposal_development/claim_bank.md` | **Literature-integrated claim catalog** | Source-attached, claim-indexed catalog (rewritten 2026-05-18) covering significance, integration-gap, comparator-positioning, hypothesis-aligned, view-subset, validation-strategy, measurement-endpoint, hardware-bracket, guardrail, and framing claims. Use as the primary lift-source for B&S drafting. Where the claim bank and an F-file synthesis diverge on a detail, the F-file `[Mxx]` evidence is the authoritative trace (the claim bank is the inverse index). |
 
 The claim bank and the `03_literature/` synthesis files are complementary canonical artifacts: the claim bank is the source-attached inverse index keyed by claim, and the synthesis files are the narrative articulations keyed by literature theme. Writers should lift claims and evidence handles from the claim bank, then consult the corresponding F-file for the surrounding narrative and authoritative `[Mxx]` traces.
