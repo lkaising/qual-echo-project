@@ -1,6 +1,6 @@
 # Step 2: Thesis, Barrier, and Aims Trace
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

@@ -1,6 +1,6 @@
 # Step 3: Five-Move Map and Anchored Objection Map
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

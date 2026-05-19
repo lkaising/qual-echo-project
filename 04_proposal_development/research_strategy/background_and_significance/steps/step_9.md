@@ -1,6 +1,6 @@
 # Step 9: Compression and Coherence Polish
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

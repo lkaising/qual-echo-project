@@ -1,6 +1,6 @@
 # Step 8: Scope, Comparator, and Citation Discipline Pass
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

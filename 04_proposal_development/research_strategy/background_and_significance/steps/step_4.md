@@ -1,6 +1,6 @@
 # Step 4: Evidence Bins and Citation Budget
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

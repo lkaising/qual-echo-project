@@ -1,6 +1,6 @@
 # Step 6: Draft v0 Within Paragraph Word Budgets
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

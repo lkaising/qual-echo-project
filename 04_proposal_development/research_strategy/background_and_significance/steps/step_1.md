@@ -1,6 +1,6 @@
 # Step 1: Constraint and Guardrail Brief
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

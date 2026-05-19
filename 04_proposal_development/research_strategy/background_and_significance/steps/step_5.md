@@ -1,6 +1,6 @@
 # Step 5: Paragraph Architecture and Load-Bearing Sentences
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

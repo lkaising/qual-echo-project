@@ -1,6 +1,6 @@
 # Step 7: Integrated Six-Test Argument Audit
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 

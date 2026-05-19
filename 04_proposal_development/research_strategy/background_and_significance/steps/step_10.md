@@ -1,6 +1,6 @@
 # Step 10: Oral-Defense Extraction and Terminal Handoff
 
-> **Before starting:** complete the Agent Bootstrap in `README.md`.
+> **Before starting:** complete the Agent Bootstrap in `AGENT_BOOTSTRAP.md`.
 
 ## Purpose
 
