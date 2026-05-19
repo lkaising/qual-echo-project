@@ -15,9 +15,9 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 1 `B&S working brief`
-- Step 4 `Evidence bins and citation budget`
-- Step 5 `Paragraph architecture and load-bearing sentences`
+- Step 1 working brief: `04_proposal_development/research_strategy/background_and_significance/outputs/step_1_working_brief.md`
+- Step 4 evidence bins and citation budget: `04_proposal_development/research_strategy/background_and_significance/outputs/step_4_evidence_and_citation_budget.md`
+- Step 5 paragraph architecture: `04_proposal_development/research_strategy/background_and_significance/outputs/step_5_paragraph_architecture.md`
 
 Protocol:
 
@@ -37,7 +37,8 @@ While drafting:
 
 ## Output Artifact
 
-`Draft v0 plus draft log`
+**Name:** `Draft v0 plus draft log`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_6_draft_v0.md`
 
 Draft log:
 
@@ -59,4 +60,4 @@ Material parked for oral defense:
 - Any new evidence lookup follows the B&S Evidence Retrieval Protocol.
 - The draft log captures uncertainty instead of hiding it.
 
-Drift warnings: see guide §7, Drift 1, Drift 2, Drift 3, Drift 4, Drift 5, Drift 6, Drift 7, Drift 8, Drift 9, Drift 10, Drift 11, Drift 12.
+Drift warnings: see guide §7, Drift 2, Drift 4, Drift 5, Drift 6, Drift 7, Drift 8, Drift 9, Drift 10, Drift 12.

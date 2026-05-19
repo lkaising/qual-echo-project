@@ -33,7 +33,8 @@ The brief should answer:
 
 ## Output Artifact
 
-`B&S working brief`
+**Name:** `B&S working brief`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_1_working_brief.md`
 
 Recommended structure:
 
@@ -54,6 +55,6 @@ Guide references:
 - The brief states B&S as a funnel argument, not a literature review.
 - The brief names the boundary with Specific Aims, Innovation, and Approach.
 - The brief points to guide §11D for vocabulary discipline.
-- The brief is short enough to consult during every later step.
+- The brief fits on one page.
 
 Drift warnings: see guide §7, Drift 2, Drift 4, Drift 5, Drift 6, Drift 7, Drift 8, Drift 10, Drift 11.

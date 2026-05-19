@@ -12,9 +12,9 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 2 `Thesis, barrier, and aims-trace packet`
-- Step 5 `Paragraph architecture and load-bearing sentences`
-- Step 6 `Draft v0 plus draft log`
+- Step 2 thesis and aims-trace packet: `04_proposal_development/research_strategy/background_and_significance/outputs/step_2_thesis_and_aims_trace.md`
+- Step 5 paragraph architecture: `04_proposal_development/research_strategy/background_and_significance/outputs/step_5_paragraph_architecture.md`
+- Step 6 draft v0: `04_proposal_development/research_strategy/background_and_significance/outputs/step_6_draft_v0.md`
 
 ## Task
 
@@ -33,7 +33,8 @@ This step remains separate from Steps 8 and 9 because it audits argument structu
 
 ## Output Artifact
 
-`Integrated six-test audit memo plus Draft v1`
+**Name:** `Integrated six-test audit memo plus Draft v1`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_7_audit_and_draft_v1.md`
 
 Audit memo:
 

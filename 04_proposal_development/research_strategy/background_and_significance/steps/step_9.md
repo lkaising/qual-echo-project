@@ -14,10 +14,10 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 1 `B&S working brief`
-- Step 2 `Thesis, barrier, and aims-trace packet`
-- Step 7 `Integrated six-test audit memo plus Draft v1`
-- Step 8 `Scope, comparator, and citation discipline memo plus Draft v2`
+- Step 1 working brief: `04_proposal_development/research_strategy/background_and_significance/outputs/step_1_working_brief.md`
+- Step 2 thesis and aims-trace packet: `04_proposal_development/research_strategy/background_and_significance/outputs/step_2_thesis_and_aims_trace.md`
+- Step 7 audit memo and Draft v1: `04_proposal_development/research_strategy/background_and_significance/outputs/step_7_audit_and_draft_v1.md`
+- Step 8 discipline memo and Draft v2: `04_proposal_development/research_strategy/background_and_significance/outputs/step_8_discipline_and_draft_v2.md`
 
 ## Task
 
@@ -39,9 +39,12 @@ Then run a coherence polish:
 - Confirm the reader can follow the funnel without internal notes.
 - Keep the barrier paragraph intellectually central.
 
+Then run guide §12's sub-checklists (argument, field framing, border discipline, scope discipline, project fit, readability). Mark `[ ]` failures and resolve them before declaring Step 9 done.
+
 ## Output Artifact
 
-`Near-final B&S draft plus compression log`
+**Name:** `Near-final B&S draft plus compression log`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_9_near_final_draft.md`
 
 Compression log:
 
@@ -53,6 +56,7 @@ Citation-budget check:
 Cuts made:
 Material parked:
 Remaining risks:
+Guide §12 sub-checklist results:
 ```
 
 ## Done Criteria
@@ -61,6 +65,6 @@ Remaining risks:
 - The paragraph allocation follows guide §3.
 - The citation load follows guide §8.
 - The barrier-to-hypothesis logic is clear.
-- Guide §12 can be run with no major failures.
+- Guide §12 sub-checklists pass; any `[ ]` items are resolved.
 
 Drift warnings: see guide §7, Drift 1, Drift 3, Drift 4, Drift 5, Drift 6, Drift 7, Drift 11, Drift 12.

@@ -15,8 +15,8 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 1 `B&S working brief`
-- Step 2 `Thesis, barrier, and aims-trace packet`
+- Step 1 working brief: `04_proposal_development/research_strategy/background_and_significance/outputs/step_1_working_brief.md`
+- Step 2 thesis and aims-trace packet: `04_proposal_development/research_strategy/background_and_significance/outputs/step_2_thesis_and_aims_trace.md`
 
 Protocol:
 
@@ -36,7 +36,8 @@ No objection row may float free of these anchors. The map is for defense posture
 
 ## Output Artifact
 
-`Five-move map plus anchored objection/defense map`
+**Name:** `Five-move map plus anchored objection/defense map`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_3_move_and_objection_map.md`
 
 Five-move map:
 

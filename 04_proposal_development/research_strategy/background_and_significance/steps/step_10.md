@@ -13,9 +13,9 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 2 `Thesis, barrier, and aims-trace packet`
-- Step 3 `Five-move map plus anchored objection/defense map`
-- Step 9 `Near-final B&S draft plus compression log`
+- Step 2 thesis and aims-trace packet: `04_proposal_development/research_strategy/background_and_significance/outputs/step_2_thesis_and_aims_trace.md`
+- Step 3 move and objection map: `04_proposal_development/research_strategy/background_and_significance/outputs/step_3_move_and_objection_map.md`
+- Step 9 near-final draft and compression log: `04_proposal_development/research_strategy/background_and_significance/outputs/step_9_near_final_draft.md`
 
 ## Task
 
@@ -41,7 +41,8 @@ Handoff note:
 
 ## Output Artifact
 
-`Spoken-narrative card plus objection-anticipation list plus handoff note`
+**Name:** `Spoken-narrative card plus objection-anticipation list plus handoff note`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_10_handoff_card.md`
 
 Handoff note:
 

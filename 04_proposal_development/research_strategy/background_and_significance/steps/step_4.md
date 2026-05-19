@@ -18,8 +18,8 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 2 `Thesis, barrier, and aims-trace packet`
-- Step 3 `Five-move map plus anchored objection/defense map`
+- Step 2 thesis and aims-trace packet: `04_proposal_development/research_strategy/background_and_significance/outputs/step_2_thesis_and_aims_trace.md`
+- Step 3 move and objection map: `04_proposal_development/research_strategy/background_and_significance/outputs/step_3_move_and_objection_map.md`
 
 Protocol:
 
@@ -35,7 +35,8 @@ Then create a citation budget that keeps B&S within its share of the two-page Re
 
 ## Output Artifact
 
-`Evidence bins and citation budget`
+**Name:** `Evidence bins and citation budget`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_4_evidence_and_citation_budget.md`
 
 Evidence bins:
 

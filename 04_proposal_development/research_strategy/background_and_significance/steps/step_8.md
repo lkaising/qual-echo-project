@@ -16,9 +16,9 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 3 `Five-move map plus anchored objection/defense map`
-- Step 4 `Evidence bins and citation budget`
-- Step 7 `Integrated six-test audit memo plus Draft v1`
+- Step 3 move and objection map: `04_proposal_development/research_strategy/background_and_significance/outputs/step_3_move_and_objection_map.md`
+- Step 4 evidence bins and citation budget: `04_proposal_development/research_strategy/background_and_significance/outputs/step_4_evidence_and_citation_budget.md`
+- Step 7 audit memo and Draft v1: `04_proposal_development/research_strategy/background_and_significance/outputs/step_7_audit_and_draft_v1.md`
 
 ## Task
 
@@ -43,7 +43,8 @@ Citation pass:
 
 ## Output Artifact
 
-`Scope, comparator, and citation discipline memo plus Draft v2`
+**Name:** `Scope, comparator, and citation discipline memo plus Draft v2`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_8_discipline_and_draft_v2.md`
 
 Discipline memo:
 

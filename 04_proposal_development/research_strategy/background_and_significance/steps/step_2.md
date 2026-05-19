@@ -16,7 +16,7 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 1 `B&S working brief`
+- Step 1 working brief: `04_proposal_development/research_strategy/background_and_significance/outputs/step_1_working_brief.md`
 
 ## Task
 
@@ -31,7 +31,8 @@ Then create a trace showing how the B&S barrier supports the central hypothesis 
 
 ## Output Artifact
 
-`Thesis, barrier, and aims-trace packet`
+**Name:** `Thesis, barrier, and aims-trace packet`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_2_thesis_and_aims_trace.md`
 
 Recommended structure:
 

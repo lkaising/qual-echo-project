@@ -12,14 +12,14 @@ Canonical files:
 
 Prior-step artifacts:
 
-- Step 1 `B&S working brief`
-- Step 2 `Thesis, barrier, and aims-trace packet`
-- Step 3 `Five-move map plus anchored objection/defense map`
-- Step 4 `Evidence bins and citation budget`
+- Step 1 working brief: `04_proposal_development/research_strategy/background_and_significance/outputs/step_1_working_brief.md`
+- Step 2 thesis and aims-trace packet: `04_proposal_development/research_strategy/background_and_significance/outputs/step_2_thesis_and_aims_trace.md`
+- Step 3 move and objection map: `04_proposal_development/research_strategy/background_and_significance/outputs/step_3_move_and_objection_map.md`
+- Step 4 evidence bins and citation budget: `04_proposal_development/research_strategy/background_and_significance/outputs/step_4_evidence_and_citation_budget.md`
 
 ## Task
 
-Use guide §3 and §9, Exercise 5 through Exercise 6, to choose the paragraph architecture. Default to five paragraphs for this project because the field is heterogeneous and direct cardiac/TTE-adjacent work must be acknowledged cleanly before the barrier is named.
+Use guide §3 and §9, Exercise 5 through Exercise 6, to choose the paragraph architecture. Choose four or five paragraphs based on guide §3. The four-paragraph form is typical. The five-paragraph variant is appropriate when the writer must distinguish among three or more autonomy classes, anatomical targets, or methodological lineages before naming the barrier. Record the choice and the reason in the output artifact.
 
 For each paragraph, define:
 
@@ -33,7 +33,13 @@ Then draft 8 to 12 load-bearing sentences that should survive into the final B&S
 
 ## Output Artifact
 
-`Paragraph architecture and load-bearing sentences`
+**Name:** `Paragraph architecture and load-bearing sentences`
+**File:** `04_proposal_development/research_strategy/background_and_significance/outputs/step_5_paragraph_architecture.md`
+
+```text
+Paragraph count chosen: __ (4 or 5)
+Reason:
+```
 
 Paragraph skeleton:
 
@@ -41,21 +47,25 @@ Paragraph skeleton:
 |---|---|---|---|---|---|
 | 1 | Stake |  |  |  |  |
 | 2 | Field state |  |  |  |  |
-| 3 | Closest prior art |  |  |  |  |
+| 3 | Field state (closest prior art) |  |  |  |  |
 | 4 | Barrier and persistence |  |  |  |  |
 | 5 | Opportunity |  |  |  |  |
 
 Load-bearing sentences:
 
 ```text
-1.
-2.
-3.
-4.
-5.
-6.
-7.
+1. Opening stake:
+2. Field-state transition:
+3. Closest-prior-art transition:
+4. Barrier:
+5. Persistence:
+6. Opportunity:
+7. Final transition:
 8.
+9.
+10.
+11.
+12.
 ```
 
 ## Done Criteria
