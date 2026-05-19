@@ -6,7 +6,7 @@
 
 **This document is:** a living guide the writer returns to when drafting B&S, when stress-testing a draft against drift modes, and when preparing the oral defense's opening narrative. It is paired with `04_proposal_development/specific_aims/specific_aims_guide.md`; the two read as siblings and cross-reference rather than overlap.
 
-**This document is not:** a draft of the B&S subsection itself, a literature review, a claim inventory, or a re-statement of the project's scope guardrails. The canonical claim sources are the literature-review synthesis files in `03_literature/` and `04_proposal_development/claim_bank.md` (the latter is a pre-literature-review snapshot and should be consulted alongside, not in place of, the synthesis files). The canonical scope authority is `01_project_baseline/scope_and_non_goals.md`. This guide tells the writer how to deploy that material; it does not substitute for it.
+**This document is not:** a draft of the B&S subsection itself, a literature review, a claim inventory, or a re-statement of the project's scope guardrails. The canonical claim sources are `04_proposal_development/claim_bank.md` (the literature-integrated claim catalog, rewritten 2026-05-18) and the literature-review synthesis files in `03_literature/`. The canonical scope authority is `01_project_baseline/scope_and_non_goals.md`. This guide tells the writer how to deploy that material; it does not substitute for it.
 
 ---
 
@@ -483,9 +483,9 @@ The current articulation of project claims lives across multiple files, not in a
 | `03_literature/03_core_research_gap/closed_loop_tte_core_research_gap.md` | Current synthesis | Primary source for the barrier statement and persistence reasons. |
 | `03_literature/03_core_research_gap/cardiac_view_selection_for_closed_loop_acquisition.md` | Current synthesis | Source for view-selection rationale; consult primarily for Aims-level decisions, secondarily for B&S framing. |
 | `03_literature/04_methods_and_control/enabling_technologies_for_closed_loop_tte_acquisition.md` | Current synthesis | Methods substrate. Read so the writer can route methods material *out* of B&S; rarely cited directly in B&S itself. |
-| `04_proposal_development/claim_bank.md` | **Pre-literature-review snapshot** | Earlier inventory that has not been updated since the literature reviews were completed. Treat as a partial historical record. Where the claim bank and the synthesis files diverge, the synthesis files take precedence. The claim bank is consulted alongside the synthesis files, never in place of them. |
+| `04_proposal_development/claim_bank.md` | **Literature-integrated claim catalog** | Source-attached, claim-indexed catalog (rewritten 2026-05-18) covering significance, integration-gap, comparator-positioning, hypothesis-aligned, view-subset, validation-strategy, measurement-endpoint, hardware-bracket, guardrail, and framing claims. Use as the primary lift-source for B&S drafting. Where the claim bank and an F-file synthesis diverge on a detail, the F-file `[Mxx]` evidence is the authoritative trace (the claim bank is the inverse index). |
 
-The synthesis files in `03_literature/` are the most current articulation of the project's evidence and should be the writer's starting point when drafting B&S. The claim bank is a useful supplementary reference for understanding how the project's claims have evolved, but it is not authoritative in its current form.
+The claim bank and the `03_literature/` synthesis files are complementary canonical artifacts: the claim bank is the source-attached inverse index keyed by claim, and the synthesis files are the narrative articulations keyed by literature theme. Writers should lift claims and evidence handles from the claim bank, then consult the corresponding F-file for the surrounding narrative and authoritative `[Mxx]` traces.
 
 ### D. Scope-guardrail filter applied to B&S
 

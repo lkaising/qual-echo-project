@@ -1163,7 +1163,7 @@ Eleven phrasings to avoid in proposal text, with corpus-supported preferred alte
 
 ## 12. Framing Principles and Committee Strategy
 
-Five drafting heuristics, non-counted in active-title totals. These are committee-strategy principles, not source-attached claims with `[Mxx]` evidence — they live in the claim bank for one-stop drafting and oral-defense lookup. Authoritative source documents are `04_proposal_development/committee_rubric.md` and `rutgers_qual_rules.md`.
+Five drafting heuristics, non-counted in active-title totals. These are committee-strategy principles, not source-attached claims with `[Mxx]` evidence — they live in the claim bank for one-stop drafting and oral-defense lookup. Authoritative source documents are `00_admin/committee_rubric.md` and `00_admin/rutgers_qual_rules.md`.
 
 ---
 
@@ -1173,7 +1173,7 @@ Five drafting heuristics, non-counted in active-title totals. These are committe
 
 **Use in:** Aims-page opening, significance opening, oral defense (opening framing).
 
-**Lit anchor:** Baseline (`committee_rubric.md`).
+**Lit anchor:** Baseline (`00_admin/committee_rubric.md`).
 
 ---
 
@@ -1183,7 +1183,7 @@ Five drafting heuristics, non-counted in active-title totals. These are committe
 
 **Use in:** Structural discipline across all proposal sections; oral defense (when probed on scope).
 
-**Lit anchor:** Baseline (`committee_rubric.md`, anchored to 1B).
+**Lit anchor:** Baseline (`00_admin/committee_rubric.md`, anchored to 1B).
 
 ---
 
@@ -1193,7 +1193,7 @@ Five drafting heuristics, non-counted in active-title totals. These are committe
 
 **Use in:** Aims framing, approach structure, oral defense ("what is your hypothesis?").
 
-**Lit anchor:** Baseline (`committee_rubric.md`, anchored to 1A and 6A–6E).
+**Lit anchor:** Baseline (`00_admin/committee_rubric.md`, anchored to 1A and 6A–6E).
 
 ---
 
@@ -1203,7 +1203,7 @@ Five drafting heuristics, non-counted in active-title totals. These are committe
 
 **Use in:** Structural discipline; oral defense (when distinctness is probed).
 
-**Lit anchor:** Baseline (`rutgers_qual_rules.md`).
+**Lit anchor:** Baseline (`00_admin/rutgers_qual_rules.md`).
 
 ---
 
@@ -1213,7 +1213,7 @@ Five drafting heuristics, non-counted in active-title totals. These are committe
 
 **Use in:** Oral defense (generalization questions); approach (controller-design discussion of confidence handling).
 
-**Lit anchor:** Baseline (`committee_rubric.md`).
+**Lit anchor:** Baseline (`00_admin/committee_rubric.md`).
 
 ---
 
