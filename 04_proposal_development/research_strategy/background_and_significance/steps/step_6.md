@@ -55,6 +55,18 @@ Material parked for Approach:
 Material parked for oral defense:
 ```
 
+---
+
+## Mid-pipeline audit addendum (added 2026-05-19, after Steps 1–5)
+
+A mid-pipeline autopsy was run at the Step 5/6 boundary. See `mid_pipeline_autopsy.md` for the full report. Three carry-forwards apply to drafting in this step:
+
+- **Move 2 / P3 phrasing.** Use Step 5 Slot 3 ("distributed across systems rather than integrated in any one"). The Step 3 output's "no current system covers …" framing is superseded — using it would re-introduce Drift 3. (L3 / R4)
+- **[M30] and [M42] reuse.** Both anchors appear in multiple Step 4 sections with distinct argumentative jobs (§4D / §4E / §4F / §5B). Generalizing them to "prior art" in P4 collapses the distinction. Cross-check each occurrence against its assigned job while drafting. (L4 / R5)
+- **Claim-bank metadata at §4C / §4D / §4E / §4F / §4G.** Known debt (Readiness mismatches, missing `Use-in: significance`). Routed around via Q5/Q7 in Step 4; cleanup is queued for pre-Innovation, not Step 6. Do not chase during drafting. (L1, L2 / R3)
+
+---
+
 ## Done Criteria
 
 - A complete rough B&S draft exists.
