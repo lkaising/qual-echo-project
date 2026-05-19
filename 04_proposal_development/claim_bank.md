@@ -472,7 +472,7 @@ This section combines field-level positioning (4A, 4B), six integration-gap sub-
 
 **Guardrail:** Acknowledge prior systems that address individual disturbances (Shida 2025 ribs/lungs; An+Ko respiration; Bi intercostal planning). The gap is the *joint* evaluation of the disturbance stack under transthoracic conditions, not the absence of any disturbance work. Do not claim "no one has addressed respiration in robotic echo."
 
-**Cross-claim:** 4F, 8E, 9E, 10E.
+**Cross-claim:** 4F, 8A (stage table motion-phantom row), 9E, 10E.
 
 ---
 
@@ -529,7 +529,7 @@ Five synthesis-class claims position the proposal relative to prior systems, and
 
 **Use in:** Significance (field-positioning paragraph), innovation (gap synthesis), oral defense (frames the matrix).
 
-**Lit anchor:** F3b, F6.
+**Lit anchor:** F3a, F3b, F5, F6.
 
 **Evidence:**
 - Primary: [M30], [M40], [M41], [M42]
@@ -640,24 +640,181 @@ Five synthesis-class claims position the proposal relative to prior systems, and
 
 ## 6. Hypothesis-Aligned Predictions
 
-*(Scaffold only — schema-based entries to be filled in subsequent chunks. 6C/6D merge decision deferred to drafting.)*
+Five testable predictions derived from the central hypothesis (1A). All are baseline-defined (`central_hypothesis.md`); 6E is also cross-anchored to `project_brief.md`. 6C and 6D were flagged for possible merge during compression planning but are retained separately here — they address different robustness dimensions (dynamic disturbance vs. condition variability) and may serve different aim paragraphs. Final merge decision deferred to specific-aims drafting.
 
-- 6A — Primary performance prediction: diagnostic-quality views at rates comparable to matched baselines
-- 6B — Higher view-attainment reliability vs. less-integrated baselines
-- 6C — Better view maintenance under perturbation
-- 6D — Less performance degradation across variable acquisition conditions
-- 6E — Perception-control integration is the scientific core (not perception alone, not control alone)
+---
+
+### 6A. Primary performance prediction — diagnostic-quality views at rates comparable to matched baselines
+
+**Claim:** The closed-loop system should attain and maintain diagnostic-quality TTE views for the defined target subset at rates comparable to relevant matched baseline conditions specified per validation stage (e.g., manual acquisition at a defined skill level, or open-loop robotic acquisition).
+
+**Priority:** Core. **Readiness:** Needs operationalization (per-stage baseline definition + matched-condition protocol owed).
+
+**Use in:** Aims page (Aim 2 primary success criterion), approach (success criteria), oral defense.
+
+**Lit anchor:** Baseline.
+
+**Evidence:** Baseline-defined: `central_hypothesis.md` (Comparison logic, primary claim).
+
+**Guardrail:** "Matched baselines" must be defined per stage — phantom-stage baseline ≠ volunteer-stage baseline. State the comparison protocol explicitly. Do not present "comparable to baseline" as equivalent to "better than baseline"; the primary prediction is equivalence in acquisition quality, not superiority. Superiority claims belong to 6B–6D.
+
+**Cross-claim:** 1A, 6B, 6C, 6D, 9A, 9D.
+
+---
+
+### 6B. Higher view-attainment reliability vs. less-integrated baselines
+
+**Claim:** The closed-loop system should attain predefined standard TTE views more consistently than less-integrated baseline conditions lacking image-quality-driven control (e.g., open-loop scripted scanning, image-only pose adjustment without force coupling, force-only stabilization without image feedback).
+
+**Priority:** Core. **Readiness:** Needs operationalization (less-integrated baseline variants must be specified for ablation experiments).
+
+**Use in:** Aims page (Aim 2 attainment endpoint), approach (ablation experiments), oral defense.
+
+**Lit anchor:** Baseline.
+
+**Evidence:** Baseline-defined: `central_hypothesis.md` (predictions: Higher view-attainment reliability).
+
+**Guardrail:** "Less-integrated baselines" must be defined as ablation variants of the same controller, not as different prior systems. External-comparator comparisons run into the endpoint-heterogeneity problem (4H). The reliability comparison is internal-ablation, measured via 9D attainment endpoints.
+
+**Cross-claim:** 1A, 4D, 4F, 6A, 9D.
+
+---
+
+### 6C. Better view maintenance under perturbation
+
+**Claim:** Once a diagnostic-quality view is attained, the closed-loop system should sustain it more robustly than less-integrated baselines in the presence of respiratory motion, cardiac motion, and other dynamic disturbances imposed under controlled severity.
+
+**Priority:** Core. **Readiness:** Needs operationalization (perturbation protocol + maintenance threshold owed; tied to 9E maintenance-and-recovery endpoints).
+
+**Use in:** Aims page (Aim 2 maintenance endpoint), approach (perturbation experiments on motion phantom + volunteer), oral defense.
+
+**Lit anchor:** Baseline.
+
+**Evidence:** Baseline-defined: `central_hypothesis.md` (predictions: Better maintenance under perturbation).
+
+**Guardrail:** Maintenance is the project's structural distinction from attainment-only prior work (per 4F). Keep "maintenance under perturbation" separable from "attainment" in both metric reporting (9D vs. 9E) and prose. Do not let "maintenance" drift into "longer scan" — it is sustained quality above threshold, not duration of contact.
+
+**Cross-claim:** 1A, 4F, 4G, 6D, 9E.
+
+---
+
+### 6D. Less performance degradation across variable acquisition conditions
+
+**Claim:** The closed-loop system should show smaller drops in acquisition performance than less-integrated baselines when tested across a range of acquisition conditions — patient anatomical variability, body habitus, probe-tissue coupling variation, and scanner-setting variation.
+
+**Priority:** Secondary. **Readiness:** Needs operationalization (condition-variation matrix + degradation metric definition owed).
+
+**Use in:** Approach (cross-subject and cross-condition experiments on volunteer stage), oral defense ("how does it generalize?").
+
+**Lit anchor:** Baseline.
+
+**Evidence:** Baseline-defined: `central_hypothesis.md` (predictions: Less performance degradation across variability).
+
+**Guardrail:** "Variable conditions" is different from "dynamic perturbations" (6C). 6D covers static cross-subject and cross-setting variability; 6C covers dynamic disturbance under perturbation. Keep separate during drafting; if drafting reveals they collapse into one paragraph, the merge can happen at that point. Generalization claims must respect 7H patient-and-setting boundary — claims apply to tested conditions only.
+
+**Cross-claim:** 1A, 6C, 7H, 9D, 9E.
+
+---
+
+### 6E. Perception-control integration is the scientific core (not perception alone, not control alone)
+
+**Claim:** The scientific contribution centers on the integration between the perception component (real-time image-quality assessment) and the control component (adaptive force-pose adjustment). The value is in the coupling — what happens when they are connected in a closed loop — not in either component evaluated in isolation.
+
+**Priority:** Core. **Readiness:** Ready now.
+
+**Use in:** Innovation (centerpiece), aims (Aim 1 framing), oral defense ("what's the scientific contribution?").
+
+**Lit anchor:** Baseline.
+
+**Evidence:** Baseline-defined: `central_hypothesis.md` (Control mechanism + Comparison logic); `project_brief.md` (Project Contribution).
+
+**Guardrail:** This does not imply either component is trivial. It means the proposal's distinctive claim is about what the closed loop does, not what perception or control does alone. Pair with 1C (contribution framing) when innovation is articulated. Do not let the framing drift into "we built a perception model" or "we built a controller" — both are method-space, not contribution.
+
+**Cross-claim:** 1A, 1C, 4D, 4E.
 
 ---
 
 ## 7. View-Subset Claims
 
-*(Scaffold only — schema-based entries to be filled in subsequent chunks. Scope-boundary entries live in §11.A.)*
+Four positive view-subset claims defining what the project targets. Scope-boundary claims (7E–7K), formerly co-located with view-subset claims, live in §11.A register.
 
-- 7A — Target view subset: PLAX + mid-papillary PSAX + A4C (with PLAX + A4C fallback)
-- 7B — PLAX and A4C precedent: well-supported as cardiac robotic acquisition targets
-- 7C — Mid-papillary PSAX adds within-window rotation / level-selection control problem
-- 7D — Rib / intercostal acoustic access motivates contact-aware control for parasternal acquisition
+---
+
+### 7A. Target view subset — PLAX + mid-papillary PSAX + A4C (with PLAX + A4C fallback)
+
+**Claim:** The project targets a defined subset of standard TTE views — parasternal long-axis (PLAX), mid-papillary parasternal short-axis (PSAX), and apical four-chamber (A4C), with a PLAX + A4C two-view fallback if the PSAX target proves to add disproportionate difficulty at a given validation stage. The subset is anchored to BSE/ASE minimum-dataset standards (per 9A) and to the views with the strongest cardiac robotic acquisition precedent (per 7B).
+
+**Priority:** Core. **Readiness:** Ready now (subset committed); per-stage fallback criteria are operationalization downstream.
+
+**Use in:** Aims page (Aim scope), approach (target definition), oral defense ("which views?").
+
+**Lit anchor:** F3a; Baseline.
+
+**Evidence:**
+- Primary: [M44], [M45]
+- Baseline-defined: `scope_and_non_goals.md` (View-coverage boundary).
+
+**Guardrail:** Name the target views explicitly in aims-facing documents — leaving them abstract invites the committee to assume all views (per 11E). State the fallback condition explicitly: "PLAX + A4C if PSAX evaluation at a given stage requires disproportionate development effort relative to the integration question being tested." Do not present the subset as comprehensive cardiac coverage.
+
+**Cross-claim:** 7B, 7C, 7H, 9A, 11E.
+
+---
+
+### 7B. PLAX and A4C precedent — well-supported as cardiac robotic acquisition targets
+
+**Claim:** PLAX and A4C are the cardiac standard views with the strongest robotic acquisition precedent in the current corpus. Shida 2023 targets PLAX as one of the few named robotic TTE standard-view acquisition systems; Echo-Robot targets A4Ch (with A2Ch derived by rotation) as its primary acquisition endpoint. Choosing PLAX and A4C as anchor views in the subset aligns the project's target with the prior-art coverage and makes matched-comparison ablation defensible.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Approach (target-selection rationale), oral defense ("why these views?").
+
+**Lit anchor:** F3a.
+
+**Evidence:**
+- Primary: [M30], [M40]
+
+**Guardrail:** Precedent does not mean "solved" — Shida 2023 and Echo-Robot demonstrate attainment in their tested scope but do not close the integration target (per 5A, 5B). Cite as evidence of target plausibility, not as evidence the integration is done.
+
+**Cross-claim:** 5A, 5B, 7A.
+
+---
+
+### 7C. Mid-papillary PSAX adds within-window rotation / level-selection control problem
+
+**Claim:** Including mid-papillary PSAX in the subset adds a control problem absent from PLAX and A4C alone: within-window rotation around the long axis combined with level selection along the chamber. Achieving mid-papillary PSAX requires the controller to do more than reach an acoustic window — it must also adjust rotation and translation along the window to a specific cardiac level. This makes PSAX a more demanding integration test for the closed-loop controller.
+
+**Priority:** Secondary. **Readiness:** Needs operationalization (PSAX-specific success criteria — level-selection tolerance, rotation tolerance — owed).
+
+**Use in:** Approach (target-selection rationale, controller-design rationale), oral defense.
+
+**Lit anchor:** F3a.
+
+**Evidence:**
+- Primary: [M44], [M45]
+- Supporting: [M46]
+
+**Guardrail:** If the PSAX target is dropped under the 7A fallback at a given stage, do not retain PSAX-derived integration claims for that stage. The within-window rotation / level-selection challenge motivates inclusion of PSAX but does not require PSAX to remain in scope at every stage.
+
+**Cross-claim:** 7A, 7B, 9A.
+
+---
+
+### 7D. Rib / intercostal acoustic access motivates contact-aware control for parasternal acquisition
+
+**Claim:** Parasternal acquisition (PLAX and PSAX) is constrained by intercostal acoustic access — the window must be threaded between ribs while maintaining acoustic coupling. This is exactly the contact-and-window-management problem that motivates the project's contact-aware control framing (4E), and it is the same problem space that Bi 2026 addresses for intercostal path planning in simulation and Shida 2023 addresses for PLAX-specific robotic acquisition.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Approach (controller-design rationale for parasternal targets), innovation (links view subset to integration claim 4E), oral defense.
+
+**Lit anchor:** F3a.
+
+**Evidence:**
+- Primary: [M28], [M40]
+
+**Guardrail:** The intercostal-access claim applies to parasternal views (PLAX, PSAX) specifically. A4C apical-window access is different (positioned over the cardiac apex rather than between ribs). Do not generalize "rib interference" across the full subset; A4C has its own acoustic-access constraints (apical foreshortening, intercostal-but-lower-thoracic positioning) that differ from parasternal.
+
+**Cross-claim:** 4E, 4G, 7A, 7B.
 
 ---
 
@@ -816,7 +973,7 @@ Six standalone endpoint claims (9A–9F) plus two preamble notes that carry sect
 
 **Use in:** Approach (Aim 2 endpoints; motion-phantom design), aims, oral defense (explicitly project-introduced endpoint pair).
 
-**Lit anchor:** F7.
+**Lit anchor:** F5, F7.
 
 **Evidence:**
 - Primary: project-defined (no consensus precedent).
@@ -837,7 +994,7 @@ Six standalone endpoint claims (9A–9F) plus two preamble notes that carry sect
 
 **Use in:** Approach (Aim 1 + Aim 2 force-safety reporting), oral defense (force-safety questions).
 
-**Lit anchor:** F7, F8.
+**Lit anchor:** F5, F7, F8.
 
 **Evidence:**
 - Primary: [M82], [M51]
@@ -851,75 +1008,269 @@ Six standalone endpoint claims (9A–9F) plus two preamble notes that carry sect
 
 ## 10. Hardware and Architecture-Bracket Claims
 
-*(Scaffold only — schema-based entries and hardware-details body to be filled in subsequent chunks.)*
+Five standalone hardware claims (10A–10E) plus an inline hardware-details table (c) that carries four secondary decisions (compute substrate, external sensing, gel / coupling management, platform-neutrality) without inflating each into a separate claim entry. The hardware section is bracketed at the class level (DOF / mass / sensing topology / control structure) rather than at the named-product level — see 1C contribution framing and the table (c) Platform-neutrality row.
 
-- 10A — Platform bracket: six- or seven-DOF collaborative arm (UR family or Franka), end-effector mass < 1 kg
-- 10B — Force/torque sensing + safety architecture: end-effector six-axis F/T or joint-torque + hardware-bounded force caps + E-stops + continuous supervisory operator
-- 10C — Ultrasound interface: clinical phased-array cardiac scanner via frame-grabbed B-mode (no RF/IQ access required)
-- 10D — Control architecture: two-rate hierarchy (fast force/impedance loop + slower image-driven adjustment loop)
-- 10E — Respiratory motion handling: prediction or compensation required; precedent on simulator only
+---
+
+### 10A. Platform bracket — six- or seven-DOF collaborative arm, end-effector mass < 1 kg
+
+**Claim:** The project adopts a six- or seven-DOF collaborative manipulator (UR family, Franka-class, or equivalent), end-effector mass under approximately 1 kg, as the platform bracket. This matches the architecture used by the closest cardiac robotic comparators (Echo-Robot UR16e, Tang cardiac scanning robot, Shida PLAX), supports the safety-stack requirements (10B), and admits multiple specific products without committing to one.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Approach (platform description), oral defense (hardware questions).
+
+**Lit anchor:** F8.
+
+**Evidence:**
+- Primary: [M30], [M40], [M42]
+- Supporting: [M84]
+
+**Guardrail:** Describe class properties (DOF, mass, payload, safety features), not a specific named product. The platform-neutrality posture (1C, table c Platform-neutrality row) means the project does not commit to a particular vendor. Do not present platform choice as innovation (per 11G).
+
+**Cross-claim:** 1C, 7K, 10B, 11C, 11G.
+
+---
+
+### 10B. Force / torque sensing + safety architecture
+
+**Claim:** The platform integrates end-effector six-axis force / torque sensing (or joint-torque sensing) for runtime contact regulation, combined with hardware-bounded force caps, hardware emergency-stops, and a continuous supervisory operator. Precedent in the corpus: Echo-Robot uses UR16e `force_mode` constant-force compliance on z-axis; Tang uses axial admittance compensation; Ning's force-guided scanning controller and Akbari's image-informed force-adjustment system use F/T sensing for force-regulated robotic ultrasound. Safety-stack precedent includes Solvin's teleoperated robotic echo pilot's continuous-supervisory-operator model.
+
+**Priority:** Core. **Readiness:** Needs operationalization (specific cap values, sensor topology choice, and supervisory-operator protocol owed).
+
+**Use in:** Approach (controller + safety design), oral defense (force-safety questions).
+
+**Lit anchor:** F5, F8.
+
+**Evidence:**
+- Primary: [M30], [M51], [M91]
+- Supporting: [M76]
+- Safety architecture: [M80]; supp [M97]
+
+**Guardrail:** Hardware-bounded safety cap is the floor; closed-loop force regulation operates within it, not at it. Do not conflate force regulation (closed-loop controller behavior) with force-cap enforcement (hardware safety bound) — they are different system elements with different validation requirements. Continuous supervisory operator is a safety architecture element, not an autonomy degradation (per 7E shared-autonomy boundary).
+
+**Cross-claim:** 4D, 4E, 7E, 9F, 10A.
+
+---
+
+### 10C. Ultrasound interface — clinical phased-array scanner via frame-grabbed B-mode
+
+**Claim:** The system interfaces with a clinical phased-array cardiac scanner via frame-grabbed B-mode video (no RF / IQ access required). This matches the architecture used by the closest cardiac robotic comparators — Echo-Robot, Shida PLAX, Tang, and the Solvin teleoperated pilot all use frame-grabbed B-mode without requiring scanner-internal access — and removes a key vendor-specific barrier to platform-agnostic implementation.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Approach (US interface description), innovation (frame-grab as feasibility enabler).
+
+**Lit anchor:** F8.
+
+**Evidence:**
+- Primary: [M30], [M40], [M42], [M80]
+
+**Guardrail:** Do not present frame-grab interfacing as project innovation — it is a corpus-standard pattern. Do present it as a feasibility enabler: scanner-internal access (RF, IQ, raw beamforming) is vendor-specific and would constrain platform neutrality. Acknowledge the trade-off: frame-grab loses access to raw signal data, but preserves cross-scanner portability.
+
+**Cross-claim:** 1C, 7K, 10A, 11G.
+
+---
+
+### 10D. Control architecture — two-rate hierarchy (fast force/impedance loop + slower image-driven adjustment loop)
+
+**Claim:** The controller uses a two-rate hierarchical architecture: a fast inner loop for force / impedance regulation (operating at the F/T sensor bandwidth) and a slower outer loop for image-driven pose adjustment (operating at the perception-update rate, per 4C). This mirrors the rate separation in Echo-Robot, Tang, and An+Ko respiratory-compensation systems, and decouples the safety-critical force loop from the image-quality-driven pose loop while preserving their integration via a shared image-quality signal (the integration claim in 4D, 4E).
+
+**Priority:** Core. **Readiness:** Needs operationalization (specific loop rates, controller structures, and signal-sharing protocol owed).
+
+**Use in:** Approach (controller design), innovation (mechanism by which the integration claim 4D + 4E is realized).
+
+**Lit anchor:** F8.
+
+**Evidence:**
+- Primary: [M30], [M42], [M97]
+- Supporting: [M91]
+
+**Guardrail:** The two-rate decomposition does not violate the project's integration claim (4D, 4E) — the integration is in how the two loops share a common image-quality signal, not in collapsing them into a single rate. State the rate separation as a control-engineering practice, not as an integration concession. Do not describe the two loops as independent.
+
+**Cross-claim:** 4C, 4D, 4E, 9C, 10B.
+
+---
+
+### 10E. Respiratory motion handling — prediction or compensation required; precedent on simulator only
+
+**Claim:** Respiratory motion handling is a known requirement for closed-loop TTE acquisition and can be approached via either prediction (model-based or learned) or compensation (impedance-mediated, admittance-mediated). Precedent in the cardiac robotic corpus exists at simulator level (An+Ko 2026 respiratory compensation with deep-learning posture identification) and via motion-phantom validation (bolwin thorax phantom in F5); no comparator system demonstrates respiratory handling validated on healthy volunteers under closed-loop control.
+
+**Priority:** Secondary. **Readiness:** Needs operationalization (specific prediction-or-compensation strategy + validation protocol owed).
+
+**Use in:** Approach (perturbation experiments + motion-phantom design), oral defense (respiratory motion question).
+
+**Lit anchor:** F5, F7, F8.
+
+**Evidence:**
+- Primary: [M97]
+- Supporting: [M78]
+
+**Guardrail:** Acknowledge that respiratory handling precedent is thin in cardiac robotic literature — most comparators do not address it as a controller-design problem. The project's contribution is its integration with the rest of the disturbance stack (4G), not respiratory compensation in isolation. Do not present respiratory handling as a standalone problem disconnected from the broader disturbance stack.
+
+**Cross-claim:** 4G, 8A, 9E.
+
+---
 
 ### Hardware-details table (c)
 
 | Decision | Candidate(s) | Rationale | Source `[Mxx]` |
 |---|---|---|---|
-| Compute substrate | workstation-class GPU | | [M30], [M55], [M97] |
-| External sensing | optional; RGB-D for initialization (non-cardiac more common) | | [M42], [M97]; supp [M54], [M27] |
-| Gel / coupling management | manual at this stage | gap call-out: no automated cardiac precedent | (no precedent) |
-| Platform-neutrality | no commitment to specific products / vendors / algorithms | | Baseline; F8 corpus synthesis |
+| Compute substrate | workstation-class GPU | Real-time DL perception (view classification, quality scoring) requires GPU inference. Workstation-class compute matches the precedent pattern across Echo-Robot, Li 2025 real-time quality scoring, and An+Ko respiratory work without committing to a specific vendor or GPU family. | [M30], [M55], [M97] |
+| External sensing | optional; RGB-D for initialization (non-cardiac more common) | Cardiac systems use external sensing primarily for initialization (Tang body-surface point cloud, An+Ko posture identification), not for closed-loop control during scanning. Non-cardiac systems use RGB-D more pervasively (Su thyroid, Lin standardization). External sensing is bracketed as optional rather than required. | [M42], [M97]; supp [M54], [M27] |
+| Gel / coupling management | manual at this stage | No automated cardiac precedent — gap call-out. The cardiac robotic corpus does not include automated gel application or coupling-loss detection / recovery. Manual coupling at this stage is honest scope; automated coupling is a future-work pointer, not a project commitment. | (no precedent) |
+| Platform-neutrality | no commitment to specific products / vendors / algorithms | Per 1C contribution framing and 7K architecture-commitment boundary, the project does not commit to specific products, vendors, model architectures, or simulation platforms. Hardware decisions are bracketed at the class level (DOF / mass / sensing topology / loop structure) rather than at the named-product level. | Baseline; F8 corpus synthesis |
 
 ---
 
 ## 11. Guardrail Registers
 
-These two registers are non-counted in active-title totals. Both are reference structures intended for drafting-time lookup.
+These two registers are non-counted in active-title totals. Both are reference structures intended for drafting-time lookup. The scope-boundary register (d) sets positive scope limits drawn from `scope_and_non_goals.md`; the forbidden-phrasings table (e) pairs dangerous phrasings with safer alternatives keyed to those boundaries.
 
 ### §11.A Scope-boundary register (d)
 
-*(Scaffold only — boundary-claim text to be filled in subsequent chunks. Source column populated; cross-claim column populated.)*
+All entries are baseline-defined; the authoritative document is `scope_and_non_goals.md`. Boundary IDs continue from §7 (7E–7K).
 
 | ID | Boundary claim | Source | Cross-claim |
 |---|---|---|---|
-| 7E | | `scope_and_non_goals.md` (Autonomy boundary) | 11A |
-| 7F | | `scope_and_non_goals.md` (Workforce boundary) | 3D, 11B |
-| 7G | | `scope_and_non_goals.md` (Endpoint boundary) | 11D |
-| 7H | | `scope_and_non_goals.md` (Patient and setting boundary) | 11E |
-| 7I | | `scope_and_non_goals.md` (Robotics boundary) | 1C, 11C, 11G |
-| 7J | | `scope_and_non_goals.md` (Translational boundary) | 11H |
-| 7K | | `scope_and_non_goals.md` (Architecture-commitment boundary) | 10E (hardware-details, Platform-neutrality row) |
+| 7E | Autonomy boundary: shared / bounded autonomy under human oversight (closed perception-control loop with supervisory or oversight input). Not fully autonomous, unsupervised clinical operation. | `scope_and_non_goals.md` (Autonomy boundary) | 10B, 11A |
+| 7F | Workforce boundary: extending diagnostic access and reducing operator dependence under workforce constraints. Not sonographer replacement or elimination of the sonographer role. | `scope_and_non_goals.md` (Workforce boundary) | 3D, 11B |
+| 7G | Endpoint boundary: engineering-scientific acquisition metrics (view quality, time-to-view, success rate, robustness, force-related control). Not downstream clinical outcomes as evaluable endpoints. | `scope_and_non_goals.md` (Endpoint boundary) | §9 preamble, 11D |
+| 7H | Patient and setting boundary: claims apply only to populations and conditions tested at each validation stage. No all-patients or all-settings claims. | `scope_and_non_goals.md` (Patient and setting boundary) | 7A, 8A, 11E |
+| 7I | Robotics boundary: primary contribution is closed-loop perception-control integration. Not novel robot hardware design as the central claim. Mirror of 1C from the negative-guardrail side. | `scope_and_non_goals.md` (Robotics boundary) | 1C, 11C, 11G |
+| 7J | Translational boundary: no deployment, regulatory, productization, or end-to-end clinical workflow claims. | `scope_and_non_goals.md` (Translational boundary) | 8A, 11H |
+| 7K | Architecture-commitment boundary: no commitment to specific algorithms, model architectures, vendors, or simulation platforms. Methods choices are downstream of the scientific hypothesis. | `scope_and_non_goals.md` (Architecture-commitment boundary) | 4I, 10A, 10C, table (c) Platform-neutrality row |
 
 ### §11.B Forbidden-phrasings table (e)
 
-*(Scaffold only — body cells to be filled in subsequent chunks. IDs and cross-refs populated.)*
+Eleven phrasings to avoid in proposal text, with corpus-supported preferred alternatives. Each row is cross-referenced to the scope boundary (7E–7K), positive claim (1C, 1B, 3B, etc.), or comparator class (§5) it protects.
 
 | ID | Forbidden phrasing | Why dangerous | Preferred alternative | Cross-ref |
 |---|---|---|---|---|
-| 11A | | | | 7E |
-| 11B | | | | 7F, 3D |
-| 11C | | | | 1C, 7I |
-| 11D | | | | 7G |
-| 11E | | | | 7A, 7H |
-| 11F | | | | 1B |
-| 11G | | | | 1C, 7I, 10E (table c) |
-| 11H | | | | 7J, 8A |
-| 11I | | | | 4A |
-| 11J | | | | §5 |
-| 11K | | | | 3B |
+| 11A | "Fully autonomous echocardiography" | Triggers scope, feasibility, and ethical objections; misrepresents the autonomy class the project pursues. | "Closed-loop acquisition under shared autonomy" / "bounded-autonomy acquisition under human oversight." | 7E |
+| 11B | "Replace sonographers" / "eliminate operator dependence" | Workforce-politics pushback; misframes the access-extension motivation. | "Extend diagnostic access," "reduce acquisition variability," "augment / complement operator capacity." | 3D, 7F |
+| 11C | "Build a robot" / hardware-first framing | Triggers the "gadget-building" failure mode; centers hardware where the science is integration. | Center the closed-loop perception-control integration as the contribution; describe the platform matter-of-factly. | 1C, 7I |
+| 11D | "Improve patient outcomes" (as a measured endpoint) | No outcomes data exists in this project's scope; conflates motivation with success criterion. | "Improve acquisition reliability and diagnostic quality" (acquisition-side endpoints per §9). | 7G, §9 preamble |
+| 11E | "All views / all patients / all settings" | Overclaims scope beyond what staged validation tests. | "A defined subset of standard TTE views" (per 7A); claims apply only to tested conditions (per 7H). | 7A, 7H |
+| 11F | "Solve the echocardiography access problem" | Not credible at qualifier scope; reads as solutionism rather than bounded contribution. | "Address a specific technical barrier in the acquisition bottleneck" (per 1B). | 1B |
+| 11G | "Novel robot" / "our robotic platform" (as innovation) | Implies hardware is the contribution; conflicts with 1C and 7I. | Describe platform matter-of-factly at class level; center innovation on the integration claim. | 1C, 7I, 10A, table (c) Platform-neutrality row |
+| 11H | "Clinically ready" / "deployment-ready" | Misrepresents staged validation as translational; conflicts with 7J. | "Validated under progressively realistic conditions" (per 8A); explicitly stage-bounded. | 7J, 8A |
+| 11I | "First robotic ultrasound" / "first robotic echo" / "first cardiac robot" | Strawman novelty claim; the field is established (4A) and the comparator set contains multiple cardiac systems (§5). | "Bounded integration within an established field" / "addresses an unresolved integration in an active subfield." | 4A, 5A |
+| 11J | "Solved by [X system]" (or its mirror "no one has done [X]") | Misreads comparator coverage; flattens what each system actually demonstrated vs. what it did not close. | "Addresses subproblem X; does not close integration Y" (per the comparator matrix's What demonstrated / What NOT closed columns). | §5, 5A, 5B |
+| 11K | Regulatory / FDA-specific claims without primary records (e.g., "FDA-cleared system," "510(k)-cleared platform") | Unverified high-risk regulatory phrasing; the current corpus does not include primary regulatory records for named systems. | Soften to "telerobotic probe-control platforms have established clinical precedent" (per 3B softened phrasing); or attach `Readiness: Needs verification` and resolve before proposal use. | 3B |
 
 ---
 
 ## 12. Framing Principles and Committee Strategy
 
-*(Scaffold only — schema-based entries to be filled in subsequent chunks. Non-counted in active-title totals. Framing principles are drafting heuristics, not source-attached claims; they live here for one-stop drafting / oral-defense lookup.)*
+Five drafting heuristics, non-counted in active-title totals. These are committee-strategy principles, not source-attached claims with `[Mxx]` evidence — they live in the claim bank for one-stop drafting and oral-defense lookup. Authoritative source documents are `04_proposal_development/committee_rubric.md` and `rutgers_qual_rules.md`.
 
-- 12A — Defensible motivation over impressive technology
-- 12B — One crisp barrier, not diffuse ambition
-- 12C — Science (hypothesis testing), not product development
-- 12D — Distinctness from dissertation work
-- 12E — Graceful degradation as a generalizability defense (oral-defense tactic)
+---
+
+### 12A. Defensible motivation over impressive technology
+
+**Principle:** A proposal grounded in a well-documented, quantifiable need is harder for a committee to attack than one leading with technical novelty. Lead with motivation (§2 significance claims), not with technique. The proposal's first paragraph should answer "why does this matter?" before "what will you build?"
+
+**Use in:** Aims-page opening, significance opening, oral defense (opening framing).
+
+**Lit anchor:** Baseline (`committee_rubric.md`).
+
+---
+
+### 12B. One crisp barrier, not diffuse ambition
+
+**Principle:** Proposals organized around a single well-defined barrier score better than those addressing multiple loosely connected problems. Every section should trace back to the barrier in 1B. If a paragraph cannot be tied to the barrier, it likely doesn't belong in this proposal.
+
+**Use in:** Structural discipline across all proposal sections; oral defense (when probed on scope).
+
+**Lit anchor:** Baseline (`committee_rubric.md`, anchored to 1B).
+
+---
+
+### 12C. Science (hypothesis testing), not product development
+
+**Principle:** Aims test hypotheses, not construction milestones. The committee's distinguishing question is "what is the hypothesis?" not "what will you build?" Frame aims around predictions (6A–6E) and tests, not around system-build deliverables.
+
+**Use in:** Aims framing, approach structure, oral defense ("what is your hypothesis?").
+
+**Lit anchor:** Baseline (`committee_rubric.md`, anchored to 1A and 6A–6E).
+
+---
+
+### 12D. Distinctness from dissertation work
+
+**Principle:** The qualifying exam project must be conceptually distinct from the dissertation. The claim bank's bounded scope (closed-loop runtime integration under realistic TTE constraints, evaluated via acquisition-side engineering endpoints) is the right level — broader claims drift toward dissertation-scope topics, narrower claims undermine qualifier rigor. Maintain the bounded-integration framing.
+
+**Use in:** Structural discipline; oral defense (when distinctness is probed).
+
+**Lit anchor:** Baseline (`rutgers_qual_rules.md`).
+
+---
+
+### 12E. Graceful degradation as a generalizability defense (oral-defense tactic)
+
+**Principle:** When probed on generalization beyond tested conditions (other views, sicker patients, different scanners, harder anatomies), respond by describing how the system would degrade gracefully — fall back to less aggressive control, signal lower confidence to the supervisory operator, hand off to manual mode — rather than claim it would still work. Graceful degradation is a defensible answer; claimed generalization is not.
+
+**Use in:** Oral defense (generalization questions); approach (controller-design discussion of confidence handling).
+
+**Lit anchor:** Baseline (`committee_rubric.md`).
 
 ---
 
 ## Maturity and Support-Status Summary
 
-*(To be synthesized after Step 4 content drafting completes across §1–§12. Single-glance status board mapping each claim ID to its Priority × Readiness × Use-in row.)*
+Single-glance status board across the 49 active claims. §11.A scope-boundary register and §11.B forbidden-phrasings table are non-counted reference structures; §12 framing principles are non-counted drafting heuristics. Composition: **31 Core, 17 Secondary, 1 Guardrail.** Readiness composition: **32 Ready now, 16 Needs operationalization, 1 split (3B: Ready now for softened phrasing / Needs verification for FDA-specifics).**
+
+| ID | Priority | Readiness |
+|---|---|---|
+| 1A | Core | Ready now |
+| 1B | Core | Ready now |
+| 1C | Core | Ready now |
+| 2A | Core | Ready now |
+| 2B | Core | Ready now |
+| 2C | Core | Ready now |
+| 2D | Secondary | Ready now |
+| 2E | Secondary | Ready now |
+| 2F | Secondary | Ready now |
+| 3A | Core | Ready now |
+| 3B | Secondary | Ready now (softened) / Needs verification (FDA-specifics) |
+| 3C | Core | Ready now |
+| 3D | Core | Ready now |
+| 4A | Core | Ready now |
+| 4B | Secondary | Ready now |
+| 4C | Core | Needs operationalization |
+| 4D | Core | Ready now |
+| 4E | Core | Needs operationalization |
+| 4F | Core | Needs operationalization |
+| 4G | Core | Ready now |
+| 4H | Secondary | Ready now |
+| 4I | Guardrail | Ready now |
+| 5A | Core | Ready now |
+| 5B | Core | Ready now |
+| 5C | Secondary | Ready now |
+| 5D | Core | Ready now |
+| 5E | Secondary | Ready now |
+| 6A | Core | Needs operationalization |
+| 6B | Core | Needs operationalization |
+| 6C | Core | Needs operationalization |
+| 6D | Secondary | Needs operationalization |
+| 6E | Core | Ready now |
+| 7A | Core | Ready now |
+| 7B | Secondary | Ready now |
+| 7C | Secondary | Needs operationalization |
+| 7D | Secondary | Ready now |
+| 8A | Core | Ready now |
+| 8B | Secondary | Ready now |
+| 9A | Core | Ready now |
+| 9B | Core | Needs operationalization |
+| 9C | Core | Needs operationalization |
+| 9D | Core | Needs operationalization |
+| 9E | Core | Needs operationalization |
+| 9F | Secondary | Needs operationalization |
+| 10A | Secondary | Ready now |
+| 10B | Core | Needs operationalization |
+| 10C | Secondary | Ready now |
+| 10D | Core | Needs operationalization |
+| 10E | Secondary | Needs operationalization |
+
+**Use-in deployment** (full per-entry rows live in the individual claim entries above; this summary reports priority and readiness only, since use-in is the column most likely to drift during specific-aims drafting).
