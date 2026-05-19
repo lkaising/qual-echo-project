@@ -507,7 +507,7 @@ This section combines field-level positioning (4A, 4B), six integration-gap sub-
 
 **Evidence:**
 - Primary: [M58]
-- Supporting: [M59], [M60], [M61]
+- Supporting: [M25], [M59], [M60], [M61]
 
 **Guardrail:** Do not commit the project to any specific learned-guidance architecture, world-model framework, or VLA system. The platform-neutrality posture (1C, §10 hardware-details "Platform-neutrality" row) extends to perception architectures. Cite this method space to demonstrate awareness, not to declare a methods commitment.
 
@@ -1044,7 +1044,7 @@ Five standalone hardware claims (10A–10E) plus an inline hardware-details tabl
 
 **Evidence:**
 - Primary: [M30], [M51], [M91]
-- Supporting: [M76]
+- Supporting: [M39], [M76]
 - Safety architecture: [M80]; supp [M97]
 
 **Guardrail:** Hardware-bounded safety cap is the floor; closed-loop force regulation operates within it, not at it. Do not conflate force regulation (closed-loop controller behavior) with force-cap enforcement (hardware safety bound) — they are different system elements with different validation requirements. Continuous supervisory operator is a safety architecture element, not an autonomy degradation (per 7E shared-autonomy boundary).
