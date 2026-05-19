@@ -1,5 +1,7 @@
 # Step 10: Oral-Defense Extraction and Terminal Handoff
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Convert the near-final written funnel into a spoken version and identify what carries forward into later proposal sections.

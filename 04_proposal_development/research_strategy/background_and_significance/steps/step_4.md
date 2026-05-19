@@ -1,5 +1,7 @@
 # Step 4: Evidence Bins and Citation Budget
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Attach evidence to each argumentative move before drafting so citations support claims rather than decorate prose.

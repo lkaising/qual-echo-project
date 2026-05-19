@@ -1,5 +1,7 @@
 # Step 7: Integrated Six-Test Argument Audit
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Audit the draft's argument before doing narrower scope, comparator, citation, or compression edits.

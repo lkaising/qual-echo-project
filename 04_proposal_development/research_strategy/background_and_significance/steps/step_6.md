@@ -1,5 +1,7 @@
 # Step 6: Draft v0 Within Paragraph Word Budgets
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Produce the first complete B&S prose draft without losing the paragraph architecture, citation plan, or scope vocabulary discipline.

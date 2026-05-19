@@ -1,5 +1,7 @@
 # Step 3: Five-Move Map and Anchored Objection Map
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Convert the locked thesis into the B&S argumentative sequence and pre-empt predictable committee concerns without creating new claims.

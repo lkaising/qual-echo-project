@@ -1,5 +1,7 @@
 # Step 8: Scope, Comparator, and Citation Discipline Pass
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 After the argument shape is stable, verify that the draft is fair to prior systems, bounded by project scope, and disciplined in citation use.

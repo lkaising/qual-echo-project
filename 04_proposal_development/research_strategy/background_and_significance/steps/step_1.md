@@ -1,5 +1,7 @@
 # Step 1: Constraint and Guardrail Brief
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Define the box B&S must fit inside before any argument or prose is drafted.

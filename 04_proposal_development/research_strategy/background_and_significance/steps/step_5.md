@@ -1,5 +1,7 @@
 # Step 5: Paragraph Architecture and Load-Bearing Sentences
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Turn the move map and evidence bins into a paragraph-level plan before writing full prose.

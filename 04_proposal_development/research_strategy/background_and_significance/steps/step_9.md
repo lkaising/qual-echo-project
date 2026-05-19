@@ -1,5 +1,7 @@
 # Step 9: Compression and Coherence Polish
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Fit the audited draft into the B&S space while preserving the funnel, barrier, and connection to the central hypothesis.

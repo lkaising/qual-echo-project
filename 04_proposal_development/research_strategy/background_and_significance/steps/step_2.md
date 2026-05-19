@@ -1,5 +1,7 @@
 # Step 2: Thesis, Barrier, and Aims Trace
 
+> **Before starting:** complete the Agent Bootstrap in `README.md`.
+
 ## Purpose
 
 Lock the single argument B&S must prove and verify that it leads directly into the central hypothesis and Specific Aims.
