@@ -663,39 +663,189 @@ Five synthesis-class claims position the proposal relative to prior systems, and
 
 ## 8. Validation-Strategy Claims
 
-*(Scaffold only — schema-based entries and stage-table body to be filled in subsequent chunks.)*
+Two synthesis claims (8A staged-validation logic + 8B no single model captures all TTE constraints) plus an inline stage table (b) that carries per-stage detail. The stage table replaces what would otherwise be five separate per-stage claim entries (old 8B–8F).
 
-- 8A — Staged validation logic: simulation → benchtop → cardiac phantom → motion phantom → healthy-volunteer feasibility
-- 8B — No single model captures all relevant TTE constraints simultaneously
+---
+
+### 8A. Staged validation logic — simulation → benchtop → cardiac phantom → motion phantom → healthy-volunteer feasibility
+
+**Claim:** The project follows a staged validation progression — computational/simulation → benchtop / contact-force → cardiac phantom → motion / disturbance phantom → healthy-volunteer feasibility — moving from controlled to progressively realistic conditions without requiring clinical-trial infrastructure. Each stage tests a distinct slice of the realism dimensions (algorithm logic, force/contact behavior, anatomical access, motion / disturbance handling, in-vivo coupling and cross-subject variability) and feeds the next; no individual stage stands in for clinical validation.
+
+**Priority:** Core. **Readiness:** Ready now.
+
+**Use in:** Approach (validation logic), aims (Aim 3 framing), oral defense ("how do you validate without a clinical trial?").
+
+**Lit anchor:** F5; Baseline.
+
+**Evidence:**
+- Primary: [M49], [M23]
+- Supporting: [M70], [M77], [M80]
+- Baseline-defined: `project_brief.md` (High-Level Validation Logic), `scope_and_non_goals.md` (Validation boundary).
+
+**Guardrail:** Realism dimensions distribute across the chain — there is no shortcut to clinical validity through any single stage. Each stage must have its own per-stage success criteria and defined comparator baselines (see 4H endpoint-heterogeneity claim for why this matters). Do not describe simulation, phantom, or volunteer feasibility as interchangeable with clinical deployment (see 11H). Do not present staged validation as a substitute for clinical trials.
+
+**Cross-claim:** 4G, 4H, 8B, 9A, 9D, 9E, 11H.
+
+---
+
+### 8B. No single model captures all relevant TTE constraints simultaneously
+
+**Claim:** No single validation model — simulator, benchtop rig, cardiac phantom, motion phantom, or healthy volunteer — captures all relevant TTE acquisition constraints at once. Cardiac phantoms reproduce anatomy and acoustic windows but not respiratory or cardiac motion variability. Motion phantoms reproduce disturbance dynamics but lack realistic acoustic coupling. Volunteer studies capture in-vivo coupling but cannot impose controlled perturbation severity. The staged chain exists because no individual stage substitutes for the others.
+
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Use in:** Approach (justifies multi-stage chain rather than single-model validation), oral defense ("why not just go straight to a phantom or volunteer study?").
+
+**Lit anchor:** F5.
+
+**Evidence:**
+- Primary: [M77], [M78], [M83]
+
+**Guardrail:** Cite as the structural reason the chain has multiple stages, not as a critique of any individual model. Each model captures something the others cannot. The point is complementarity, not deficiency. Pair this claim with 8A in any drafting context where the validation chain is introduced.
+
+**Cross-claim:** 8A, 4G.
+
+---
 
 ### Stage table (b)
 
 | Stage | Example models `[Mxx]` | What it captures | What it cannot capture | Best-supported endpoints | Role in this project |
 |---|---|---|---|---|---|
-| Simulation | [M70], [M71], [M72], [M75] | | | | |
-| Benchtop / contact-force | [M76], [M82] | | | | |
-| Cardiac phantom | [M77], [M79], [M83] | | | | |
-| Motion / disturbance phantom | [M78] | | | | |
-| Healthy-volunteer feasibility | [M47], [M80], [M81] | | | | |
+| Simulation | [M70], [M71], [M72], [M75] | Algorithm logic, perception-control ablations, latency characterization, controller-structure exploration, planned disturbance injection | Realistic contact mechanics, true acoustic coupling, real anatomical variability, patient-side compliance | Latency-sensitivity ablations, controller-structure outcomes, search-policy behavior | Pre-hardware controller development; Aim 1 latency and ablation work |
+| Benchtop / contact-force | [M76], [M82] | Force regulation behavior, contact safety, image-quality response to controlled contact, F/T sensor characterization | Anatomical variability, cardiac motion, respiratory motion, real acoustic windows | Force regulation accuracy, force-safety thresholds, contact stability under matched conditions | Force/impedance loop characterization; safety-stack validation (cross-ref 10B) |
+| Cardiac phantom | [M77], [M79], [M83] | Repeatable view-attainment testing on realistic cardiac anatomy with stable acoustic properties; cross-trial reproducibility | Respiratory motion, cardiac motion variability, patient-to-patient anatomical variation, real coupling drift | View-attainment success rate, time-to-view, repeatability under matched conditions | Attainment endpoint testing (9D); reproducibility baseline |
+| Motion / disturbance phantom | [M78] | Maintenance under controlled perturbation severity, perturbation recovery behavior, repeatable disturbance imposition | Real respiratory + cardiac coupling, real anatomical variability, real coupling-loss dynamics | View-maintenance duration, perturbation recovery time | Maintenance & recovery endpoint testing (9E); 4G disturbance-stack evidence |
+| Healthy-volunteer feasibility | [M47], [M80], [M81] | Real-anatomy contact, true coupling dynamics, safety and comfort under supervised conditions, cross-subject variability | Acutely ill / pathological cardiac conditions, clinical-environment workflow, broad demographic generalization | Cross-subject diagnostic-quality attainment, comfort, in-vivo force safety | Final-stage feasibility under supervised oversight; integration validation on real anatomy. Non-cardiac human-subject precedent for across-subject methodology: [M26], [M54] |
 
 ---
 
 ## 9. Measurement and Endpoint Claims
 
-*(Scaffold only — schema-based entries to be filled in subsequent chunks.)*
+Six standalone endpoint claims (9A–9F) plus two preamble notes that carry section-level commitments (engineering-scientific endpoint frame; repeatability / reproducibility methods). The attainment-vs-maintenance distinction (4F) is preserved as two separate entries — 9D (attainment endpoints) and 9E (maintenance & recovery endpoints) — because their operationalization, evidence base, and project-side definitions are materially different.
 
-**Section preamble notes (to be expanded during content drafting):**
-- Engineering-scientific endpoint frame — view quality, time-to-view, success rate, maintenance duration, force metrics — is the section-level umbrella, not a standalone claim. Anchored to `scope_and_non_goals.md` (Endpoint boundary).
-- Repeatability and reproducibility methods (ICC, Bland-Altman, paired analyses) are section-level methodology and attach to individual endpoint guardrails where applicable. Precedent: [M27], [M40], [M80].
+### Section preamble notes
 
-**Standalone titles:**
+**Engineering-scientific endpoint frame** (umbrella, not a standalone claim). The project evaluates acquisition-side engineering metrics — view quality, time-to-view, success rate, maintenance duration, perturbation recovery, contact-force safety — not downstream clinical outcomes. Anchored to `scope_and_non_goals.md` (Endpoint boundary) and mirrored in §11.A boundary 7G. The 9A–9F entries below operationalize the components of this frame.
 
-- 9A — Diagnostic-quality operationalization via BSE/ASE clinical guidelines
-- 9B — Image-quality scoring methods (DL view-classifier confidence, expert-rated rubrics, feature-engineered scalar)
-- 9C — Latency operationalization (per-frame inference, end-to-end sensor-to-actuator)
-- 9D — Attainment endpoints: view-attainment success rate + time-to-view
-- 9E — Maintenance & recovery endpoints: view-maintenance duration + perturbation recovery time
-- 9F — Contact-force metrics: peak, mean, variance, safety bounds
+**Repeatability and reproducibility methods** (section-level methodology). The project applies standard reproducibility methodology — intra-class correlation coefficients (ICC), Bland-Altman analyses, paired comparisons across repeated trials and subjects — to whichever endpoint claims its experimental design foregrounds. Precedent: [M27] (Lin 2025 standardization), [M40] (Shida PLAX), [M80] (Solvin teleoperated pilot). Methodology attaches to individual endpoint claims' guardrails rather than earning a standalone entry.
+
+---
+
+### 9A. Diagnostic-quality operationalization via BSE/ASE clinical guidelines
+
+**Claim:** "Diagnostic quality" for the target subset of standard TTE views is operationalized against established clinical guidelines from the British Society of Echocardiography (BSE) and American Society of Echocardiography (ASE) — including the BSE minimum dataset for standard adult TTE and practical-guide standards for what each view must show. This gives the project a defensible, externally anchored quality reference rather than an ad-hoc threshold.
+
+**Priority:** Core. **Readiness:** Ready now.
+
+**Use in:** Approach (metric definition), aims (success criteria), oral defense ("how do you define diagnostic quality?").
+
+**Lit anchor:** F3a, F5.
+
+**Evidence:**
+- Primary: [M44], [M45]
+
+**Guardrail:** Acknowledge subjective dimensions and the role of expert rating in operationalizing guidelines. Do not pretend the metric is trivially objective. Use BSE/ASE-derived criteria as the reference and report inter-rater protocols when expert rating is used. Do not frame the standards as deployed clinical criteria — they are reference criteria for the project's evaluation, not a clinical-deployment claim (see 7J).
+
+**Cross-claim:** 7A, 9B.
+
+---
+
+### 9B. Image-quality scoring methods — DL view-classifier confidence, expert-rated rubrics, feature-engineered scalar
+
+**Claim:** The project's runtime image-quality signal can be operationalized through one or more of three method classes: deep-learning view-classifier confidence (e.g., Echo-Robot's apical-view CNN confidence; Labs et al. DL quality assessment), expert-rated rubrics derived from BSE/ASE guidelines (per 9A), and feature-engineered scalar quality metrics (e.g., confidence-map-based scores). Each class has precedent in the corpus; the project's specific choice is operationalization downstream and should be matched to control-loop latency requirements (per 4C).
+
+**Priority:** Core. **Readiness:** Needs operationalization (project-side scoring method must be chosen and characterized for latency / stability).
+
+**Use in:** Approach (perception architecture), innovation (what signal drives control), oral defense.
+
+**Lit anchor:** F7.
+
+**Evidence:**
+- Primary: [M12], [M55]
+- Supporting: [M17], [M30]
+
+**Guardrail:** Do not commit the project to a specific scoring architecture in baseline-level documents (1C platform-neutrality, 4I method-space neutrality apply). Do present method-class precedent so the proposal's eventual choice is defensible. Latency / stability characterization is a control-design requirement (4C), not a perception-accuracy requirement — flag both.
+
+**Cross-claim:** 4B, 4C, 9A, 9C.
+
+---
+
+### 9C. Latency operationalization — per-frame inference and end-to-end sensor-to-actuator
+
+**Claim:** Latency is operationalized at two layers: per-frame perception inference time (the time from image acquisition to scored output) and end-to-end sensor-to-actuator latency (the time from image acquisition to a resulting control adjustment at the probe). The project measures both because perception-only latency does not capture the full control-loop bandwidth, which is the gap 4C identifies.
+
+**Priority:** Core. **Readiness:** Needs operationalization (project-side latency budget and measurement protocol owed).
+
+**Use in:** Approach (controller design + Aim 1 ablations), innovation, oral defense.
+
+**Lit anchor:** F4, F7, F8.
+
+**Evidence:**
+- Primary: [M55], [M97]
+
+**Guardrail:** Per-frame inference time alone is insufficient as a latency endpoint — the control-relevant quantity is end-to-end. Report both. The project's specific latency budget should be tied to expected cardiac and respiratory bandwidth requirements (per 4C), not chosen ad-hoc. Do not claim "real-time" without specifying the latency budget that defines it.
+
+**Cross-claim:** 4B, 4C, 9B.
+
+---
+
+### 9D. Attainment endpoints — view-attainment success rate + time-to-view
+
+**Claim:** Attainment performance is operationalized through two paired endpoints: view-attainment success rate (the fraction of trials reaching a defined diagnostic-quality threshold within an allowed search window) and time-to-view (the elapsed time from controller start to attainment). Both have prior-art precedent in the cardiac robotic literature (Echo-Robot, Shida PLAX, Tang) and operationalize the attainment half of the project's central attainment-vs-maintenance distinction (4F).
+
+**Priority:** Core. **Readiness:** Needs operationalization (project-side success-threshold definition, allowed-search-window definition, and stopping criteria owed).
+
+**Use in:** Approach (Aim 2 endpoints), aims (success criteria), oral defense.
+
+**Lit anchor:** F7.
+
+**Evidence:**
+- Primary: [M30], [M40], [M42]
+
+**Guardrail:** Define success threshold and allowed-search-window explicitly per stage (cardiac phantom, motion phantom, healthy volunteer differ). Report both endpoints; do not collapse them into a single "scan success" metric, which would erase the attainment-vs-maintenance distinction (4F) by also conflating attainment with maintenance. Match prior-system endpoints under matched conditions where comparison is made (per 4H endpoint-heterogeneity discipline).
+
+**Cross-claim:** 4F, 6A, 6B, 9E.
+
+---
+
+### 9E. Maintenance & recovery endpoints — view-maintenance duration + perturbation recovery time
+
+**Claim:** Maintenance performance is operationalized through two paired endpoints: view-maintenance duration (the elapsed time a diagnostic-quality view is sustained above a defined quality threshold under ongoing disturbance) and perturbation recovery time (the elapsed time to reacquire a diagnostic-quality view after an imposed loss event). Both endpoints are project-defined — there is no consensus precedent in the cardiac robotic corpus, because the closest comparators (Echo-Robot, Shida PLAX, Tang) are designed for attainment rather than maintenance (per 4F). The project's introduction of these endpoints is itself part of its contribution to comparator-positioning measurement (per 4H).
+
+**Priority:** Core. **Readiness:** Needs operationalization (definitions are project-introduced; threshold values, disturbance protocols, and reacquisition criteria all owed).
+
+**Use in:** Approach (Aim 2 endpoints; motion-phantom design), aims, oral defense (explicitly project-introduced endpoint pair).
+
+**Lit anchor:** F7.
+
+**Evidence:**
+- Primary: project-defined (no consensus precedent).
+- Gap motivation: 4F (attainment vs maintenance), 4G (disturbance stack), 5B (Echo-Robot single-acquisition design).
+- Disturbance-handling precedent (partial): [M97], [M84], [M78].
+
+**Guardrail:** Flag explicitly in proposal text that these endpoint definitions are project-introduced, not lifts from a field-standard benchmark — this is a defensible position because the closest cardiac comparators do not measure maintenance, but it must be stated honestly rather than implied as established methodology. Tie the maintenance threshold to the diagnostic-quality operationalization (9A) so the two endpoints share a quality reference. Tie disturbance protocols to the motion-phantom stage (8 stage table, row 4).
+
+**Cross-claim:** 4F, 4G, 5B, 6C, 6D, 9D.
+
+---
+
+### 9F. Contact-force metrics — peak, mean, variance, safety bounds
+
+**Claim:** Contact-force performance is operationalized through peak force, mean force, variance, and hardware-bounded safety caps. These metrics characterize both the closed-loop controller's force behavior and the safety stack (cross-ref 10B). Precedent in the corpus uses combinations of these metrics; the project's specific cap values are stage-dependent and project-defined.
+
+**Priority:** Secondary. **Readiness:** Needs operationalization (project-side cap values and reporting protocol owed).
+
+**Use in:** Approach (Aim 1 + Aim 2 force-safety reporting), oral defense (force-safety questions).
+
+**Lit anchor:** F7, F8.
+
+**Evidence:**
+- Primary: [M82], [M51]
+- Supporting: [M91]
+
+**Guardrail:** Report all four moments together; do not report only peak or only mean (each alone misrepresents force behavior under closed-loop adaptation). The hardware-bounded safety cap is the floor — controller force regulation operates within it, not at it. Distinguish controller-set force targets from hardware-enforced safety bounds in any reporting.
+
+**Cross-claim:** 4E, 8A (benchtop stage row), 10B.
 
 ---
 
