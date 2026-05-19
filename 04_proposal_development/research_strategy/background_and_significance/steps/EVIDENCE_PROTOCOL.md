@@ -143,3 +143,58 @@ Steps that already define a draft log (Step 6, Step 8, Step 9) carry this trace 
 3. One citation per claim in prose. Stacks live in `claim_bank.md`, not the draft.
 4. F-file phrasing is the truth source for fidelity. Memory of the source is not.
 5. Stale claim_bank entries: flag by default; direct edit only when mechanical.
+
+## Decision tree at a glance
+
+```
+TRIGGER: claim / citation / number / quotation / comparator / caveat
+         about to enter text
+  │
+  ▼
+[Q1] In claim_bank.md?
+  │
+  ├─yes─▶ [Q2] Lift-ready? (Priority, Readiness, Use in, Lit anchor)
+  │         │
+  │         ├─all pass─▶ CITE  +  LOG "lifted from claim_bank §X.Y"
+  │         │
+  │         └─any fail─▶ [Q3] Phrasing match?
+  │                       │
+  │                       ├─as-is─────────────▶ CITE
+  │                       ├─within Guardrail──▶ CITE + LOG the paraphrase
+  │                       └─escapes Guardrail─▶ REVISE to canonical
+  │                                              or descend to [Q5]
+  │
+  └─no──▶ [Q4] Load-bearing or decorative?
+            │
+            ├─decorative────▶ CUT  or  LOG-without-citation
+            │
+            └─load-bearing──▶ FLAG (permanent fix lives in claim_bank)
+                              and descend to [Q5]
+
+
+[Q5] Descent — [Mxx] candidates in master_sources.md?
+  │
+  ├─0 candidates──▶ [Q6] No source supports the claim
+  │                  │
+  │                  ├─load-bearing──▶ FLAG → CUT / WEAKEN /
+  │                  │                  surface as research gap
+  │                  │                  (no new sources mid-draft)
+  │                  │
+  │                  └─decorative────▶ CUT
+  │
+  ├─1 candidate───▶ [Q7]
+  │
+  └─2+ candidates─▶ [Q7] for each, then pick the single strongest
+                    (one citation in prose; the rest stay in claim_bank)
+
+
+[Q7] Fidelity check — F-file passage vs. draft sentence
+  │
+  ├─matches─────────────▶ CITE [Mxx]
+  ├─draft stronger──────▶ REVISE to source bounds, then CITE
+  ├─draft weaker────────▶ CITE as-is (acceptable)
+  └─different point─────▶ wrong source — return to [Q5] with sharper query
+
+
+Terminal outcomes: CITE  ·  REVISE  ·  CUT  ·  LOG  ·  FLAG
+```
