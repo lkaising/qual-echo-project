@@ -79,10 +79,12 @@ been pointing toward; no Step 3 or Step 4 loopback is required.
    thesis/aims-trace): This barrier persists because diagnostic-quality
    TTE acquisition requires simultaneous regulation of probe pose, contact
    force, and acoustic coupling on a moving, compliant chest wall — a
-   coupled perception-control problem whose components have been
-   demonstrated only in isolation and whose runtime integration introduces
+   coupled perception-control problem in which component and partial-
+   integration demonstrations exist, but not as the required low-latency,
+   contact-aware TTE runtime loop under realistic transthoracic disturbances;
    latency, contact-state nonlinearity, and regime-dependent failure modes
-   not addressed by any single component literature.
+   therefore remain unresolved across the existing component and partial-
+   integration literatures.
 
 6. Opportunity (P5 topic): Closing the runtime integration gap would
    establish the acquisition-side foundation for the next class of
