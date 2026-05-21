@@ -8,7 +8,7 @@ Completed Phase 2 audit details should be archived in:
 
 ## High priority
 
-_All previously open High-priority items are resolved (5-12-2026)._
+> TODO: Add reference [6] from `specific_aims.md` to `master_sources.md` and `annotated_bibliography.md` as [M100].
 
 ## Optional / low priority
 
