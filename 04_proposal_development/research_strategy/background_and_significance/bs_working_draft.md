@@ -10,10 +10,6 @@ The unresolved barrier is that real-time image-quality feedback has not been cou
 
 Once the runtime integration gap closes, the next class extends to broader view subsets, more demanding disturbances, and more representative populations, framed as enabling rather than substituting for future supervised shared-autonomy bedside acquisition assistance. The non-cardiac autonomous robotic-ultrasound literature already demonstrates that anatomy-specific autonomy with image-driven, force-aware adaptation is tractable in easier-anatomy classes [M54]. Those integration concepts remain usable analogues for cardiac work even where anatomical asymmetry prevents direct transfer: intercostal access, rib shadowing, narrow acoustic windows, and combined cardiac and respiratory motion. This precedent grounds the integration step as continuous with an active research arc rather than a discontinuous leap. The TTE-specific question is whether the runtime coupling closes under transthoracic conditions, not whether closed-loop acquisition is plausible in the abstract. Closure changes the technical basis: an acquisition-side controller class whose behavior under realistic transthoracic disturbances is characterized rather than assumed. Subsequent staged evaluation becomes a well-posed engineering question rather than speculation. Closure also serves a program-level rationale: reducing how much a timely, diagnostic-quality cardiac study hinges on whether a skilled operator is available. This integration is the precondition for the next class of cardiac robotic-acquisition studies, not a substitute for that broader translational program.
 
----
-
-> **TODO — P1<->P5 bookend:** confirm P5 echoes "timely, diagnostic-quality cardiac study"; if not, add the echo there or drop the phrase from P1's S4.
-
 # References
 
 [M1] Lowry, M. T. H., & Gibson, P. H. (2022). *Echocardiography.* Medicine, 50(6), 357-362. DOI: 10.1016/j.mpmed.2022.03.008
