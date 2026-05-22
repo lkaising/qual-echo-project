@@ -993,3 +993,23 @@ Project-internal source-use guide for the qualifying-exam project on closed-loop
 **Paper-specific support:** Demonstrates robotic-arm-assisted multi-apical-view three-dimensional fusion echocardiography for left-ventricular assessment in 32 volunteers using wavelet-based fusion with operator-controlled probe positioning.
 
 **Project-specific use:** Positions the project against operator-driven robotic-arm-assisted cardiac acquisition by defining the remaining contribution as closed-loop image-quality-driven autonomy rather than spatial-tracking standardization under sonographer control.
+
+## [M100] `iso2016cobot`
+
+**Project role:** Field landscape / background
+
+**Cited in:** `04_proposal_development/claim_bank.md` (9F)
+
+**Paper-specific support:** Specifies safety requirements for collaborative industrial robot systems and the work environment, including guidance relevant to human–robot contact constraints.
+
+**Project-specific use:** Provides a standards-based background reference for deriving the project’s force-safety bound, while avoiding any claim that the proposed system demonstrates formal ISO compliance.
+
+## [M101] `iec2024ultrasound`
+
+**Project role:** Field landscape / background
+
+**Cited in:** `04_proposal_development/claim_bank.md` (9F)
+
+**Paper-specific support:** Defines basic safety and essential-performance requirements for ultrasonic diagnostic equipment and systems, including the safety framing for diagnostic ultrasound operation.
+
+**Project-specific use:** Provides a standards-based background reference for the ultrasound-equipment safety side of the F1 force-safety bound, while avoiding any claim that the proposed robotic TTE system demonstrates formal IEC compliance.
