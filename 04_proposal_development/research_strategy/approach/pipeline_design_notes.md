@@ -98,6 +98,25 @@ Numbers illustrative; the heavy step will be larger than B&S Step 4 because Appr
 
 ---
 
-## 7. Relocation note (pending claim-bank consolidation)
+## 7. Aim-1 endpoint connective reasoning (relocated from the decision locks)
 
-When `operationalization_decision_locks.md` is folded into the claim bank and archived, its *design-rationale* content that does not fit a claim-bank row — the cross-links (S1↔L1 envelope, spread-vs-location, cyclic inheritance), the recurring carry-forwards, and the testing-deferred items — should land here (§3 heavy-step inputs) or in `testing_workstream_design.md`, not be dropped. The claim bank holds the *answers*; this file and the testing doc hold the *connective design reasoning*.
+The claim bank holds the *answers* (S1→9G, G1→9H, L1→9C, F1→9F, M1→9B); this file holds the *connective design reasoning* — the cross-links and carry-forwards that do not fit a claim-bank row. Relocated here from `aim_1/operationalization_decision_locks.md` (Step B / T4) so nothing is lost when the locks are archived (Step D).
+
+### 7.1 Cross-links (how the four measured endpoints interlock)
+
+- **S1 ↔ L1 — one curve, two coordinates.** Temporal aggregation is the shared axis (inference rate a second lever): as aggregation grows, dispersion (S1) falls and delay (L1) rises. The locus of (latency, stability) points **is** the Aim-1 deliverable — the latency-and-stability operating envelope.
+- **S1 ↔ G1 — spread vs. location.** Same windowed, cyclic-accounted signal; S1 reads its dispersion at a fixed condition, G1 reads its central tendency across varied conditions.
+- **Cyclic inheritance.** G1 inherits S1's cyclic-accounted signal. L1 conditionally inherits S1's cyclic handling: if phase-gating is chosen, the gating wait counts inside sensor-to-formed-signal latency.
+- **F1 ↔ G1 / S1.** F1 caps the upper force/pressure envelope; G1 may use *reduced* force as its degradation lever (the two meet at the interface). G2's most-concentrated induction geometry sets the worst-case contact area driving F1's force cap. Contact force is also a coupling determinant → it sits within S1's "held-constant conditions"; force-trace logging is a validity condition on S1/G1/L1.
+- **M1 ↔ S1/G1/L1.** The four measured endpoints *are* M1's deferred architecture-selection criterion. M1 is a principled deferral, not a punt.
+
+### 7.2 Recurring carry-forwards (constraints the heavy step must honor)
+
+1. **No testing methods locked inside any endpoint.** Definitions only; substrate, hardware, instrumentation, protocols, and specific numeric values go to the testing-methodology workstream.
+2. **Force-trace logging is a validity condition** on S1/G1/L1, not optional QC — the workstream must specify recording, time-alignment with signal data, and filtering of non-representative-regime samples.
+3. **Cyclic-handling choice is preserved at the heavy step** and propagates: decomposition → no L1 latency term; phase-gating → gating wait counts in L1.
+4. **Single vs. multiple candidate DL architectures** in Aim 1 is a testing-methodology decision; M1 only forbids committing one as *the answer* in the proposal.
+
+### 7.3 Scope note
+
+Only the cross-links and carry-forwards above were relocated in Step B. The locks' testing-deferred *open questions* and *force-envelope sourcing* intentionally **remain in `operationalization_decision_locks.md`** pending Step C reconciliation (T1/T2/T5) into `testing_workstream_design.md` §D — they are not lost (the locks are not archived until Step D, after Step C).

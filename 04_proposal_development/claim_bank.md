@@ -381,7 +381,9 @@ This section combines field-level positioning (4A, 4B), six integration-gap sub-
 
 **Claim:** Perception latency, update rate, and uncertainty are rarely treated as explicit control-design variables for robotic TTE acquisition. Prior systems demonstrate that a view-quality score or class can be produced; few prove that the signal is timely and stable enough to drive safe contact-aware runtime adaptation under the bandwidth that cardiac and respiratory motion impose on the feedback loop.
 
-**Priority:** Core. **Readiness:** Needs operationalization (project-side latency budget and characterization protocol owed).
+**Priority:** Core. **Readiness:** Ready now.
+
+**Operationalization (locked):** L1 supplies the project-side answer to this gap — latency is expressed as a control-derived *envelope constraint* derived from the slow image-driven outer-loop bandwidth (not an ad-hoc number); the budget is *measured by Aim 1* (the latency-and-stability operating envelope), not owed. See `research_strategy/approach/aim_1/operationalization_decision_locks.md` (L1).
 
 **Use in:** Innovation (gap component), aims (problem statement), approach (perception-control design).
 
@@ -878,7 +880,7 @@ Two synthesis claims (8A staged-validation logic + 8B no single model captures a
 
 ## 9. Measurement and Endpoint Claims
 
-Six standalone endpoint claims (9A–9F) plus two preamble notes that carry section-level commitments (engineering-scientific endpoint frame; repeatability / reproducibility methods). The attainment-vs-maintenance distinction (4F) is preserved as two separate entries — 9D (attainment endpoints) and 9E (maintenance & recovery endpoints) — because their operationalization, evidence base, and project-side definitions are materially different.
+Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry section-level commitments (engineering-scientific endpoint frame; repeatability / reproducibility methods). The attainment-vs-maintenance distinction (4F) is preserved as two separate entries — 9D (attainment endpoints) and 9E (maintenance & recovery endpoints) — because their operationalization, evidence base, and project-side definitions are materially different. 9G (signal stability) and 9H (graded confidence decline) are the two project-introduced Aim-1 primary endpoints, operationalized from the Aim-1 decision locks (S1, G1).
 
 ### Section preamble notes
 
@@ -911,7 +913,9 @@ Six standalone endpoint claims (9A–9F) plus two preamble notes that carry sect
 
 **Claim:** The project's runtime image-quality signal can be operationalized through one or more of three method classes: deep-learning view-classifier confidence (e.g., Echo-Robot's apical-view CNN confidence; Labs et al. DL quality assessment), expert-rated rubrics derived from BSE/ASE guidelines (per 9A), and feature-engineered scalar quality metrics (e.g., confidence-map-based scores). Each class has precedent in the corpus; the project's specific choice is operationalization downstream and should be matched to control-loop latency requirements (per 4C).
 
-**Priority:** Core. **Readiness:** Needs operationalization (project-side scoring method must be chosen and characterized for latency / stability).
+**Priority:** Core. **Readiness:** Ready now.
+
+**Operationalization (locked):** M1 — the runtime signal *class* is committed to the deep-learning view-adequacy class (9B class 1); the specific architecture/model is deliberately left uncommitted (7K, 1C, 4I). Class selection is made by the S1/G1/L1 control-readiness envelope — not perception accuracy — at the Aim-1→Aim-2 handoff. See `research_strategy/approach/aim_1/operationalization_decision_locks.md` (M1).
 
 **Use in:** Approach (perception architecture), innovation (what signal drives control), oral defense.
 
@@ -931,7 +935,11 @@ Six standalone endpoint claims (9A–9F) plus two preamble notes that carry sect
 
 **Claim:** Latency is operationalized at two layers: per-frame perception inference time (the time from image acquisition to scored output) and end-to-end sensor-to-actuator latency (the time from image acquisition to a resulting control adjustment at the probe). The project measures both because perception-only latency does not capture the full control-loop bandwidth, which is the gap 4C identifies.
 
-**Priority:** Core. **Readiness:** Needs operationalization (project-side latency budget and measurement protocol owed).
+**Priority:** Core. **Readiness:** Ready now.
+
+**Operationalization (locked):** L1 — latency is expressed as a control-derived *envelope constraint* (not a fixed threshold); reporting is component-wise decomposition **and** total delay, with central tendency plus a worst-case / jitter bound, and effective update rate reported separately (pipelining decouples rate from latency). See `research_strategy/approach/aim_1/operationalization_decision_locks.md` (L1).
+
+> ⚠️ **T1 (pending Step C):** L1 scopes *Aim 1* to the **sensor → formed-signal** leg only (no actuator; the actuator/control-execution leg → Aim 2). The "end-to-end sensor-to-actuator" framing in the Claim above is the project-wide two-layer description; the Aim-1-vs-Aim-2 endpoint split is to be reconciled with `research_strategy/approach/testing_workstream_design.md` in Step C.
 
 **Use in:** Approach (controller design + Aim 1 ablations), innovation, oral defense.
 
@@ -990,7 +998,9 @@ Six standalone endpoint claims (9A–9F) plus two preamble notes that carry sect
 
 **Claim:** Contact-force performance is operationalized through peak force, mean force, variance, and hardware-bounded safety caps. These metrics characterize both the closed-loop controller's force behavior and the safety stack (cross-ref 10B). Precedent in the corpus uses combinations of these metrics; the project's specific cap values are stage-dependent and project-defined.
 
-**Priority:** Secondary. **Readiness:** Needs operationalization (project-side cap values and reporting protocol owed).
+**Priority:** Secondary. **Readiness:** Ready now.
+
+**Operationalization (locked):** F1 — Aim 1 inherits a *conservative safety bound* (peak contact pressure is the biomechanically binding quantity; peak normal force the enforceable proxy). The cap is the conservative **minimum** of {10B hardware-enforceable limit, biomechanical pressure/force references, robotic-US corpus precedent, probe/phantom/equipment constraints}, so a provisional Aim-1 bound only tightens as 10B operationalizes. Force is logged as a *validity condition* on S1/G1/L1 (9G/9H/9C), not as an Aim-1 endpoint; mean/variance/dwell → force-*control behavior* in Aim 2, force-*safety endpoint* → Aim 3. See `research_strategy/approach/aim_1/operationalization_decision_locks.md` (F1).
 
 **Use in:** Approach (Aim 1 + Aim 2 force-safety reporting), oral defense (force-safety questions).
 
@@ -999,10 +1009,51 @@ Six standalone endpoint claims (9A–9F) plus two preamble notes that carry sect
 **Evidence:**
 - Primary: [M82], [M51]
 - Supporting: [M91]
+- Derivation references (F1 force-safety bound, not compliance): [M100] (ISO/TS 15066 biomechanical pressure/force limits), [M101] (IEC 60601-2-37 ultrasound-equipment safety), [M82] (echo probe-force literature).
 
-**Guardrail:** Report all four moments together; do not report only peak or only mean (each alone misrepresents force behavior under closed-loop adaptation). The hardware-bounded safety cap is the floor — controller force regulation operates within it, not at it. Distinguish controller-set force targets from hardware-enforced safety bounds in any reporting.
+**Guardrail:** Report all four moments together; do not report only peak or only mean (each alone misrepresents force behavior under closed-loop adaptation). The hardware-bounded safety cap is the floor — controller force regulation operates within it, not at it. Distinguish controller-set force targets from hardware-enforced safety bounds in any reporting. The biomechanical standards [M100], [M101] anchor the F1 bound *derivation* only — cite them as derivation references, never as compliance, clearance, or deployment claims (mirrors 9A's reference-criteria discipline).
 
 **Cross-claim:** 4E, 8A (benchtop stage row), 10B.
+
+---
+
+### 9G. Signal-stability endpoint — non-cyclic dispersion of the runtime quality signal under held-constant conditions
+
+**Claim:** Signal stability is operationalized as the **non-cyclic dispersion** of the normalized image-quality / view-adequacy signal under held-constant conditions (pose, coupling/window, view target, imaging settings, and inference setting all fixed within a measurement). The primary statistic is the median absolute deviation (MAD) of the scalar signal within predefined windows (secondary: SD, frame-to-frame absolute change, longer-window drift/slope). Stability is defined on the signal *after* the cardiac/respiratory-cycle-locked component is separated, so physiological motion is not counted as noise: the **residual** dispersion is primary and the **periodic** component is reported alongside it. Stability is characterized at each coupling/window condition and as a function of the temporal-aggregation setting (window length tied to cardiac/respiratory periods). This is one of the two project-introduced Aim-1 primary endpoints.
+
+**Priority:** Core. **Readiness:** Ready now (project-introduced characterization endpoint; defined by lock S1).
+
+**Use in:** Approach (Aim-1 primary endpoint), aims (success criteria), oral defense.
+
+**Lit anchor:** F7.
+
+**Evidence:**
+- Primary: project-defined (project-introduced characterization endpoint; no consensus precedent).
+- Scoring-method precedent (signal substrate): [M12], [M55], [M17], [M30].
+
+**Guardrail:** Characterization-only — phrase as a *measured* signal property, not a performance claim, and do **not** imply a stability threshold has been met (Aim 1 *measures* stability; it does not claim to pass one). Report the residual (non-cyclic) dispersion as primary with the periodic component alongside; do not collapse them. Stability is a control-design requirement, not a perception-accuracy metric (per 4C). Lock-anchored: `research_strategy/approach/aim_1/operationalization_decision_locks.md` (S1).
+
+**Cross-claim:** 4B, 9B, 9C, 9H, 9E, 12E.
+
+---
+
+### 9H. Graded-confidence-decline endpoint — ordered negative response of the quality signal to controlled coupling degradation
+
+**Claim:** Graded confidence decline is operationalized as an **ordered negative relationship** between deliberately imposed, predefined ordered levels of coupling degradation and the normalized signal. "Confidence" here is substrate-agnostic — the normalized signal value, not a probabilistic confidence. The per-level value is the **central tendency** of the same windowed, cyclic-accounted signal that 9G uses (9H reads location, 9G reads spread). The primary statistic is a **rank-based monotonic trend** across the ordered levels (Spearman default; ordinal / mixed-effects slope where the design is nested), rank-based because degradation also tends to raise dispersion. Secondary control-relevance descriptors are false-high persistence (signal high relative to the *imposed* level — not a diagnostic-accuracy judgment) and gradual-decline-vs-cliff. This is the second project-introduced Aim-1 primary endpoint.
+
+**Priority:** Core. **Readiness:** Ready now (project-introduced characterization endpoint; defined by lock G1).
+
+**Use in:** Approach (Aim-1 primary endpoint), aims (success criteria), oral defense (graceful-degradation narrative, per 12E).
+
+**Lit anchor:** F5, F7.
+
+**Evidence:**
+- Primary: project-defined (project-introduced characterization endpoint).
+- Graded coupling-loss precedent: [M54] (force-vs-image-entropy methodology), [M57] (physics-informed perturbations), extending [M51]'s binary contact gate.
+
+**Guardrail:** Characterization-only — frame as a desirable, *measured* signal property supporting safe control handoff (12E), **not** as a solved capability. No claim of automated coupling-loss detection, recovery, reacquisition, or closed-loop response (those are Aim 3 / 9E / future work). Keep the coupling-loss induction at benchtop/offline scope (controlled probe lift-off, gel-film reduction, interposed air-gap, without humans); the realistic disturbance stack — respiration, rib interference — is Aim 2/3, not Aim 1. Lock-anchored: `research_strategy/approach/aim_1/operationalization_decision_locks.md` (G1).
+
+**Cross-claim:** 4B, 9G, 9E, 12E.
 
 ---
 
