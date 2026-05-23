@@ -4,7 +4,7 @@
 
 **Role:** Claim-indexed, source-attached drafting workbench for proposal sections (Specific Aims, Significance, Innovation, Approach) and oral-defense preparation. One row equals one claim. Sources cluster under the claim, not the other way around.
 
-**Status:** Active (Aim-1 decision-lock assimilation pass dated 2026-05-22). 51 claim entries populated across §1–§10, with five inline supporting tables, §11 guardrail registers (5 non-counted boundary entries), §12 framing principles (5 non-counted drafting heuristics), and the maturity-status summary in place. Supersedes the May-3 / May-18 versions, which predated the 99-source corpus / the F1–F8 literature reviews / the Aim-1 operationalization locks.
+**Status:** Active (Aim-1 endpoint-operationalization assimilation pass dated 2026-05-22). 51 claim entries populated across §1–§10, with five inline supporting tables, §11 guardrail registers (5 non-counted boundary entries), §12 framing principles (5 non-counted drafting heuristics), and the maturity-status summary in place. Supersedes the May-3 / May-18 versions, which predated the 99-source corpus, the F1–F8 literature reviews, and the Aim-1 endpoint operationalization.
 
 ---
 
@@ -390,7 +390,7 @@ This section combines field-level positioning (4A, 4B), six integration-gap sub-
 **Evidence:**
 - Primary: [M55], [M17]
 - Supporting: [M12]
-- Provenance: project-defined (decision lock L1) anchors the project-side resolution; see 9C.
+- Provenance: project-defined Aim-1 latency-scope resolution; see 9C.
 
 **Guardrail:** Frame as a control-design dimension prior systems have not characterized, not as a deficiency of perception models themselves. The perception substrate exists (4B); the gap is its integration as a usable control signal under bandwidth constraints.
 
@@ -921,9 +921,9 @@ Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry se
 **Evidence:**
 - Primary: [M12], [M55]
 - Supporting: [M17], [M30]
-- Provenance: project-defined (decision lock M1).
+- Provenance: project-defined runtime signal-class resolution.
 
-**Guardrail:** The class is locked; the specific architecture, model, or vendor is not (1C platform-neutrality, 4I method-space neutrality, 7K). Justify selection by control-readiness across stability, degradation behavior, and latency (S1 / G1 / L1 — i.e., 9G / 9H / 9C), **not** by perception accuracy alone. Expert rubrics are validation references (per 9A); engineered scalars are comparator / method-space context.
+**Guardrail:** The class is locked; the specific architecture, model, or vendor is not (1C platform-neutrality, 4I method-space neutrality, 7K). Justify selection by control-readiness across the Aim-1 endpoints: signal stability, graded degradation response, and latency (9G / 9H / 9C), **not** by perception accuracy alone. Expert rubrics are validation references (per 9A); engineered scalars are comparator / method-space context.
 
 **Cross-claim:** 4B, 4C, 9A, 9C, 9G, 9H.
 
@@ -941,7 +941,7 @@ Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry se
 
 **Evidence:**
 - Primary: [M55], [M97]
-- Provenance: project-defined (decision lock L1).
+- Provenance: project-defined Aim-1 latency-scope resolution.
 
 **Guardrail:** Aim-1 measurement runs from the frame-grabber output boundary to the formed (aggregated) runtime signal — including preprocessing, inference, temporal aggregation, any cyclic-handling wait (if phase-gating is used), and output timestamping. Scanner-internal acquisition / beamforming upstream of the frame grabber is a named, bounded residual (estimable from vendor specs), not hidden inside the Aim-1 figure. Report component-wise decomposition **and** total delay, with central tendency plus a worst-case / jitter bound; report effective update rate **separately** (pipelining / windowing decouple rate from latency). Tie the envelope to expected cardiac / respiratory loop bandwidth (per 4C), not ad-hoc. Do not claim "real-time" without specifying the envelope that defines it.
 
@@ -1002,10 +1002,10 @@ Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry se
 **Evidence:**
 - Primary: [M82], [M51]
 - Supporting: [M91]
-- Derivation references (F1 force-safety bound, not compliance): [M100] (ISO/TS 15066 biomechanical pressure/force limits), [M101] (IEC 60601-2-37 ultrasound-equipment safety), [M82] (echo probe-force literature).
-- Provenance: project-defined (decision lock F1, inherited Aim-1 bound).
+- Derivation references (Aim-1 inherited force-safety bound, not compliance): [M100] (ISO/TS 15066 biomechanical pressure/force limits), [M101] (IEC 60601-2-37 ultrasound-equipment safety), [M82] (echo probe-force literature).
+- Provenance: project-defined Aim-1 force-bound / validity-condition resolution.
 
-**Guardrail:** When force-control behavior or the force-safety endpoint is reported (Aim 2 / Aim 3), report all four moments together — peak, mean, variance, and time-outside-envelope discipline — and do not report only peak or only mean (each alone misrepresents force behavior under closed-loop adaptation). Distinguish controller-set force targets from hardware-enforced safety bounds in any reporting. The biomechanical standards [M100], [M101] anchor the F1 bound *derivation* only — cite them as derivation references, never as compliance, clearance, or deployment claims (mirrors 9A's reference-criteria discipline).
+**Guardrail:** When force-control behavior or the force-safety endpoint is reported (Aim 2 / Aim 3), report all four moments together — peak, mean, variance, and time-outside-envelope discipline — and do not report only peak or only mean (each alone misrepresents force behavior under closed-loop adaptation). Distinguish controller-set force targets from hardware-enforced safety bounds in any reporting. The biomechanical standards [M100], [M101] anchor the Aim-1 force-safety-bound *derivation* only — cite them as derivation references, never as compliance, clearance, or deployment claims (mirrors 9A's reference-criteria discipline).
 
 **Cross-claim:** 4E, 8A (benchtop stage row), 10B, 9C, 9G, 9H.
 
@@ -1024,7 +1024,7 @@ Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry se
 **Evidence:**
 - Primary: project-defined (no consensus precedent).
 - Signal-substrate precedent (DL view-adequacy): [M12], [M55], [M17], [M30].
-- Provenance: project-defined (decision lock S1).
+- Provenance: project-defined Aim-1 signal-stability endpoint definition.
 
 **Guardrail:** Characterization-only — phrase as a *measured* signal property, **not** a performance claim, and do not imply a stability threshold has been met (Aim 1 *measures* it). Report the residual (non-cyclic) dispersion as primary with the periodic component alongside; do not collapse them. Stability is a control-readiness property, not a perception-accuracy metric (per 4C). Primary statistic: MAD within predefined windows; secondary: SD, frame-to-frame change, drift / slope; window length tied to cardiac / respiratory periods.
 
@@ -1045,7 +1045,7 @@ Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry se
 **Evidence:**
 - Primary: project-defined (no consensus precedent).
 - Graded coupling-loss precedent: [M54] (force-vs-image-entropy methodology), [M57] (physics-informed perturbations), extending [M51]'s binary contact gate.
-- Provenance: project-defined (decision lock G1).
+- Provenance: project-defined Aim-1 graded-degradation endpoint definition.
 
 **Guardrail:** Characterization-only — **no** claim of automated coupling-loss detection, recovery, reacquisition, or closed-loop response (those belong to Aim 3 / 9E / future work). Supports the safe-handoff narrative (12E) but does not prove closed-loop coupling recovery. Keep the coupling-loss induction at benchtop / offline scope (controlled probe lift-off, gel-film reduction, interposed air-gap); the realistic disturbance stack — respiration, rib interference — is Aim 2/3. Primary statistic: rank-based monotonic trend across ordered levels; supporting descriptors: false-high persistence and gradual-decline-vs-cliff.
 
