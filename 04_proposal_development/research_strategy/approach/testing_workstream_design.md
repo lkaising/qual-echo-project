@@ -23,7 +23,7 @@ This document signals the maturity of each item using a small vocabulary. Tags a
 | `LOCKED` | Settled cross-aim commitment. |
 | `BRACKETED` | Bracketed with criteria — the acceptable solution space is constrained; the later choice must satisfy the stated criteria. |
 | `DEFER-HS` | Method detail intentionally left to the per-aim methods (heavy-step) pipeline. |
-| `DEFER-CB` | Underlying claim/endpoint still needs operationalization in `claim_bank.md` (status `Needs operationalization`) before this document should treat it as settled. Anchors must point to a live `Needs operationalization` claim — current set: 4E, 4F, 6A, 6B, 6C, 6D, 7C, 9D, 9E, 9F, 10B, 10D, 10E. |
+| `DEFER-CB` | Underlying claim/endpoint still needs operationalization in `claim_bank.md` (status `Needs operationalization`) before this document should treat it as settled. Anchors must point to a live `Needs operationalization` claim — current set as of 2026-05-22: 4E, 4F, 6A, 6B, 6C, 6D, 7C, 9D, 9E, 9F, 10B, 10D, 10E. *This set is a snapshot; future agents must re-enumerate `claim_bank.md` `Needs operationalization` claims before adding or revising `DEFER-CB` tags rather than relying on this list.* |
 | `UNRESOLVED` | Temporary / error state only; must carry an owner / path. Not normalized as a standing category. |
 
 `INTERFACE` is a property tag, not an authority level. It marks cross-aim handoffs and composes with any authority code (e.g. `LOCKED INTERFACE`, `BRACKETED INTERFACE`).
