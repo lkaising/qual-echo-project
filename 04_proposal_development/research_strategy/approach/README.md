@@ -12,7 +12,7 @@
 
 ## 1. Current state (one paragraph)
 
-The Approach is being built scaffold-first, mirroring B&S. The craft guide is written. The cross-aim testing workstream is designed. Aim 1's endpoint operationalization is locked and now folded into the claim bank (Step B), and the B&S pipeline has been autopsied so its design can be replicated. **Not yet done:** reconciling cross-document conflicts, retiring spent scaffolding, and authoring/running the per-aim pipelines. Aim 1 is the first to draft (it produces the control-relevant signal Aims 2–3 consume); Innovation is deferred until after the Approach aims.
+The Approach is being built scaffold-first, mirroring B&S. The craft guide is written. The cross-aim testing workstream is designed. Aim 1's endpoint operationalization is folded into the claim bank (Step B); the cross-document conflicts the operationalization surfaced are now reconciled across the claim bank and the testing-workstream design (Step C); and the B&S pipeline has been autopsied so its design can be replicated. **Not yet done:** retiring spent scaffolding (Step D) and authoring / running the per-aim pipelines (Steps E–F). Aim 1 is the first to draft (it produces the control-relevant signal Aims 2–3 consume); Innovation is deferred until after the Approach aims.
 
 ## 2. File roles (authoritative surfaces)
 
@@ -25,15 +25,15 @@ The Approach is being built scaffold-first, mirroring B&S. The craft guide is wr
 | `aim_1/` `aim_2/` `aim_3/` | Per-aim drafting pipelines (`steps/` + `outputs/`) | To build |
 | `claim_bank.md` (in `04_proposal_development/`) | Single source of truth for claims, sources, and **operationalization answers** (folded in — Step B done) | Canonical |
 
-**Pending archive** (content folded elsewhere, awaiting Step D): `prompt.md` (spent — briefed the craft guide), `approach_buildout_plan.md` (superseded by this README), `aim_1/operationalization_readiness_ledger.md` and `aim_1/operationalization_decision_locks.md` (operationalization answers folded into `claim_bank.md` §9; design-rationale relocated to `pipeline_design_notes.md` §7 — Step C must still reconcile the locks' open questions before these archive).
+**Pending archive** (content folded elsewhere, archival deferred to Step D): `prompt.md` (spent — briefed the craft guide), `approach_buildout_plan.md` (superseded by this README), `aim_1/operationalization_readiness_ledger.md` and `aim_1/operationalization_decision_locks.md` (operationalization answers folded into `claim_bank.md` §9 with archive-safe descriptive provenance; design-rationale relocated to `pipeline_design_notes.md` §7; cross-document conflicts reconciled across the testing workstream — Step C done; ready for Step D archival).
 
 ## 3. Roadmap (ordered)
 
 **Step A — Document-now (anti-amnesia).** ✅ Done 2026-05-22. Authored `pipeline_design_notes.md` and this `README.md`.
 
-**Step B — Consolidate operationalization into the claim bank.** ✅ Done 2026-05-22. Updated readiness on claims 4C / 9C / 9B / 9F to Ready now with locked-answer notes (T1 flagged on 9C for Step C); added the two primary-endpoint claims (9G signal-stability, 9H graded-confidence-decline); added the biomechanical force/pressure references ([M100] ISO/TS 15066, [M101] IEC 60601-2-37) as F1 derivation references in 9F. Relocated the locks' cross-links + carry-forwards to `pipeline_design_notes.md` §7; the locks' open-questions / force-envelope sourcing intentionally stay in the locks for Step C.
+**Step B — Consolidate operationalization into the claim bank.** ✅ Done 2026-05-22 (initial assimilation + cleanup pass + lock-ID-strip pass). Rewrote claims 4C / 9B / 9C / 9F so the locked operationalization answers live in the Claim / Guardrail / Evidence fields of the canonical schema (no out-of-schema fields, no warning blocks); added two project-introduced Aim-1 primary-endpoint claims (9G signal-stability, 9H graded-confidence-decline); added biomechanical-derivation references in 9F ([M100] ISO/TS 15066, [M101] IEC 60601-2-37) as derivation-only sources, not compliance claims; relocated the cross-links and carry-forwards to `pipeline_design_notes.md` §7; replaced all temporary lock-ID terminology with archive-safe descriptive provenance (e.g., "project-defined Aim-1 latency-scope resolution") so the claim bank reads as self-contained after the locks are archived.
 
-**Step C — Reconcile cross-document conflicts.** Resolve the locks ↔ testing-workstream disagreements (see todo T1), then sweep for others, before archiving any file.
+**Step C — Reconcile cross-document conflicts.** ✅ Done 2026-05-22. **T1 (Aim-1 latency scope)** resolved in favor of the Aim-1 sensor-to-formed-signal leg: `testing_workstream_design.md` Aim-1 latency row, §D1.2, and §D3 keystone item rewritten so Aim 1 measures from the frame-grabber output boundary to the formed runtime signal, and Aim 2 inherits the actuator / control-execution leg as the robotic-loop extension. **T2 sweep:** (i) cyclic-handling × latency clarified — phase-gating wait counts inside the Aim-1 envelope, decomposition introduces no gating-wait term; (ii) signal-stability vs. graded-degradation already separated as distinct Aim-1 primary endpoints — documented non-issue; (iii) Aim-1 force-as-validity-condition discipline added to §B Aim 1 (force-control behavior → Aim 2, force-safety endpoint → Aim 3); (iv) runtime signal class committed to deep-learning view-adequacy (architecture / model / vendor remain uncommitted) in the Stage × dimension matrix and the bracketed method-neutral note. Claim bank, testing-workstream design, and locks now agree on what Aim 1 measures, what is deferred, and what belongs to Aim 2 / Aim 3.
 
 **Step D — Clean up.** Move the four pending-archive files to `99_archive/approach/` once their content has a confirmed home.
 
@@ -46,11 +46,11 @@ The Approach is being built scaffold-first, mirroring B&S. The craft guide is wr
 ## 4. Todo list
 
 **Blocking the Aim-1 build:**
-- [ ] **T1 — Reconcile Aim-1 latency scope.** `operationalization_decision_locks.md` (L1) says Aim 1 measures *only the sensor-to-formed-signal leg* (no actuator); `testing_workstream_design.md` (Aim-1 latency row + D1.2) describes measuring the *composite sense→infer→actuate path* to commanded actuation. Decide which is the Aim-1 primary endpoint; propagate to both docs / the claim bank. *(Step C)*
-- [ ] **T2 — Sweep for other locks ↔ testing-workstream conflicts** (e.g., cyclic-handling/latency interactions, force-envelope sourcing). *(Step C)*
+- [x] **T1 — Reconcile Aim-1 latency scope.** *(Step C — done 2026-05-22.)* Resolved in favor of Aim-1 sensor-to-formed-signal leg; actuator / control-execution leg inherited by Aim 2 as the robotic-loop extension. `testing_workstream_design.md` Aim-1 latency row, §D1.2 latency-boundary placement, and §D3 keystone item rewritten accordingly; claim bank 9C already carries the two-layer framing.
+- [x] **T2 — Sweep for other locks ↔ testing-workstream conflicts.** *(Step C — done 2026-05-22.)* Four sub-items: cyclic-handling × latency clarified (phase-gating wait counts inside the Aim-1 envelope; decomposition introduces no gating-wait term); signal-stability vs. graded-degradation already correctly separated — non-issue; Aim-1 force-as-validity-condition discipline added (force-control → Aim 2, force-safety → Aim 3); runtime signal class committed to deep-learning view-adequacy (architecture / model / vendor open).
 - [x] **T3 — Fold operationalization answers into the claim bank** (readiness updates + 2 new endpoint claims + force refs). *(Step B — done 2026-05-22)*
 - [x] **T4 — Relocate the locks' design-rationale** before archiving the locks. *(Step B — done 2026-05-22; cross-links + carry-forwards now in `pipeline_design_notes.md` §7)*
-- [ ] **T5 — Resolve the testing-workstream §D open questions** to heavy-step depth (per-endpoint methods: S1 cyclic-separation, G1 induction levels, L1 timestamping, F1 sensing choice). *(Gate 2)*
+- [ ] **T5 — Resolve the testing-workstream §D open questions** to heavy-step depth (per-endpoint methods: signal-stability cyclic-separation, graded-degradation induction levels, latency timestamping instrumentation, force-bound sensing choice). *(Gate 2)*
 - [ ] **T6 — Author `aim_1/steps/` infra + 10 step cards** per `pipeline_design_notes.md`. *(Step E)*
 - [ ] **T7 — Write the Aim-1 per-aim notes** (Tier-3), assembled from the locks + testing workstream. *(Step E)*
 
@@ -62,14 +62,16 @@ The Approach is being built scaffold-first, mirroring B&S. The craft guide is wr
 
 | # | Gate | Status |
 |---|---|---|
-| 1 | Endpoint operationalization locked | ✅ (`operationalization_decision_locks.md`) |
+| 1 | Endpoint operationalization locked | ✅ (resolved decisions live in `claim_bank.md` §9 with archive-safe provenance; source in `operationalization_decision_locks.md` until Step D) |
 | 2 | Testing substrate resolved to heavy-step depth | ⚠️ Design done; §D open questions remain (T5) |
 | 3 | Claim bank reflects the operationalization answers | ✅ (T3 — done 2026-05-22) |
-| 4 | Cross-document conflicts reconciled | ❌ (T1, T2) |
+| 4 | Cross-document conflicts reconciled | ✅ (T1, T2 — Step C done 2026-05-22) |
 | 5 | Pipeline design captured | ✅ (`pipeline_design_notes.md`) |
-| 6 | Folder in authoritative state (spent files archived) | ❌ (T8) |
+| 6 | Folder in authoritative state (spent files archived) | ❌ (T8 — Step D ready to proceed) |
 
 None of the work that closes these gates is wasted — it is the heavy step's input layer.
+
+**Step D archival readiness (2026-05-22).** Step D is ready to proceed on explicit instruction. All four pending-archive files have a confirmed home for their content (see §2 Pending archive); the surviving active documents — `claim_bank.md`, `pipeline_design_notes.md`, `testing_workstream_design.md`, and this `README.md` — read coherently without the locks / ledger, and no surviving document references the operationalization-locks file path. The locks and ledger remain byte-unchanged so they can be moved cleanly. No archival action has been taken; explicit user instruction required.
 
 ## 6. Key decisions on record
 
