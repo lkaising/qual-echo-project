@@ -12,7 +12,7 @@
 
 ## 1. Current state (one paragraph)
 
-The Approach is being built scaffold-first, mirroring B&S. The craft guide is written. The cross-aim testing workstream is designed. Aim 1's endpoint operationalization is folded into the claim bank (Step B); the cross-document conflicts the operationalization surfaced are now reconciled across the claim bank and the testing-workstream design (Step C); and the B&S pipeline has been autopsied so its design can be replicated. **Not yet done:** retiring spent scaffolding (Step D) and authoring / running the per-aim pipelines (Steps E–F). Aim 1 is the first to draft (it produces the control-relevant signal Aims 2–3 consume); Innovation is deferred until after the Approach aims.
+The Approach is being built scaffold-first, mirroring B&S. The craft guide is written. The cross-aim testing workstream is designed. Aim 1's endpoint operationalization is folded into the claim bank (Step B); the cross-document conflicts the operationalization surfaced are reconciled across the claim bank and the testing-workstream design (Step C); the B&S pipeline has been autopsied so its design can be replicated; and the four spent scaffolding files (`prompt.md`, `approach_buildout_plan.md`, the Aim-1 operationalization ledger and decision locks) are now archived to `99_archive/raw_dumps/5-21/` (Step D). **Not yet done:** authoring / running the per-aim pipelines (Steps E–F). Aim 1 is the first to draft (it produces the control-relevant signal Aims 2–3 consume); Innovation is deferred until after the Approach aims.
 
 ## 2. File roles (authoritative surfaces)
 
@@ -25,7 +25,7 @@ The Approach is being built scaffold-first, mirroring B&S. The craft guide is wr
 | `aim_1/` `aim_2/` `aim_3/` | Per-aim drafting pipelines (`steps/` + `outputs/`) | To build |
 | `claim_bank.md` (in `04_proposal_development/`) | Single source of truth for claims, sources, and **operationalization answers** (folded in — Step B done) | Canonical |
 
-**Pending archive** (content folded elsewhere, archival deferred to Step D): `prompt.md` (spent — briefed the craft guide), `approach_buildout_plan.md` (superseded by this README), `aim_1/operationalization_readiness_ledger.md` and `aim_1/operationalization_decision_locks.md` (operationalization answers folded into `claim_bank.md` §9 with archive-safe descriptive provenance; design-rationale relocated to `pipeline_design_notes.md` §7; cross-document conflicts reconciled across the testing workstream — Step C done; ready for Step D archival).
+**Archived (Step D, 2026-05-22)** in `99_archive/raw_dumps/5-21/`: `prompt.md` (spent — briefed the craft guide), `approach_buildout_plan.md` (superseded by this README), `aim_1/operationalization_readiness_ledger.md` and `aim_1/operationalization_decision_locks.md`. Their live content lives in `claim_bank.md` §9 (operationalization answers, with archive-safe descriptive provenance), `pipeline_design_notes.md` §7 (cross-links + carry-forwards), and `testing_workstream_design.md` §D5 (per-endpoint methods deferred to heavy-step depth).
 
 ## 3. Roadmap (ordered)
 
@@ -35,7 +35,7 @@ The Approach is being built scaffold-first, mirroring B&S. The craft guide is wr
 
 **Step C — Reconcile cross-document conflicts.** ✅ Done 2026-05-22. **T1 (Aim-1 latency scope)** resolved in favor of the Aim-1 sensor-to-formed-signal leg: `testing_workstream_design.md` Aim-1 latency row, §D1.2, and §D3 keystone item rewritten so Aim 1 measures from the frame-grabber output boundary to the formed runtime signal, and Aim 2 inherits the actuator / control-execution leg as the robotic-loop extension. **T2 sweep:** (i) cyclic-handling × latency clarified — phase-gating wait counts inside the Aim-1 envelope, decomposition introduces no gating-wait term; (ii) signal-stability vs. graded-degradation already separated as distinct Aim-1 primary endpoints — documented non-issue; (iii) Aim-1 force-as-validity-condition discipline added to §B Aim 1 (force-control behavior → Aim 2, force-safety endpoint → Aim 3); (iv) runtime signal class committed to deep-learning view-adequacy (architecture / model / vendor remain uncommitted) in the Stage × dimension matrix and the bracketed method-neutral note. Claim bank, testing-workstream design, and locks now agree on what Aim 1 measures, what is deferred, and what belongs to Aim 2 / Aim 3.
 
-**Step D — Clean up.** Move the four pending-archive files to `99_archive/approach/` once their content has a confirmed home.
+**Step D — Clean up.** ✅ Done 2026-05-22. Moved the four pending-archive files to `99_archive/raw_dumps/5-21/`. Before the move, confirmed coverage of the locks' "Open questions → testing-methodology workstream" section: most items were already represented in `testing_workstream_design.md` §0/§A/§B/§C/§D1–§D4 and `claim_bank.md` §9; the granular per-endpoint sub-items not captured at sub-item granularity were migrated to a new `testing_workstream_design.md` §D5. Surviving documents had their references to the archived paths removed or generalized (no archive-path redirects).
 
 **Step E — Build the Aim-1 pipeline.** Author `aim_1/steps/` infra + step cards per `pipeline_design_notes.md` §3, write the Aim-1 per-aim notes (largely assembled from the locks + testing workstream), then run the pipeline.
 
@@ -55,23 +55,23 @@ The Approach is being built scaffold-first, mirroring B&S. The craft guide is wr
 - [ ] **T7 — Write the Aim-1 per-aim notes** (Tier-3), assembled from the locks + testing workstream. *(Step E)*
 
 **Housekeeping:**
-- [ ] **T8 — Archive spent files** to `99_archive/approach/`. *(Step D)*
+- [x] **T8 — Archive spent files** to `99_archive/raw_dumps/5-21/`. *(Step D — done 2026-05-22; the four files now live under `99_archive/raw_dumps/5-21/`)*
 - [ ] **T9 — Add reference [6] to `05_bibliography`** (flagged TODO in `specific_aims.md`).
 
 ## 5. Readiness gates — all must close before the Aim-1 pipeline build starts
 
 | # | Gate | Status |
 |---|---|---|
-| 1 | Endpoint operationalization locked | ✅ (resolved decisions live in `claim_bank.md` §9 with archive-safe provenance; source in `operationalization_decision_locks.md` until Step D) |
+| 1 | Endpoint operationalization locked | ✅ (resolved decisions live in `claim_bank.md` §9 with archive-safe descriptive provenance; original locks archived to `99_archive/raw_dumps/5-21/` as part of Step D) |
 | 2 | Testing substrate resolved to heavy-step depth | ⚠️ Design done; §D open questions remain (T5) |
 | 3 | Claim bank reflects the operationalization answers | ✅ (T3 — done 2026-05-22) |
 | 4 | Cross-document conflicts reconciled | ✅ (T1, T2 — Step C done 2026-05-22) |
 | 5 | Pipeline design captured | ✅ (`pipeline_design_notes.md`) |
-| 6 | Folder in authoritative state (spent files archived) | ❌ (T8 — Step D ready to proceed) |
+| 6 | Folder in authoritative state (spent files archived) | ✅ (T8 — Step D done 2026-05-22) |
 
 None of the work that closes these gates is wasted — it is the heavy step's input layer.
 
-**Step D archival readiness (2026-05-22).** Step D is ready to proceed on explicit instruction. All four pending-archive files have a confirmed home for their content (see §2 Pending archive); the surviving active documents — `claim_bank.md`, `pipeline_design_notes.md`, `testing_workstream_design.md`, and this `README.md` — read coherently without the locks / ledger, and no surviving document references the operationalization-locks file path. The locks and ledger remain byte-unchanged so they can be moved cleanly. No archival action has been taken; explicit user instruction required.
+**Step D archival note (2026-05-22, done).** The four pending-archive files were moved (byte-unchanged) to `99_archive/raw_dumps/5-21/`. Coverage of the locks' "Open questions → testing-methodology workstream" section was confirmed in `testing_workstream_design.md` §0/§A/§B/§C/§D1–§D4 and `claim_bank.md` §9 before the move; the granular per-endpoint sub-items that were not captured at sub-item granularity elsewhere were migrated to a new `testing_workstream_design.md` §D5. References to the archived paths in surviving documents were removed or generalized rather than redirected to archive paths.
 
 ## 6. Key decisions on record
 
@@ -79,5 +79,5 @@ None of the work that closes these gates is wasted — it is the heavy step's in
 - **Scaffold-first**, mirroring B&S.
 - **Full 10-step pipeline mirror** per aim (not a lighter process).
 - **One pipeline per aim**, each self-contained, with a cross-aim consistency check after each.
-- **Claim bank is the canonical home** for operationalization answers; standalone locks/ledger docs are being folded in and archived.
+- **Claim bank is the canonical home** for operationalization answers; the standalone locks/ledger docs have been folded in and archived.
 - **One image-quality signal carried unchanged across all five validation stages** (`testing_workstream_design.md`); no human subjects in Aims 1–2.

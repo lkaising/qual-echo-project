@@ -152,6 +152,16 @@ Only the points where a real decision exists are treated here. Everything else i
 - **Sex/body-habitus diversity.** Prior cardiac volunteer cohorts were all-male ([M80], [M40], [M84]); the Stage-5 protocol must require sex and body-habitus diversity, which [M26] shows is feasible at scale (both sexes, BMI 16.5–30.8).
 - **Residual assumptions** beyond §0: that an affordable chest+heart phantom with at least partial rib/intercostal structure can be sourced or fabricated (Fork D); that the [M97]-style respiratory rig can be coupled to that phantom (Fork A); and that a single fixed platform can carry the latency characterization *and* the four-arm ablation *and* the volunteer stage (§D3) — the keystone engineering bet of the workstream.
 
+### D5. Per-endpoint methods deferred to heavy-step depth
+
+The locked endpoints (`claim_bank.md` §9: 9C, 9F, 9G, 9H) and the operating-envelope outcome (§B Aim 1) fix *what* is measured; the following per-endpoint method specifics are deliberately deferred to the heavy-step methods work. None reopens an endpoint definition.
+
+- **Signal stability (9G).** Cyclic-separation method choice (phase-conditioning / gating vs. decomposition); cardiac/respiratory phase reference (image-derived the default per §C bracket; ECG unused in the robotic corpus); specific window-length values within the cardiac/respiratory tie; dispersion-statistic computation under the windowed, cyclic-accounted signal.
+- **Graded confidence decline (9H).** Coupling-loss induction set across the corpus methods — controlled probe lift-off, gel-film reduction, interposed air-gap, plus physics-informed perturbations ([M57]) where applicable; number and spacing of ordered degradation levels; final monotonic-trend estimator under the chosen nested/level design (Spearman default vs. ordinal / mixed-effects slope a design call within 9H's rank-based primary statistic).
+- **Latency (9C).** Specific clock-sync / timestamping instrumentation at the frame-grabber output boundary; capture path through preprocessing, inference, temporal aggregation, any cyclic-handling wait, and output stamping; delay-variability / worst-case-bound estimation; quantification of the named upstream scanner-internal residual from vendor specs.
+- **Force-bound enforcement (9F).** Manual / fixture-staging mechanism choice from the {inline force sensor, mechanical hard-stop, displacement-limit} bracket adequate to the inherited cap; force-trace logging format and time-alignment to the runtime signal; the specific biomechanical / robotic-US-corpus reference values feeding the conservative-minimum derivation (drawing from §0 Assumption 5 anchors and [M100] / [M101] / [M82], not lifted as universal limits).
+- **Envelope characterization design (S1 × L1).** Traversal of the temporal-aggregation axis (and inference-rate lever) so the latency-and-stability envelope is characterized as a curve / surface rather than sampled at one operating point; whether Aim 1 characterizes one DL architecture or a small comparative bracket within the locked class (within-class method-neutrality, per `pipeline_design_notes.md` §7.2 carry-forwards).
+
 ---
 
 ## E. Carry-forward

@@ -100,7 +100,7 @@ Numbers illustrative; the heavy step will be larger than B&S Step 4 because Appr
 
 ## 7. Aim-1 endpoint connective reasoning (relocated from the decision locks)
 
-The claim bank holds the *answers* (S1→9G, G1→9H, L1→9C, F1→9F, M1→9B); this file holds the *connective design reasoning* — the cross-links and carry-forwards that do not fit a claim-bank row. Relocated here from `aim_1/operationalization_decision_locks.md` (Step B / T4) so nothing is lost when the locks are archived (Step D).
+The claim bank holds the *answers* (S1→9G, G1→9H, L1→9C, F1→9F, M1→9B); this file holds the *connective design reasoning* — the cross-links and carry-forwards that do not fit a claim-bank row. Relocated here in Step B (T4) from the Aim-1 operationalization decision locks ahead of those locks' archival in Step D.
 
 ### 7.1 Cross-links (how the four measured endpoints interlock)
 
@@ -119,4 +119,4 @@ The claim bank holds the *answers* (S1→9G, G1→9H, L1→9C, F1→9F, M1→9B)
 
 ### 7.3 Scope note
 
-Only the cross-links and carry-forwards above were relocated in Step B. The locks' testing-deferred *open questions* and *force-envelope sourcing* intentionally **remain in `operationalization_decision_locks.md`** pending Step C reconciliation (T1/T2/T5) into `testing_workstream_design.md` §D — they are not lost (the locks are not archived until Step D, after Step C).
+Only the cross-links and carry-forwards above were relocated in Step B. The per-endpoint open methods deferred to heavy-step depth (cyclic-separation specifics, graded-degradation induction levels, latency timestamping, force-bound enforcement choice, envelope traversal design) live in `testing_workstream_design.md` §D5; cross-document conflict resolution from Step C is reflected throughout `testing_workstream_design.md` §B Aim 1 and §D1.2.
