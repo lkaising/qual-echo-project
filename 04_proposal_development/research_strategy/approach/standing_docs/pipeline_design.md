@@ -1,6 +1,6 @@
 # Pipeline Design — Cross-Aim Reference for the Per-Aim Drafting Pipelines
 
-**File:** `04_proposal_development/research_strategy/approach/pipeline_design.md`
+**File:** `04_proposal_development/research_strategy/approach/standing_docs/pipeline_design.md`
 
 **Role:** The standing cross-aim reference for the per-aim Approach drafting pipelines. Defines the four-layer pipeline object, the operating principles each pipeline preserves, the step skeleton each aim instantiates, the per-aim decision slots, the risk lessons each pipeline must bake in, and the cross-aim concerns that govern multiple aims at once.
 

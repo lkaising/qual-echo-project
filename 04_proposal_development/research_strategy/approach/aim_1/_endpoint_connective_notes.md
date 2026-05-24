@@ -4,7 +4,7 @@
 
 **Status:** Temporary holding file. **Not standing project documentation.** Non-authoritative — do not cite from live docs.
 
-**Purpose:** A small set of Aim-1 endpoint connective points was relocated here from a prior cross-aim pipeline-design document during its generalization. The material survives here only so that the Aim-1 pipeline build (Item D in the `/approach` cleanup) can decide whether to absorb each point into the Aim-1 per-aim notes or delete it as already covered by `claim_bank.md` §9 or `testing_workstream_design.md`. Earlier locking-vocabulary labels have been stripped; the four points below are described plainly in terms of the Aim-1 endpoints they connect.
+**Purpose:** A small set of Aim-1 endpoint connective points was relocated here from a prior cross-aim pipeline-design document during its generalization. The material survives here only so that the Aim-1 pipeline build (Item D in the `/approach` cleanup) can decide whether to absorb each point into the Aim-1 per-aim notes or delete it as already covered by `claim_bank.md` §9 or `standing_docs/testing_workstream_design.md`. Earlier locking-vocabulary labels have been stripped; the four points below are described plainly in terms of the Aim-1 endpoints they connect.
 
 **Date:** 2026-05-23.
 

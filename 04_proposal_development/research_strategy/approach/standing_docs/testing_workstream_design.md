@@ -1,6 +1,6 @@
 # Testing Workstream Design: Experimental Setup Across Aims 1–3
 
-**File:** `testing_workstream_design.md`
+**File:** `04_proposal_development/research_strategy/approach/standing_docs/testing_workstream_design.md`
 
 **Scope:** **Internal cross-aim testing reference.** Not proposal-facing prose. Its job is to keep future drafting agents (Aims 1, 2, 3) from reopening settled design choices, while making intentional the maturity asymmetry across aims (Aim 1 well-operationalized; several Aim-2/3 endpoints still pending operationalization in `claim_bank.md`).
 

@@ -1,6 +1,6 @@
 # Understanding the Approach Section
 
-**File:** `04_proposal_development/research_strategy/approach/understanding_the_approach_section.md`
+**File:** `04_proposal_development/research_strategy/approach/standing_docs/understanding_the_approach_section.md`
 
 **Role:** Standing methodological reference for the Approach subsection of the Research Strategy. Explains what Approach is for, what its components are, what it must communicate, what it must not do, how to keep it focused, and how to prevent it from stepping into the work of the Background and Significance (B&S) subsection, the Innovation subsection, or the Specific Aims page.
 
