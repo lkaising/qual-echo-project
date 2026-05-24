@@ -13,6 +13,7 @@ Canonical files:
 - `04_proposal_development/research_strategy/approach/standing_docs/understanding_the_approach_section.md`
 - `04_proposal_development/research_strategy/approach/standing_docs/testing_workstream_design.md`
 - `04_proposal_development/research_strategy/approach/standing_docs/pipeline_design.md`
+- `04_proposal_development/research_strategy/background_and_significance/bs_working_draft.md`
 - `04_proposal_development/claim_bank.md`
 
 Prior-step artifacts:
@@ -28,7 +29,7 @@ Protocol:
 Compress the Step 7 draft to the Aim 1 page target using the Approach-specific cut order. Rank cuts in this order:
 
 1. **Gadget-catalog component prose** — descriptions of hardware components as catalog entries rather than as instruments the experiment requires.
-2. **Re-arguing the field gap** — restatements of B&S material in the Approach.
+2. **Re-arguing the field gap** — restatements of B&S material in the Approach (cross-check against `04_proposal_development/research_strategy/background_and_significance/bs_working_draft.md`).
 3. **Aim-title restatement** — sentences that paraphrase the aim title.
 4. **Boilerplate problems paragraphs** — generic "what could go wrong" language not tied to specific named failure modes.
 5. **Generic stats language** — sentences that describe statistics in generic terms rather than tying them to specific endpoints.

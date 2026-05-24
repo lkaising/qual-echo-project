@@ -44,6 +44,7 @@ Do not pre-load these. Reach for them when the step's Task or the Evidence Proto
 - `05_bibliography/source_evaluations.md` for source-strength judgments not covered by the claim bank's `Priority` and `Readiness` fields.
 - Baseline files not already in the step's Inputs: `01_project_baseline/project_brief.md`, `01_project_baseline/scope_and_non_goals.md`, `01_project_baseline/key_definitions.md`.
 - `04_proposal_development/specific_aims/specific_aims.md` for the canonical Aim 1 statement and the framing of Aims 2/3 — load when a step needs to verify Aim 1 prose against the parent Specific Aims document.
+- `04_proposal_development/research_strategy/background_and_significance/bs_working_draft.md` for the near-final B&S prose — load when a step needs to check that Aim 1 prose does not re-state B&S framing or re-argue the field gap (e.g., during the Step 7 Border pass or the Step 8 compression cut for re-arguing the field gap).
 - `04_proposal_development/quality_writing_guide.md` for inline prose questions on steps other than Step 7.
 
 ## Tier 4 — Do not pre-load
@@ -51,7 +52,7 @@ Do not pre-load these. Reach for them when the step's Task or the Evidence Proto
 - `02_topic_history/` — only relevant if the user is revisiting topic choice.
 - `99_archive/` — superseded material.
 - F-files in `03_literature/` not named in the current step's Canonical files.
-- `04_proposal_development/research_strategy/background_and_significance/outputs/` — sibling-section drafts. Do not consume into Aim 1.
+- `04_proposal_development/research_strategy/background_and_significance/outputs/` — sibling-section pipeline drafts (per-step outputs from the B&S pipeline). Do not consume into Aim 1. The consolidated near-final B&S draft at `04_proposal_development/research_strategy/background_and_significance/bs_working_draft.md` is a separate artifact and is available via Tier 3 or where a step lists it in its Canonical files.
 - `aim_2/outputs/`, `aim_3/outputs/` — other aims' drafts. Do not consume into Aim 1.
 
 ## First-run note

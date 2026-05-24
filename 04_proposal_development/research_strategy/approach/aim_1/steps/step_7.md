@@ -14,6 +14,7 @@ Canonical files:
 - `04_proposal_development/research_strategy/approach/standing_docs/testing_workstream_design.md`
 - `04_proposal_development/research_strategy/approach/standing_docs/pipeline_design.md`
 - `04_proposal_development/specific_aims/specific_aims.md`
+- `04_proposal_development/research_strategy/background_and_significance/bs_working_draft.md`
 - `04_proposal_development/claim_bank.md`
 - `04_proposal_development/quality_writing_guide.md`
 
@@ -42,7 +43,7 @@ Run the audit in two named sub-passes, in order.
 
 **Sub-pass 2: Discipline passes.** Run the five passes in this order:
 
-- **Border pass.** Confirm Aim 1 does not encroach on sibling sections within the Research Strategy — no B&S framing, no Innovation positioning, no Aim 2 or Aim 3 content.
+- **Border pass.** Confirm Aim 1 does not encroach on sibling sections within the Research Strategy — no re-stating of B&S framing (cross-check against `04_proposal_development/research_strategy/background_and_significance/bs_working_draft.md`), no Innovation positioning, no Aim 2 or Aim 3 content.
 - **SA-consistency pass.** Verify the Aim 1 prose is consistent with the canonical Aim 1 statement on `04_proposal_development/specific_aims/specific_aims.md` (prediction, primary and secondary endpoints, dependency contract with Aims 2 and 3, "operating envelope" framing). The Specific Aims page is the parent the Approach expands; the two must agree.
 - **Comparator pass.** Re-verify comparator fairness and isolation. Prior-art comparator specifics must not be strawmanned (`standing_docs/understanding_the_approach_section.md` §7 Drift 8).
 - **Citation pass.** Run the Evidence Protocol against every cited claim in the draft. Audit citation load against the Step 4 budget. Run Q7 fidelity check on any claim flagged by the argument-shape audit.
