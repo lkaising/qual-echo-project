@@ -2,8 +2,8 @@
 
 Single source of truth for every unique citation used anywhere in this qualifying-exam project.
 
-**Current corpus:** 99 unique works across 184 local citation slots in the nine literature files under `03_literature/`.
-**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M99]` support proposal drafting.
+**Current corpus:** 101 unique works across 184 local citation slots in the nine literature files under `03_literature/`, plus two standards added as claim-bank derivation references ([M100], [M101]) that are not part of any literature file.
+**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M101]` support proposal drafting.
 
 Active unresolved tasks should live in `citation_todo.md`.
 
@@ -24,7 +24,7 @@ Active unresolved tasks should live in `citation_todo.md`.
 ### Stable handles
 
 - **Citekey:** `firstauthorYearWord`, all lowercase. Hyphenated first-initial disambiguators are used only when needed for duplicate last names, e.g., `jiang-z` vs. `jiang-h`.
-- **Master number:** `[M1]` through `[M99]`. Numbers are stable identity handles only; they do not imply topic, importance, or citation order.
+- **Master number:** `[M1]` through `[M101]`. Numbers are stable identity handles only; they do not imply topic, importance, or citation order.
 
 ### `type` values
 
@@ -95,7 +95,9 @@ Tier is assigned per provenance entry, not globally.
 - [M43] `hao2025physician` — Autonomous cardiac scanning combining physician expertise and ML
 - [M50] `hennersperger2017mribased` — MRI-based autonomous robotic US (IEEE TMI)
 - [M93] `huang2021imitation` — Imitation learning carotid US robot
+- [M101] `iec2024ultrasound` — IEC 60601-2-37 ultrasonic diagnostic/monitoring equipment safety (F1 derivation ref)
 - [M83] `illi2022translating` — 3D printed cardiovascular phantoms review
+- [M100] `iso2016cobot` — ISO/TS 15066 collaborative-robot biomechanical force/pressure limits (F1 derivation ref)
 - [M96] `jiang-h2024cardiaccopilot` — Cardiac Copilot probe guidance (MICCAI 2024)
 - [M26] `jiang-h2025carotid` — Expert-level autonomous carotid ultrasonography (Nat Commun)
 - [M89] `jiang-z2020normal` — Automatic normal positioning via confidence-map optimization
@@ -1743,6 +1745,41 @@ Robinson, S., Rana, B., Oxborough, D., Steeds, R., Monaghan, M., Stout, M., Pear
 - F5 [22] — tier: primary
 
 **Notes:** BSE 2020 comprehensive TTE minimum dataset guideline.
+
+---
+
+#### `iso2016cobot` — [M100]
+
+**Citation:**
+International Organization for Standardization. (2016). *ISO/TS 15066:2016 — Robots and robotic devices — Collaborative robots.* ISO Technical Specification.
+
+**Identifiers:** URL: https://www.iso.org/standard/62996.html
+
+**Type:** standard-or-official
+
+**Cited in:**
+- Not in an F-file. Derivation reference cited in `04_proposal_development/claim_bank.md` (9F) — tier: background.
+
+**Notes:** ISO technical specification for collaborative industrial robot systems and the work environment. Used as a derivation reference for the F1 force-safety bound, **not** as a compliance claim.
+
+
+---
+
+#### `iec2024ultrasound` — [M101]
+
+**Citation:**
+International Electrotechnical Commission. (2024). *IEC 60601-2-37:2024 — Medical electrical equipment — Part 2-37: Particular requirements for the basic safety and essential performance of ultrasonic medical diagnostic and monitoring equipment.* IEC.
+
+**Identifiers:** URL: https://webstore.iec.ch/en/publication/78093
+
+**Type:** standard-or-official
+
+**Cited in:**
+- Not in an F-file. Derivation reference cited in `04_proposal_development/claim_bank.md` (9F) — tier: background.
+
+**Notes:** Current IEC standard for basic safety and essential performance of ultrasonic diagnostic equipment. Used as a derivation reference for the F1 force-safety bound, **not** as a compliance claim.
+
+---
 
 ---
 

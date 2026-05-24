@@ -109,6 +109,8 @@
 | M97 | an2026posture | Robotic echo posture and respiration | Direct project anchor | 5 | 3 | 4 | 12 | Respiratory compensation |
 | M98 | zakeri2026visualservoing | Robotic echo visual servoing | Direct project anchor | 5 | 3 | 4 | 12 | DRL visual servoing |
 | M99 | alquwaynim2026fusion | Robotic multi-apical fusion echo | Direct project anchor | 4 | 3 | 4 | 11 | Robotic-assisted echo system |
+| M100 | iso2016cobot | Collaborative robot safety standard | Field landscape / background | 3 | 1 | 5 | 9 | Standards background for force-safety derivation; not a compliance claim |
+| M101 | iec2024ultrasound | Diagnostic ultrasound safety standard | Field landscape / background | 3 | 1 | 5 | 9 | Standards background for ultrasound safety framing; not a compliance claim |
 
 ## Category Tables
 
@@ -224,6 +226,8 @@ Rows below are ranked within each category by `total` descending, then `relevanc
 | M24 | monsky2025telerobotic | 3 | 3 | 4 | 10 |
 | M63 | kim2025echofm | 3 | 2 | 5 | 10 |
 | M57 | munim2026echojepa | 3 | 4 | 2 | 9 |
+| M100 | iso2016cobot | 3 | 1 | 5 | 9 |
+| M101 | iec2024ultrasound | 3 | 1 | 5 | 9 |
 | M32 | ouyang2020videobased | 2 | 2 | 5 | 9 |
 | M16 | constantinescu2018teleultrasonography | 3 | 2 | 3 | 8 |
 | M35 | chen2021decision | 2 | 1 | 5 | 8 |
