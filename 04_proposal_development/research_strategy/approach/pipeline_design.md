@@ -57,11 +57,10 @@ Nine steps. The skeleton is invariant across aims; the *Per-aim decision slot* c
 
 ### Infrastructure files (per aim)
 
-Each `aim_N/steps/` folder contains three infrastructure files alongside the step cards:
-
-- **`README.md`** — Pipeline index for the aim. Cross-reference convention into the Approach guide (§ / Drift / Test), the loopback table specific to that aim's move shape, consistency checks.
-- **`AGENT_BOOTSTRAP.md`** — Tiered file-loading manifest for the aim. Tier 1: always-load (craft guide, aims page, central hypothesis, scope/non-goals, the aim's working brief). Tier 2: heavy-step evidence additions (the aim's primary corpora). Tier 3: on-demand references. Tier 4: never pre-load.
-- **`EVIDENCE_PROTOCOL.md`** — The aim's instance of the evidence decision tree, with the lookup order shifted to that aim's primary corpora. Adds the aim-specific verification dimensions (e.g., operational-level fidelity, comparator fairness) it needs.
+Each `aim_N/steps/` folder contains three infrastructure files alongside the numbered step cards. These files are not optional; they are what make the step cards runnable by a fresh agent without reopening the pipeline-design document.
+- **`README.md`** — The local operating index for the aim's pipeline. It must define the folder's purpose, state that step cards are task cards rather than draft prose, name the output path and file-naming convention, list the step sequence with each step's output artifact, define the cross-reference convention into the Approach guide, identify which steps invoke the evidence protocol, state loopback rules, and list final consistency checks.
+- **`AGENT_BOOTSTRAP.md`** — The context-loading and execution contract for any fresh agent running one step. It must define the agent's role, the required Tier 1 always-load files, the Tier 2 additions for evidence-heavy steps, Tier 3 on-demand resources, Tier 4 never-preload material, the prior-step artifact loading rule, the first-run/missing-output rule, output discipline, and the loopback reminder.
+- **`EVIDENCE_PROTOCOL.md`** — The aim-specific evidence decision system. It must define when the protocol fires, which steps invoke it, the lookup order through claim bank / bibliography / literature corpora, terminal outcomes, fidelity checks, handling of stale or unsupported claims, sub-agent delegation thresholds, and the required draft-log trace for every evidence descent. Each aim may add verification dimensions required by its methods burden, such as operational-level fidelity, comparator fairness, endpoint-definition fidelity, or fallback-feasibility support.
 
 ---
 
