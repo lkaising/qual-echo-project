@@ -31,7 +31,7 @@ Three artifacts in one output:
 
 **1. Aim-anatomy map (5 moves).** Use the standard Aim shape from the Approach craft guide: Rationale → Design & Methods → Expected Outcomes → Potential Problems & Alternatives → Rigor. Each move gets a topic line (one sentence, not a paragraph). Reproduce the locked Step 2 anchor verbatim where it belongs (typically in Rationale or Expected Outcomes).
 
-**2. Comparator-condition table.** Name each comparator condition the Aim 1 experiments contrast against. For each row, identify the comparator's purpose (isolating the integration claim? testing the perception module alone? testing the controller alone?), what it would have to show to falsify Aim 1's prediction, and which `[Mxx]` or `claim_bank.md` handle backs the comparator's specifics. Aim 1 lacks an attainment endpoint — the comparator set must not implicitly buy into Aim 2's attainment frame (`standing_docs/understanding_the_approach_section.md` §10 Drift 10).
+**2. Comparator-condition table.** Name each comparator condition the Aim 1 experiments contrast against. For each row, identify the comparator's purpose (testing whether the *runtime* qualifier adds anything beyond an offline-classifier output? testing whether temporal aggregation is load-bearing? testing whether a feature-engineered scalar or a binary gate already captures the control-relevant signal structure?), what it would have to show to falsify Aim 1's prediction, and which `[Mxx]` or `claim_bank.md` handle backs the comparator's specifics. Aim 1 lacks an attainment endpoint — the comparator set must not implicitly buy into Aim 2's attainment frame (`standing_docs/understanding_the_approach_section.md` §10 Drift 10).
 
 **3. Named failure modes with fallback sketches.** For each failure mode that would invalidate Aim 1, produce a four-step entry: (name the failure) → (scope of the failure) → (mitigate / fall back / narrow) → (what survives if the fallback fires). Attach an `[Mxx]` or `claim_bank.md` handle to each fallback specifying what evidence backs the alternative path. The discipline from `standing_docs/understanding_the_approach_section.md` §10 Drift 3 (missing fallback) is binding here.
 
@@ -82,10 +82,14 @@ Evidence retrievals (only if Q5+ fired during Step 3):
 
 - The output reproduces the Step 2 anchor character-for-character.
 - The 5-move map covers Rationale, Design & Methods, Expected Outcomes, Potential Problems & Alternatives, and Rigor (Test 1, aim-anatomy completeness).
-- The comparator-condition table names at least one comparator that, if it outperforms the integrated system, would falsify Aim 1's prediction (Test 4, comparator-isolation).
+- The comparator-condition table names at least one signal-level comparator (e.g., binary contact gate, offline-classifier-only output) that, if it proves no less control-relevant than the runtime adequacy signal on the latency-and-stability operating envelope, would falsify Aim 1's prediction (Test 4, comparator-isolation).
 - The fallback sketches cover every named failure mode that would invalidate Aim 1, and each has an evidence handle (Test 5, fallback-presence).
 - No comparator description strawmans prior-art comparators; comparators are fair (`standing_docs/understanding_the_approach_section.md` §10 Drift 8).
 - The output does not implicitly buy into Aim 2's attainment frame (Drift 10).
 
 Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 1 (gadget-build framing), Drift 2 (milestone-not-experiment), Drift 3 (missing fallback), Drift 7 (hardware-first framing), Drift 8 (comparator straw-manning), Drift 10 (attainment-maintenance collapse).
 Discipline tests: `standing_docs/understanding_the_approach_section.md` §11, Test 1, Test 4, Test 5.
+
+---
+
+*Reconciliation note: on 2026-05-24, two stale-wording points in this step card were reconciled against the revised Step 2 anchor's signal-level / comparator-parity falsifier framing before Step 3 was executed. (1) The Task §2 parenthetical comparator-purpose examples ("isolating the integration claim? testing the perception module alone? testing the controller alone?") were rewritten in signal-level terms; the original wording was Aim-2 attainment-frame and contradicted the same paragraph's Drift 10 warning. (2) The third Done Criterion bullet was rewritten from comparator-dominance ("outperforms the integrated system") to comparator-parity wording aligned with the anchor's falsifier ("no more control-relevant than"); the entity being characterized is the runtime adequacy signal, not an "integrated system" (an Aim-2 noun). This note is preserved as audit trail, in the same spirit as `step_1_working_brief.md` line 43's §7 → §10 reconciliation note.*
