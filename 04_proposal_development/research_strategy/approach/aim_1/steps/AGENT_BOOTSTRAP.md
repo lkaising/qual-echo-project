@@ -43,6 +43,7 @@ Do not pre-load these. Reach for them when the step's Task or the Evidence Proto
 - `05_bibliography/master_sources.md` for `[Mxx]` lookups per Evidence Protocol Q5.
 - `05_bibliography/source_evaluations.md` for source-strength judgments not covered by the claim bank's `Priority` and `Readiness` fields.
 - Baseline files not already in the step's Inputs: `01_project_baseline/project_brief.md`, `01_project_baseline/scope_and_non_goals.md`, `01_project_baseline/key_definitions.md`.
+- `04_proposal_development/specific_aims/specific_aims.md` for the canonical Aim 1 statement and the framing of Aims 2/3 — load when a step needs to verify Aim 1 prose against the parent Specific Aims document.
 - `04_proposal_development/quality_writing_guide.md` for inline prose questions on steps other than Step 7.
 
 ## Tier 4 — Do not pre-load

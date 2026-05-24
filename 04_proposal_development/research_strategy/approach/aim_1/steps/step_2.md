@@ -13,6 +13,7 @@ Canonical files:
 - `04_proposal_development/research_strategy/approach/standing_docs/understanding_the_approach_section.md`
 - `04_proposal_development/research_strategy/approach/standing_docs/testing_workstream_design.md`
 - `04_proposal_development/research_strategy/approach/standing_docs/pipeline_design.md`
+- `04_proposal_development/specific_aims/specific_aims.md`
 
 Prior-step artifacts:
 
