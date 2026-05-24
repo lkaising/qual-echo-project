@@ -6,8 +6,6 @@
 
 **This document is:** a navigation aid for the `/approach/` folder. **This document is not:** a standing reference itself (those live in `standing_docs/`), a craft guide (`standing_docs/understanding_the_approach_section.md`), a cross-aim experimental-design spec (`standing_docs/testing_workstream_design.md`), a per-aim drafting-pipeline build-reference (`standing_docs/pipeline_design.md`), or a project-state tracker.
 
-**Date:** 2026-05-24.
-
 ---
 
 ## 1. What's in this folder

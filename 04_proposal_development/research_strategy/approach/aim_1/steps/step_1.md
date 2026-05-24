@@ -15,7 +15,6 @@ Canonical files:
 - `04_proposal_development/research_strategy/approach/standing_docs/pipeline_design.md`
 - `01_project_baseline/project_brief.md`
 - `01_project_baseline/scope_and_non_goals.md`
-- `01_project_baseline/key_definitions.md`
 
 Prior-step artifacts:
 

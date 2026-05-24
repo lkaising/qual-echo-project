@@ -6,8 +6,6 @@
 
 **This document is:** a build-reference and design rationale for the per-aim pipelines. **This document is not:** the pipeline itself (each aim's pipeline lives in `aim_N/steps/` + `aim_N/outputs/`), a craft guide (that is `understanding_the_approach_section.md`), or a project-state tracker (that is `README.md`). The doc is self-contained — readers do not need to open any prior pipeline to use it.
 
-**Date:** 2026-05-23.
-
 ---
 
 ## 1. The pipeline is a four-layer object
