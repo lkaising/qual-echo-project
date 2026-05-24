@@ -16,7 +16,7 @@ Use stable section references into the standing docs:
 
 - `§N` for a section in a standing doc.
 - `§N.X` for a subsection.
-- `Drift N` for drift modes in `standing_docs/understanding_the_approach_section.md` §7.
+- `Drift N` for drift modes in `standing_docs/understanding_the_approach_section.md` §10.
 - `Test N` for discipline tests in `standing_docs/understanding_the_approach_section.md` §11.
 
 For the file half of a citation, use `standing_docs/<filename>` (path relative to `/approach/`). Do not use bare filenames for the three standing docs. Do not use line numbers.

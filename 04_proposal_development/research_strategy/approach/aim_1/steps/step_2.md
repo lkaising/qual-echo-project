@@ -66,5 +66,5 @@ Verification:
 - The anchor passes Test 3 (hypothesis-to-endpoint traceability) and Test 6 (scope-guardrail vocabulary).
 - The anchor is short enough to reproduce character-for-character in every downstream step without ambiguity.
 
-Drift warnings: see `standing_docs/understanding_the_approach_section.md` §7, Drift 5 (endpoint overclaim), Drift 6 (scope creep), Drift 9 (latency-as-throughput conflation).
+Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 5 (endpoint overclaim), Drift 6 (scope creep), Drift 9 (latency-as-throughput conflation).
 Discipline tests: `standing_docs/understanding_the_approach_section.md` §11, Test 3 (hypothesis-to-endpoint traceability), Test 6 (scope-guardrail vocabulary).

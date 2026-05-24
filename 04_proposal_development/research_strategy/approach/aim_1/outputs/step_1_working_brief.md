@@ -40,7 +40,7 @@ Aim-1-specific rewrite moves to police at Step 6 / Step 7:
 - Full §14.D table and `scope_and_non_goals.md` Claim-Bounding Discipline list are the operational vocabulary filter at Step 7.
 
 **Standing-doc references:**
-- `standing_docs/understanding_the_approach_section.md` §14, §14.D, §14.E, §14.F, §14.G; §10 **Drift 6** (autonomy scope creep) and §10 **Drift 12** (disappearing reader / vocabulary drift). *Note: `step_1.md` Task and Drift-warnings footer point to `§7` for drift modes; in the current standing doc, drift modes live in `§10` (§7 is "Border Discipline"). Cited §10 here so the next agent does not re-encounter the discrepancy.*
+- `standing_docs/understanding_the_approach_section.md` §14, §14.D, §14.E, §14.F, §14.G; §10 **Drift 6** (autonomy scope creep) and §10 **Drift 12** (disappearing reader / vocabulary drift). *Note: when this brief was first authored, `step_1.md` and other step cards in this folder pointed to `§7` for drift modes; in the current standing doc, drift modes live in `§10` (§7 is "Border Discipline"). A step-spec maintenance edit on 2026-05-24 reconciled all 18 stale `§7` → `§10` references across `aim_1/steps/` (every step card, `README.md`, and `EVIDENCE_PROTOCOL.md`); this note is preserved as audit trail.*
 - `standing_docs/testing_workstream_design.md` §A.1, §B Aim 1, §D1 items 1–2, §D3.
 - `standing_docs/pipeline_design.md` §3, §4, §6.
 - `04_proposal_development/specific_aims/specific_aims.md` Aim 1 paragraph.

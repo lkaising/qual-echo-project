@@ -25,7 +25,7 @@ Prior-step artifacts:
 
 Produce a one-page working brief that records the formal limits for Aim 1 inside the Approach, the prediction Aim 1 tests, the dependency contracts with Aim 2 and (where relevant) Aim 3, and the project-scope guardrails the Approach must respect.
 
-Use `standing_docs/understanding_the_approach_section.md` §14 for project-tailored notes, §7 for drift modes that frame the brief, and `standing_docs/pipeline_design.md` §4 for the per-aim decision slots that Aim 1 will commit through Steps 2–9.
+Use `standing_docs/understanding_the_approach_section.md` §14 for project-tailored notes, §10 for drift modes that frame the brief, and `standing_docs/pipeline_design.md` §4 for the per-aim decision slots that Aim 1 will commit through Steps 2–9.
 
 The brief should answer:
 
@@ -61,5 +61,5 @@ Standing-doc references:
 - The brief names the scope guardrails Aim 1 inherits from the baseline (acquisition-side endpoints only; shared/bounded autonomy only; defined view-subset; no clinical-outcome claims).
 - The brief fits on one page.
 
-Drift warnings: see `standing_docs/understanding_the_approach_section.md` §7, Drift 6 (scope creep), Drift 12 (disappearing reader).
+Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 6 (scope creep), Drift 12 (disappearing reader).
 Discipline tests: none fire at Step 1.

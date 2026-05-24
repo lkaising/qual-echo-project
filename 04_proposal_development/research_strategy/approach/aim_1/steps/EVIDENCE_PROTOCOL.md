@@ -6,7 +6,7 @@ This protocol governs how claims, citations, numbers, quotations, comparator nam
 
 - Fabricated citations (a citation written from memory that the source does not actually support).
 - Coined claim variants (a sentence that paraphrases a `claim_bank.md` entry beyond its `Guardrail:` bounds, creating a parallel version that drifts from the canonical one).
-- Decorative citation stacks (three sources cited where one is load-bearing — `standing_docs/understanding_the_approach_section.md` §7 Drift 1 / Drift 8).
+- Decorative citation stacks (three sources cited where one is load-bearing — `standing_docs/understanding_the_approach_section.md` §10 Drift 1 / Drift 8).
 - Overstating sources (a sentence that strengthens a finding past what the F-file actually says).
 - Drift between layers (the `[Mxx]` in `claim_bank.md` no longer matches what `master_sources.md` resolves to, or the F-file passage says something different from the claim_bank `Claim:` field).
 - **Operationalization overshoot** — committing past what `standing_docs/testing_workstream_design.md` locks in. Aim 1 may specify only the depth that document specifies; deeper commits are drift.
@@ -71,7 +71,7 @@ Search for sources that plausibly support the claim.
 
 - **0 candidates** → Q6.
 - **1 candidate** → Q7.
-- **2 or more candidates** → run Q7 on each, then pick the single strongest citation. One source in the draft, not a stack (`standing_docs/understanding_the_approach_section.md` §7 Drift 1 / Drift 8). The full supporting set may live in `claim_bank.md`, but the draft cites one.
+- **2 or more candidates** → run Q7 on each, then pick the single strongest citation. One source in the draft, not a stack (`standing_docs/understanding_the_approach_section.md` §10 Drift 1 / Drift 8). The full supporting set may live in `claim_bank.md`, but the draft cites one.
 
 ### Q6. No source supports this claim.
 
@@ -83,7 +83,7 @@ Search for sources that plausibly support the claim.
 Find the passage that supports the claim in the relevant `03_literature/` F-file synthesis. Compare what the F-file actually says to what the draft sentence is about to say.
 
 - **F-file phrasing matches the draft sentence** → **cite** `[Mxx]`. Then run the Aim-1 verification dimensions below.
-- **Draft is stronger than the source** → **revise** the draft to fit source bounds, then **cite** (`standing_docs/understanding_the_approach_section.md` §7 Drift 5).
+- **Draft is stronger than the source** → **revise** the draft to fit source bounds, then **cite** (`standing_docs/understanding_the_approach_section.md` §10 Drift 5).
 - **Draft is weaker than the source** → acceptable. **Cite** as-is.
 - **F-file's finding is related but a different point** → this is the wrong source. Return to Q5 with a sharper query.
 

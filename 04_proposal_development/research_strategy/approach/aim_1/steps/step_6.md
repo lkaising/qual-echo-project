@@ -71,5 +71,5 @@ Draft log:
 - Vocabulary stays within the scope-guardrail bounds from Step 1 (Test 6, scope-guardrail vocabulary); no clinical-outcome, autonomy, replacement, or deployment language has entered the draft.
 - No sentence latently buys into Aim 2's frame or pre-empts Aim 3.
 
-Drift warnings: see `standing_docs/understanding_the_approach_section.md` §7, Drift 1 (gadget-build framing), Drift 9 (latency-as-throughput conflation), Drift 12 (disappearing reader).
+Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 1 (gadget-build framing), Drift 9 (latency-as-throughput conflation), Drift 12 (disappearing reader).
 Discipline tests: `standing_docs/understanding_the_approach_section.md` §11, Test 6 (scope-guardrail vocabulary).

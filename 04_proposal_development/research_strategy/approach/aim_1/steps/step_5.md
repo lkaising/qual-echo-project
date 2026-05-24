@@ -82,5 +82,5 @@ Load-bearing sentences (10–15):
 - 10–15 load-bearing sentences are drafted; the Step 2 anchor is reproduced verbatim among them.
 - No sentence implicitly buys into Aim 2's attainment frame or expands scope beyond what Step 1's guardrails allow.
 
-Drift warnings: see `standing_docs/understanding_the_approach_section.md` §7, Drift 1 (gadget-build framing), Drift 12 (disappearing reader).
+Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 1 (gadget-build framing), Drift 12 (disappearing reader).
 Discipline tests: `standing_docs/understanding_the_approach_section.md` §11, Test 2 (substitution).

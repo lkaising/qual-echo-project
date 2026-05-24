@@ -92,5 +92,5 @@ Canonical anchor (verbatim from Step 2):
 - The handoff note names what to read first, what is locked vs. open, and where load-bearing material lives in the draft.
 - No spoken or written artifact in the bundle uses banned vocabulary (autonomy, replacement, clinical-outcome, deployment).
 
-Drift warnings: see `standing_docs/understanding_the_approach_section.md` §7, Drift 6 (scope creep).
+Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 6 (scope creep).
 Discipline tests: the Aim 1 → Aim 2 interface check is a consistency check (see `README.md` Consistency Checks), executed against the Step 9 interface spec.

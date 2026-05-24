@@ -106,5 +106,5 @@ Citation budget:
 - The citation budget keeps Aim 1 within its share of References Cited.
 - Endpoint definitions match canonical wording from `standing_docs/understanding_the_approach_section.md` §14 and `standing_docs/testing_workstream_design.md` (Test 3, hypothesis-to-endpoint traceability).
 
-Drift warnings: see `standing_docs/understanding_the_approach_section.md` §7, Drift 4 (validation-jump), Drift 5 (endpoint overclaim), Drift 7 (hardware-first framing), Drift 9 (latency-as-throughput conflation), Drift 10 (attainment-maintenance collapse), Drift 11 (perturbation-as-noise-only).
+Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 4 (validation-jump), Drift 5 (endpoint overclaim), Drift 7 (hardware-first framing), Drift 9 (latency-as-throughput conflation), Drift 10 (attainment-maintenance collapse), Drift 11 (perturbation-as-noise-only).
 Discipline tests: `standing_docs/understanding_the_approach_section.md` §11, Test 3 (hypothesis-to-endpoint traceability).

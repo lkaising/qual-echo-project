@@ -89,5 +89,5 @@ Carry-forward to Step 9 — updated draft log:
 - The vocabulary check (Test 6) shows no banned terms introduced by compression.
 - The Step 2 anchor remains verbatim in the compressed draft.
 
-Drift warnings: see `standing_docs/understanding_the_approach_section.md` §7, Drift 5 (endpoint overclaim), Drift 6 (scope creep).
+Drift warnings: see `standing_docs/understanding_the_approach_section.md` §10, Drift 5 (endpoint overclaim), Drift 6 (scope creep).
 Discipline tests: `standing_docs/understanding_the_approach_section.md` §11, Test 6 (scope-guardrail vocabulary).
