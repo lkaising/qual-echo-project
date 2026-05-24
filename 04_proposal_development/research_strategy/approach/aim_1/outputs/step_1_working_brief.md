@@ -21,11 +21,11 @@ Locked interface items — referenced, not enumerated here. Full enumeration is 
 - Secondary items for Step 9: latency-boundary placement (§D1 item 2 — Aim 1 = sensor-to-formed-signal; Aim 2 = extension through commanded actuation); per-stage signal-continuity re-confirmation gate (§D3 bullet 2).
 
 **Aim 1 → Aim 3 dependency contract:**
-Same signal continues into S4 (motion phantom) and S5 (volunteers) under the §A.1 continuity rule; Aim 3's maintenance / recovery endpoints consume the signal Aim 1 characterizes. Phantom-to-volunteer force sequencing (§D3 bullet 4) is primarily an Aim-2 → Aim-3 handoff, with Aim 1's logged force traces feeding in as a validity-condition floor (§B Aim 1). **Aim 1's fallback shapes Aim 3's fallback** per `standing_docs/understanding_the_approach_section.md` §14.G — Aim 3 references it rather than re-deriving.
+Same signal continues into S4 (motion phantom) and S5 (volunteers) under the §A.1 continuity rule; Aim 3's maintenance / recovery endpoints consume the signal Aim 1 characterizes. Phantom-to-volunteer force sequencing (§D3 bullet 4) is an Aim-2 ↔ Aim-3 commitment, *not* an Aim 1 handoff — Aim 1's logged force traces are an internal validity condition on its own endpoints (§B Aim 1), not feeds into the Aim-3 force envelope. **Aim 1's fallback shapes Aim 3's fallback** per `standing_docs/understanding_the_approach_section.md` §14.G — Aim 3 references it rather than re-deriving.
 
 **Scope guardrails applied to Approach:**
 - **Acquisition-side endpoints only** — latency, stability, graded coupling-loss decline, agreement with offline expert rating. No diagnostic-quality-of-care, accuracy, or patient-outcome endpoints. (§14.D endpoint row; scope endpoint boundary.)
-- **Shared / bounded autonomy only.** Aim 1 itself is offline + benchtop characterization (no actuation, no autonomy claims at all); downstream is "closed-loop acquisition under operator and safety oversight." (§14.D autonomy row.)
+- **Shared / bounded autonomy only.** Aim 1 makes no autonomous-acquisition claim and does not measure actuator-leg performance; any platform/rig motion is used only to generate controlled signal-characterization conditions. Downstream is "closed-loop acquisition under operator and safety oversight." (§14.D autonomy row.)
 - **Defined three-view subset — PLAX, mid-papillary PSAX, A4C.** No all-views or comprehensive-exam generalization. (§14.E; scope view-coverage boundary.)
 - **No clinical-deployment, regulatory, productization, or end-to-end-clinical-workflow claims.** Staged feasibility, not translational. (§14.D validation + translational rows.)
 - **Platform-as-vehicle, not contribution** (§14.F; scope robotics boundary).
@@ -36,7 +36,7 @@ Aim-1-specific rewrite moves to police at Step 6 / Step 7:
 - "real-time" → "low-latency" or "runtime" (latency-as-envelope framing, not marketing).
 - "validated for control" / "ready for control" → "characterized as suitable for control under the tested operating envelope" (validation-stage hygiene).
 - Frame-rate or inference-rate as primary timing endpoint → "sensor-to-formed-signal latency" (§10 Drift 9).
-- "robust signal" → endpoint-grounded: "stability across cardiac/respiratory cycles at inference rate R" (§10 Drift 5).
+- "robust signal" → endpoint-grounded: "stability across cardiac/respiratory cycles at inference rate R".
 - Full §14.D table and `scope_and_non_goals.md` Claim-Bounding Discipline list are the operational vocabulary filter at Step 7.
 
 **Standing-doc references:**
