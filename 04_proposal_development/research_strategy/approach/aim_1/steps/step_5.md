@@ -77,7 +77,7 @@ Load-bearing sentences (10–15):
 ## Done Criteria
 
 - Each of the 5 Aim moves has a topic sentence specific enough to fail the Substitution test (Test 2) if Aim-1 specifics were stripped.
-- Word budgets across the 5 moves sum to the Aim 1 page budget from Step 1.
+- Word budgets across the optional reviewer-orientation paragraph (when present per `standing_docs/understanding_the_approach_section.md` §2) and the 5 moves sum to the Aim 1 page budget from Step 1.
 - The figure decision is committed (yes / no, with justification).
 - 10–15 load-bearing sentences are drafted; the Step 2 anchor is reproduced verbatim among them.
 - No sentence implicitly buys into Aim 2's attainment frame or expands scope beyond what Step 1's guardrails allow.

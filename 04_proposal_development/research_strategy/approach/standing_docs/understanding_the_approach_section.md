@@ -56,6 +56,12 @@ Each move has a characteristic failure mode.
 
 A useful self-check: write each move as a single sentence per aim. If any sentence is a placeholder or reads as generic to robotic acquisition writ large, that move has not been earned and the drafting work for that aim is incomplete.
 
+### Reviewer-orientation paragraph (optional preamble; recommended where argumentative density warrants)
+
+An aim whose argument carries unusually high density — multiple load-bearing citations across moves, several named failure modes, layered operationalization commitments — may carry a brief reviewer-orientation paragraph (~50–100 words) before its five-move structure. The orientation paragraph delivers the 30-second skim: central claim, what is tested, and the fallback posture, in two or three sentences. It contains no cross-aim handoff content (cross-aim cascade material belongs at the close of the aim, not at the open) and no novelty claims (Innovation territory).
+
+The orientation is **recommended where it earns its place** — argumentative density that would otherwise push the Rationale move into double duty as both rationale and orientation — and is **not the default**. An aim whose argument fits the five-move structure cleanly without an opening skim aid does not need it.
+
 ---
 
 ## 3. The Six-Page Architecture
@@ -79,6 +85,8 @@ A draft makes three architectural decisions before any prose is written.
 | Expected Outcomes (Move 3) | 15–20% |
 | Potential Problems and Alternatives (Move 4) | 20–25% |
 | Rigor (Move 5) | 5–10% |
+
+**Note on the optional reviewer-orientation paragraph (§2).** When an aim carries the optional reviewer-orientation preamble, allocate **5–10%** of the aim's word budget to it. The five-move bands above then cover the remaining ~90–95% of the budget; the Rationale band can run at the lower edge (or slightly below) when the orientation paragraph absorbs some rationale-adjacent framing.
 
 Design and Methods is the largest move because it carries the experimental procedure; Potential Problems and Alternatives is the second-largest because it carries feasibility credibility. The most common architectural mistake is to overweight Design and Methods at the expense of Potential Problems and Alternatives — the draft reads as a description of what will be done without a credible account of what could go wrong. The reverse failure (overweighting risks at the expense of design) is rarer but indicates that the experimental procedure is not yet settled.
 

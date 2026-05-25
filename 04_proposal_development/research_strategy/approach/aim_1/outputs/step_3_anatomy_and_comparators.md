@@ -70,6 +70,25 @@ An Aim 1 fallback firing cascades into the Aim 2/3 design space. Under flavor (1
 
 ---
 
+## Drift modes policed in this step
+
+Drift modes policed (`standing_docs/understanding_the_approach_section.md` §10):
+
+- **Drift 1 (gadget-build framing).** Design & Methods topic line leads with experimental procedure — class-locked estimator carried unchanged from S1 to S2, latency/stability/graded-confidence endpoints, force as a validity condition — not with a platform or sensor catalog.
+- **Drift 2 (milestone-not-experiment).** Expected Outcomes names a measurement-based outcome (the defined latency-and-stability operating envelope plus per-stage inheritance posture), not a milestone (e.g., "the model runs at target rate").
+- **Drift 3 (missing fallback).** The 6-row failure-mode + fallback table runs the four-step sequence per row (name → scope → mitigate / fall back / narrow → what survives) with flavor (1) / flavor (2) discipline applied across the named modes; no failure mode is unrecoverable without a stated fallback.
+- **Drift 7 (hardware-first framing).** Topic lines do not lead with platform or sensor design defense; the dual-host benchtop and F/T instrumentation enter only as instrumentation for the endpoint measurements.
+- **Drift 8 (comparator straw-manning).** The three falsifying comparators are real corpus-supported baselines (binary contact gate at `[M51]` correlation 0.7; offline-classifier-only output as the same DL class run offline; image-entropy scalar at `[M54]`) — each contests an axis where the runtime signal's claim is non-trivial, not a straw target.
+- **Drift 10 (attainment-maintenance collapse).** Falsifying comparators stay signal-level; no Aim-2 attainment-comparator structure is imported (explicitly stated at the comparator-condition table preamble: "All rows are signal-level baselines; no Aim-2 attainment-comparator structure").
+
+Discipline tests this artifact satisfies (`standing_docs/understanding_the_approach_section.md` §11):
+
+- **Test 1 (aim-anatomy completeness).** Five-move map (Rationale / Design & Methods / Expected Outcomes / Potential Problems & Alternatives / Rigor) populated with one topic line each.
+- **Test 4 (comparator-isolation).** The comparator-condition table includes the binary contact gate (anchor-named full non-integrated baseline contesting across the envelope), the offline-classifier-only output (the second non-integrated baseline named directly in the anchor's falsifier), and the image-entropy scalar (feature-engineered comparator); the envelope-characterization ablations are explicitly separated as NOT-falsifiers in their own subsection so the falsifier set is not blurred.
+- **Test 5 (fallback-presence).** Each of the six named failure modes carries a four-step entry with evidence handle; flavor (1) narrowing or flavor (2) survival path is named per row.
+
+---
+
 ## Evidence retrievals (only if Q5+ fired during Step 3)
 
 None. Every evidence handle above lifts from existing `claim_bank.md` §4 / §7 / §9 entries or from existing `standing_docs/testing_workstream_design.md` references — Q1/Q2 territory per `EVIDENCE_PROTOCOL.md`. (`claim_bank.md` §12E appears once in the binary-cliff fallback row as a *framing reference*, not as an evidence handle — §12E is committee-strategy framing per the §12 preamble, not source-attached evidence.) No descent fired in Step 3; no fresh Step 4 candidate surfaced beyond what the queued Step 4 will already inherit from the comparator, ablation, and fallback rows above.
