@@ -1002,7 +1002,7 @@ Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry se
 **Evidence:**
 - Primary: [M82], [M51]
 - Supporting: [M91]
-- Derivation references (Aim-1 inherited force-safety bound, not compliance): [M100] (ISO/TS 15066 biomechanical pressure/force limits), [M101] (IEC 60601-2-37 ultrasound-equipment safety), [M82] (echo probe-force literature).
+- Derivation references (Aim-1 inherited force-safety bound, not compliance): [M100] (ISO/TS 15066 biomechanical pressure/force limits), [M101] (IEC 60601-2-37 ultrasound-equipment safety), [M82] (broader probe-force literature, obstetric anatomy — retained as a derivation reference for conservative-bound inheritance, not TTE-specific).
 - Provenance: project-defined Aim-1 force-bound / validity-condition resolution.
 
 **Guardrail:** When force-control behavior or the force-safety endpoint is reported (Aim 2 / Aim 3), report all four moments together — peak, mean, variance, and time-outside-envelope discipline — and do not report only peak or only mean (each alone misrepresents force behavior under closed-loop adaptation). Distinguish controller-set force targets from hardware-enforced safety bounds in any reporting. The biomechanical standards [M100], [M101] anchor the Aim-1 force-safety-bound *derivation* only — cite them as derivation references, never as compliance, clearance, or deployment claims (mirrors 9A's reference-criteria discipline).
