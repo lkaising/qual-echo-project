@@ -390,7 +390,7 @@ This section combines field-level positioning (4A, 4B), six integration-gap sub-
 **Evidence:**
 - Primary: [M55], [M17]
 - Supporting: [M12]
-- Provenance: project-defined Aim-1 latency-scope resolution; see 9C.
+- Provenance: project-defined Aim-1 latency-scope resolution; see 9C. Primary `[M55]` / `[M17]` anchor the positive-existence half of the Claim ("Prior systems demonstrate that a view-quality score or class can be produced"); the corpus-wide-negative half ("rarely treated as explicit control-design variables for robotic TTE") is synthesis-level per `03_literature/03_core_research_gap/closed_loop_tte_core_research_gap.md` §4.1 and `03_literature/07_methods_extraction/methods_corpus.md` §3.2 — not anchorable to a single `[Mxx]`. Downstream drafters citing §4C in prose must anchor the chosen `[Mxx]` to the positive-existence half and let the corpus-wide-negative half ride the synthesis without inline cite (L16 resolution, 2026-05-25).
 
 **Guardrail:** Frame as a control-design dimension prior systems have not characterized, not as a deficiency of perception models themselves. The perception substrate exists (4B); the gap is its integration as a usable control signal under bandwidth constraints.
 
