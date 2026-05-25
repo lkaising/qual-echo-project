@@ -15,6 +15,7 @@ Canonical files:
 - `04_proposal_development/research_strategy/approach/standing_docs/pipeline_design.md`
 - `04_proposal_development/research_strategy/background_and_significance/bs_working_draft.md`
 - `04_proposal_development/claim_bank.md`
+- `04_proposal_development/quality_writing_guide.md`
 
 Prior-step artifacts:
 
@@ -36,7 +37,7 @@ Compress the Step 7 draft to the Aim 1 page target using the Approach-specific c
 
 Cut in priority order until the page target is met. For every cited sentence touched by a cut, re-run the Evidence Protocol Q7 fidelity check.
 
-Then run the Approach-guide sub-checklists line-by-line. The scope-guardrail vocabulary check (Test 6) is mandatory — compression must not introduce banned terms (autonomy, replacement, clinical-outcome, deployment).
+Then run the Approach-guide sub-checklists line-by-line. The scope-guardrail vocabulary check (Test 6) is mandatory — compression must not introduce banned terms (autonomy, replacement, clinical-outcome, deployment). Also, audit the draft against `04_proposal_development/quality_writing_guide.md` for sentence-level style, compression headroom, clarity, claim sharpness, transition mechanics, and reader experience.
 
 ## Output Artifact
 
