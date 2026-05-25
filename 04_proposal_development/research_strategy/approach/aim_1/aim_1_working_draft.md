@@ -13,3 +13,21 @@ Aim 1 tests whether the runtime adequacy signal — the deep-learning view-adequ
 **Rigor.** Statistical posture is project-defined: MAD-within-window for stability; rank-based monotonic trend for graded confidence, with the specific estimator — Spearman, ordinal, or mixed-effects slope — deferred to methods specification; and latency reported as central tendency plus worst-case/jitter bound. Trials run in the dozens per endpoint at the benchtop stage; independent units are session for latency, windowed segment for stability, and level × traversal cell for graded confidence, with within-session repeats nested. One envelope-level primary contrast — runtime signal versus the strongest non-integrated baseline on each contested envelope dimension — carries the aim's claim, reported as effect size with confidence intervals rather than p-values alone, under the pre-specified blinded multi-rater rubric inherited across stages.
 
 The runtime signal is carried unchanged into Aims 2 and 3, with the envelope inherited as a precondition subject to per-stage re-confirmation under the Aim 1 → Aim 2 dependency contract.
+
+# References
+
+[M55] Li, X., Liao, L., Wu, K., Meng, A. T., Jiang, Y., Zhu, Y., Cui, C., Xu, X., Shi, B., & Fei, H. (2025). *An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction.* Quantitative Imaging in Medicine and Surgery, 15(1), 770-785. DOI: 10.21037/qims-24-512
+
+[M17] Sabo, S., Pasdeloup, D., Pettersen, H. N., Smistad, E., Østvik, A., Olaisen, S. H., Stølen, S. B., Grenne, B. L., Holte, E., Lovstakken, L., & Dalen, H. (2023). *Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions.* European Heart Journal – Imaging Methods and Practice, 1(2), qyad040. DOI: 10.1093/ehjimp/qyad040
+
+[M97] An, S., & Ko, S. Y. (2026). *Automatic Robotic Scanning System for Echocardiography: Patient Posture Identification and Respiratory Compensation Using Deep Learning.* Mechatronics, 117, 103513. DOI: 10.1016/j.mechatronics.2026.103513
+
+[M30] Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025). *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics.* IEEE Transactions on Medical Robotics and Bionics, 7(3), 1307-1316. DOI: 10.1109/TMRB.2025.3590471
+
+[M82] Ulrich, C. M., & Struijk, L. N. S. A. (2021). *Probe contact forces during obstetric ultrasound scans: A design parameter for robot-assisted ultrasound.* International Journal of Industrial Ergonomics, 86, 103224. DOI: 10.1016/j.ergon.2021.103224
+
+[M51] Akbari, M., Carriere, J., Meyer, T., Sloboda, R., Husain, S., Usmani, N., & Tavakoli, M. (2021). *Robotic Ultrasound Scanning With Real-Time Image-Based Force Adjustment: Quick Response for Enabling Physical Distancing During the COVID-19 Pandemic.* Frontiers in Robotics and AI, 8, Article 645424. DOI: 10.3389/frobt.2021.645424
+
+[M54] Su, K., Liu, J., Ren, X., Huo, Y., Du, G., Zhao, W., Wang, X., Liang, B., Li, D., & Liu, P. X. (2024). *A fully autonomous robotic ultrasound system for thyroid scanning.* Nature Communications, 15, Article 4004. DOI: 10.1038/s41467-024-48421-y
+
+[M99] Alquwaynim, K., Noga, M., Becher, H., Windram, J., Alharkan, W., Foster, B., & Punithakumar, K. (2026). *Robotic-Arm Assisted Multi-Apical View 3-D Fusion of Echocardiography for Enhanced Left Ventricular Assessment Using Wavelet.* Ultrasound in Medicine & Biology, 52(4), 947-953. DOI: 10.1016/j.ultrasmedbio.2026.01.006
