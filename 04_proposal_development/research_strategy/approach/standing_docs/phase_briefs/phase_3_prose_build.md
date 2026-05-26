@@ -14,6 +14,8 @@ This is the first phase that produces prose readers will see. Earlier phases gat
 
 **Near-final quality, target length.** The draft lands at the aim's word target locked in Phase 1, not at 120-130% to be cut later. Compression-as-its-own-pass is one of the failure modes the new pipeline exists to avoid. Phase 5 polishes; it does not finish the draft.
 
+**Caution wordsmithing during the composing pass.** Sentence-grain polish is Phase 5's work. Compose first; let Phase 5 polish. If Phase 3 catches itself wordsmithing during composition, that is okay, but may be a signal it has drifted out of scope.
+
 **Surface decisions before writing through them.** If a composition-time question arises — say, the order of comparators in PP&A, or whether a Phase 2 fragment with a thin caveat is strong enough to carry a load-bearing sentence — surface it to the user as question, context, recommendation. Resolve before continuing. Do not write through ambiguity. Do not leave bracketed markers in the draft.
 
 **PP&A is reviewer-critical.** Of the five moves, PP&A is the one reviewers score hardest on, and it is the move most likely to thin out at the end of a composing pass. Allocate accordingly. Treat it as a first-class move, not the place to absorb whatever budget remains.

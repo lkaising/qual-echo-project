@@ -71,6 +71,16 @@ Do not use sub-agents for work the primary agent can do inline. Do not use them 
 
 Each phase brief names the sub-agent patterns specific to that phase.
 
+### Sub-agent mechanism varies by environment
+
+The sub-agent mechanism is environment-dependent. In the project environment (Claude Code), sub-agents are invoked via the Task tool. In the curated environment (Claude Project), a sub-agent is realized by the user starting a fresh conversation in the same project; the result is returned to the primary agent's next message.
+
+Default environment per phase:
+
+- **Phase 1 (Decision Lock)** — curated env. Local Claude Code is available if a sub-decision needs sub-agent work.
+- **Phase 2 (Evidence Consolidation)** — project env. Phase 2 needs `03_literature/`, which is not in the curated env.
+- **Phases 3 through 6** — curated env. Local Claude Code is available as a fallback if circumstances warrant.
+
 ## Within-phase audit
 
 Every phase produces its locked deliverable through two agents: a primary agent that does the phase's work and writes the deliverable, and an audit agent that reviews the deliverable before lock.
@@ -78,6 +88,10 @@ Every phase produces its locked deliverable through two agents: a primary agent 
 The audit's job is consistency checking, not decision quality. It looks for contradictions inside the deliverable and verifies the deliverable can be read cold by the next phase's agent. It does not re-litigate decisions the primary agent and user have already resolved.
 
 The audit produces a short report. The user reviews the deliverable and the report, then either locks the phase or sends the deliverable back to the primary agent for revision.
+
+### Lock convention
+
+Locking a phase means committing the locked deliverable to the project's git repository with a conventional commit message (for example, "Lock Aim N Phase M deliverable"). The phase agent does not handle the commit. The user handles git and file transfers between environments.
 
 ## How phase briefs work
 
