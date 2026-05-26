@@ -2,9 +2,9 @@
 
 ## Role
 
-Phase 6 produces the artifacts that connect this aim's locked near-final draft to what comes after it. Three deliverables, distinct in role:
+Phase 6 produces the artifacts that connect this aim's locked near-final draft to what comes after it. Up to three deliverables, depending on whether another aim follows:
 
-1. **Interface spec** — the structured handoff document the next aim's Phase 1 (Decision Lock) reads in. For the final aim in the proposal, replaced by a handoff to Innovation or to the proposal-level integration.
+1. **Interface spec** — the structured handoff document the next aim's Phase 1 (Decision Lock) reads in. Produced only when there is a next aim. The final aim in the proposal does not produce an interface spec.
 2. **Objection list** — a structured list of likely reviewer objections to this aim's argument, each paired with the response the draft already supports.
 3. **Spoken card** — a short summary of the aim, around 30 to 60 seconds of speaking time, for the oral defense.
 
@@ -33,7 +33,7 @@ For each cross-aim commitment, the spec records:
 - **Source Phase 2 fragment** — the cross-aim-flagged fragment that grounds the commitment.
 - **Conditions on inheritance** — any per-stage re-confirmation, per-substrate re-validation, or other gating the next aim must respect.
 
-For Aim 3 (the final aim in the proposal), the interface spec is replaced by an integration-handoff document that connects Aim 3's commitments to the proposal-level integration claim, in the same per-commitment format.
+For the final aim in the proposal, the interface spec is omitted entirely. Phase 6 for the final aim produces only the objection list and the spoken card.
 
 ### Objection list
 
@@ -51,13 +51,13 @@ The list is exhaustive within reason. Common objection categories include feasib
 
 Saved at `aim_N/phase_6/spoken_card.md`. Short prose, around 150 to 250 words.
 
-The spoken card opens with the aim's prediction in one sentence, names the primary endpoints and the falsifier, describes the substrate the aim runs on at a high level, and ends with what the aim hands to the next aim or to the proposal-level integration. The card is meant to be spoken, not read silently — short sentences, plain language, no jargon a non-specialist would stumble on.
+The spoken card opens with the aim's prediction in one sentence, names the primary endpoints and the falsifier, describes the substrate the aim runs on at a high level, and closes with the aim's contribution to the proposal's argument. The card is meant to be spoken, not read silently — short sentences, plain language, no jargon a non-specialist would stumble on.
 
 ## Building the artifacts
 
 The work shape is read-then-structure, applied across the three deliverables.
 
-**Start with the interface spec.** Open Phase 2's structured fragments doc. Filter to fragments with cross-aim flags. For each one, build an interface entry using the format above. Cross-check against the near-final draft to confirm the commitment appears there as the entry describes. Cross-check against the cross-aim experimental substrate reference to make sure the commitment is consistent with what that doc already locks.
+**Start with the interface spec, when there is a next aim.** Open Phase 2's structured fragments doc. Filter to fragments with cross-aim flags. For each one, build an interface entry using the format above. Cross-check against the near-final draft to confirm the commitment appears there as the entry describes. Cross-check against the cross-aim experimental substrate reference to make sure the commitment is consistent with what that doc already locks. For the final aim in the proposal, skip this step and begin with the objection list.
 
 **Then the objection list.** Read the near-final draft as a reviewer would. For each move, ask: what is the strongest objection a reviewer could raise here? Write the objection. Write the response the draft supports. If a likely objection has no response in the draft, surface to the user.
 
@@ -67,7 +67,7 @@ The work shape is read-then-structure, applied across the three deliverables.
 
 A second agent reads all three deliverables alongside the locked near-final draft and Phase 2's structured fragments. The audit checks:
 
-- **Interface spec.** Every cross-aim-flagged fragment in Phase 2 is represented in the spec. No unflagged commitments have been invented. Each spec entry's "source in this aim's draft" reference actually points to draft content.
+- **Interface spec, when produced.** Every cross-aim-flagged fragment in Phase 2 is represented in the spec. No unflagged commitments have been invented. Each spec entry's "source in this aim's draft" reference actually points to draft content.
 - **Objection list.** Each response is grounded in the draft. No promises the draft does not make.
 - **Spoken card.** The card's claims match the draft's claims. No new commitments. The card is within speaking-time budget.
 
@@ -95,11 +95,11 @@ Within the primary agent's work, the three deliverables can in principle be fann
 
 Phase 6 is done when:
 
-- The interface spec exists, covers every cross-aim-flagged Phase 2 fragment, and has been cross-checked against the near-final draft.
+- For non-final aims: the interface spec exists, covers every cross-aim-flagged Phase 2 fragment, and has been cross-checked against the near-final draft.
 - The objection list exists, with each response grounded in the draft.
 - The spoken card exists, within speaking-time budget.
-- Any Phase 2 gaps surfaced during interface-spec construction have been raised with the user.
+- For non-final aims: any Phase 2 gaps surfaced during interface-spec construction have been raised with the user.
 - The within-phase audit has run and the audit report exists.
-- The user has reviewed all three deliverables plus the audit report and locked them.
+- The user has reviewed the produced deliverables plus the audit report and locked them.
 
-The locked artifacts feed the next aim's Phase 1 (the interface spec) and the oral defense (objection list, spoken card).
+When there is a next aim, the locked interface spec feeds its Phase 1. The objection list and spoken card feed the oral defense.
