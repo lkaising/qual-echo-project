@@ -1,12 +1,12 @@
 # Understanding the Approach Section
 
-**File:** `04_proposal_development/research_strategy/approach/understanding_the_approach_section.md`
+**File:** `04_proposal_development/research_strategy/approach/standing_docs/understanding_the_approach_section.md`
 
 **Role:** Standing methodological reference for the Approach subsection of the Research Strategy. Explains what Approach is for, what its components are, what it must communicate, what it must not do, how to keep it focused, and how to prevent it from stepping into the work of the Background and Significance (B&S) subsection, the Innovation subsection, or the Specific Aims page.
 
 **This document is:** a living guide the writer returns to when drafting each aim of the Approach subsection, when stress-testing a draft against drift modes, and when calibrating rigor and comparator structure at the qualifier level. It is paired with `04_proposal_development/research_strategy/background_and_significance/understanding_background_and_significance.md` and `04_proposal_development/specific_aims/specific_aims_guide.md`; the three read as siblings and cross-reference rather than overlap.
 
-**This document is not:** a draft of the Approach prose itself, a per-aim outline, a step pipeline for drafting each aim, a literature review, or a redefinition of the project's eight scope guardrails. The canonical scope authority is `01_project_baseline/scope_and_non_goals.md`; the canonical hypothesis authority is `01_project_baseline/central_hypothesis.md`; the canonical aim spec is `04_proposal_development/specific_aims/specific_aims.md`; the per-aim drafts and their pipelines live in `aim_1/`, `aim_2/`, and `aim_3/` (forthcoming). This guide tells the writer how to deploy that material; it does not substitute for it.
+**This document is not:** a draft of the Approach prose itself, a per-aim outline, the drafting pipeline for each aim, a literature review, or a redefinition of the project's eight scope guardrails. The canonical scope authority is `01_project_baseline/scope_and_non_goals.md`; the canonical hypothesis authority is `01_project_baseline/central_hypothesis.md`; the canonical aim spec is `04_proposal_development/specific_aims/specific_aims.md`; the drafting pipeline is defined in `standing_docs/pipeline_philosophy.md` and the per-phase briefs in `standing_docs/phase_briefs/`; the per-aim drafts and their per-phase deliverables live in `aim_1/`, `aim_2/`, and `aim_3/`. This guide tells the writer how to deploy that material; it does not substitute for it.
 
 ---
 
@@ -56,6 +56,12 @@ Each move has a characteristic failure mode.
 
 A useful self-check: write each move as a single sentence per aim. If any sentence is a placeholder or reads as generic to robotic acquisition writ large, that move has not been earned and the drafting work for that aim is incomplete.
 
+### Reviewer-orientation paragraph (optional preamble; recommended where argumentative density warrants)
+
+An aim whose argument carries unusually high density — multiple load-bearing citations across moves, several named failure modes, layered operationalization commitments — may carry a brief reviewer-orientation paragraph (~50–100 words) before its five-move structure. The orientation paragraph delivers the 30-second skim: central claim, what is tested, and the fallback posture, in two or three sentences. It contains no cross-aim handoff content (cross-aim cascade material belongs at the close of the aim, not at the open) and no novelty claims (Innovation territory).
+
+The orientation is **recommended where it earns its place** — argumentative density that would otherwise push the Rationale move into double duty as both rationale and orientation — and is **not the default**. An aim whose argument fits the five-move structure cleanly without an opening skim aid does not need it.
+
 ---
 
 ## 3. The Six-Page Architecture
@@ -79,6 +85,8 @@ A draft makes three architectural decisions before any prose is written.
 | Expected Outcomes (Move 3) | 15–20% |
 | Potential Problems and Alternatives (Move 4) | 20–25% |
 | Rigor (Move 5) | 5–10% |
+
+**Note on the optional reviewer-orientation paragraph (§2).** When an aim carries the optional reviewer-orientation preamble, allocate **5–10%** of the aim's word budget to it. The five-move bands above then cover the remaining ~90–95% of the budget; the Rationale band can run at the lower edge (or slightly below) when the orientation paragraph absorbs some rationale-adjacent framing.
 
 Design and Methods is the largest move because it carries the experimental procedure; Potential Problems and Alternatives is the second-largest because it carries feasibility credibility. The most common architectural mistake is to overweight Design and Methods at the expense of Potential Problems and Alternatives — the draft reads as a description of what will be done without a credible account of what could go wrong. The reverse failure (overweighting risks at the expense of design) is rarer but indicates that the experimental procedure is not yet settled.
 
@@ -549,5 +557,3 @@ Three drafting consequences follow.
 1. **Aim 1 is drafted first.** Its endpoint definitions (latency distribution, stability metric, graded-confidence decline during controlled coupling loss) anchor the methods choices in Aims 2 and 3.
 2. **Aim 1's fallback shapes the entire proposal's fallback structure.** If the runtime signal is not stable enough at the required latency, Aims 2 and 3 must run in a constrained regime or rely on a fallback perception path. This dependency is named in Aim 1's Potential Problems and Alternatives block and referenced in Aims 2 and 3 rather than re-derived.
 3. **The control-loop / system-concept figure plausibly lives in Aim 1 (or in the shared setup directly above Aim 1).** This is consistent with B&S guide §3's routing of system-level figures into Approach. A figure in Aim 1 pushes Aim 1 toward the lower word band of the per-aim target.
-
-The forward references to `aim_1/`, `aim_2/`, and `aim_3/` in this guide (the per-aim notes files, the `steps/` subfolders, the `outputs/` subfolders) are forthcoming; the directories exist but their contents are not yet authored. The step pipeline for each aim is explicitly open at the time of writing and will be designed after this craft guide and the per-aim notes are settled.

@@ -390,7 +390,7 @@ This section combines field-level positioning (4A, 4B), six integration-gap sub-
 **Evidence:**
 - Primary: [M55], [M17]
 - Supporting: [M12]
-- Provenance: project-defined Aim-1 latency-scope resolution; see 9C.
+- Provenance: project-defined Aim-1 latency-scope resolution; see 9C. Primary `[M55]` / `[M17]` anchor the positive-existence half of the Claim ("Prior systems demonstrate that a view-quality score or class can be produced"); the corpus-wide-negative half ("rarely treated as explicit control-design variables for robotic TTE") is synthesis-level per `03_literature/03_core_research_gap/closed_loop_tte_core_research_gap.md` §4.1 and `03_literature/07_methods_extraction/methods_corpus.md` §3.2 — not anchorable to a single `[Mxx]`. Downstream drafters citing §4C in prose must anchor the chosen `[Mxx]` to the positive-existence half and let the corpus-wide-negative half ride the synthesis without inline cite (L16 resolution, 2026-05-25).
 
 **Guardrail:** Frame as a control-design dimension prior systems have not characterized, not as a deficiency of perception models themselves. The perception substrate exists (4B); the gap is its integration as a usable control signal under bandwidth constraints.
 
@@ -1002,7 +1002,7 @@ Eight standalone endpoint claims (9A–9H) plus two preamble notes that carry se
 **Evidence:**
 - Primary: [M82], [M51]
 - Supporting: [M91]
-- Derivation references (Aim-1 inherited force-safety bound, not compliance): [M100] (ISO/TS 15066 biomechanical pressure/force limits), [M101] (IEC 60601-2-37 ultrasound-equipment safety), [M82] (echo probe-force literature).
+- Derivation references (Aim-1 inherited force-safety bound, not compliance): [M100] (ISO/TS 15066 biomechanical pressure/force limits), [M101] (IEC 60601-2-37 ultrasound-equipment safety), [M82] (broader probe-force literature, obstetric anatomy — retained as a derivation reference for conservative-bound inheritance, not TTE-specific).
 - Provenance: project-defined Aim-1 force-bound / validity-condition resolution.
 
 **Guardrail:** When force-control behavior or the force-safety endpoint is reported (Aim 2 / Aim 3), report all four moments together — peak, mean, variance, and time-outside-envelope discipline — and do not report only peak or only mean (each alone misrepresents force behavior under closed-loop adaptation). Distinguish controller-set force targets from hardware-enforced safety bounds in any reporting. The biomechanical standards [M100], [M101] anchor the Aim-1 force-safety-bound *derivation* only — cite them as derivation references, never as compliance, clearance, or deployment claims (mirrors 9A's reference-criteria discipline).

@@ -274,6 +274,8 @@ The weak version is one grammatically correct sentence. The strong version is tw
 
 **Read your draft aloud.** Your ear catches what your eye skims: dropped words, awkward rhythm, sentences that run out of breath, transitions that don't actually transit. This is the single most reliable revision habit. Do it before you submit anything that matters.
 
+**Em-dashes: a project-specific convention.** Em-dashes (—) are not used in the near-final draft prose this project's grant proposal produces. Replace them with commas, parentheses, colons, or sentence breaks, whichever best preserves the meaning. This convention is specific to reviewer-facing proposal prose; em-dashes in internal documents (including phase briefs, working notes, and process artifacts) are fine.
+
 ### H. Word Choice and Jargon
 
 **Do:** Use the simplest word that conveys your meaning accurately. Define technical terms when writing for a broad audience. Introduce abbreviations only when you will use them repeatedly.
