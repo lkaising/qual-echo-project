@@ -14,7 +14,11 @@ This is the first phase that produces prose readers will see. Earlier phases gat
 
 **Near-final quality, target length.** The draft lands at the aim's word target locked in Phase 1, not at 120-130% to be cut later. Compression-as-its-own-pass is one of the failure modes the new pipeline exists to avoid. Phase 5 polishes; it does not finish the draft.
 
-**No wordsmithing during the composing pass.** Sentence-grain polish is Phase 5's work. Compose first; let Phase 5 polish. If Phase 3 catches itself wordsmithing during composition, that is a signal it has drifted out of scope.
+**Reader experience is built here, alongside grant rigor.** The deliverable is prose a reviewer will want to read — scientifically rigorous, methodologically precise, evidence-faithful, and at the same time approachable and recognizably written by a human who understands the work. Phase 5 polishes the prose Phase 3 produces; it cannot manufacture reader experience from a flat-assembly draft. Compose with the reader's experience in mind alongside the grant-strength, methodological-precision, and evidence-fidelity demands. None of these is traded for any other.
+
+**Voice continuity with prior aims, with room to improve.** Aim 1's locked working draft establishes the proposal's voice as a baseline — direct, scientific, human, not bureaucratic. Later aims inherit that voice enough for the proposal to read as one coherent document. The baseline is not a ceiling. If a later aim can naturally land sharper, more readable, or more compelling prose than the prior aim, do so; voice continuity does not require matching a prior aim at its weakest moments.
+
+**Compose with care, not to perfection.** Sentence-grain final polish is Phase 5's work — don't iterate any single sentence to perfection here. But composing always involves word choice, sentence shape, and rhythm; that work belongs to Phase 3. A draft that hits the word target but reads as flat assembly defeats the point. The signal of drift is iterating one sentence five times to perfect it, not choosing the right word the first time.
 
 **Surface decisions before writing through them.** If a composition-time question arises, surface it to the user as question, context, recommendation. Resolve before continuing. Do not write through ambiguity. Do not leave bracketed markers in the draft. Typical Phase 3 sub-decision categories include: the order of comparators in PP&A, whether a Phase 2 fragment with a thin caveat is strong enough to carry a load-bearing sentence, where exactly an anchor sentence lands within its move, how to compress a dense methods paragraph without losing the braiding to PP&A, which prior-art system to name first when several are comparator-relevant, and how to phrase a fallback in scope-narrowing terms without overclaiming what the narrowed result supports.
 
@@ -50,7 +54,7 @@ A second agent reads the draft before lock. The audit checks:
 
 - **Move completeness.** Are all five moves present? Are the three anchor sentences placed verbatim where Phase 1 locked them?
 - **Braiding integrity.** Do cross-move references work? Does PP&A reference the Methods comparators that are actually in Methods? Does Rigor cite the primary contrast Methods establishes?
-- **Cold-readability.** Can a reader unfamiliar with the project follow the argument? Does each move lead with its point?
+- **Cold-readability.** Can a reader unfamiliar with the project follow the argument? Does each move lead with its point? Beyond following the argument, is the prose one a reviewer would want to keep reading — direct, alive, recognizably written by a person who understands the work, not flat assembly? The check is not "is this beautiful prose," it is "does the prose carry its grant function without making the reader work harder than necessary."
 - **Em-dash check.** The draft contains no em-dashes.
 - **Citation consistency with Phase 2.** Every citation in the draft traces to a Phase 2 fragment. No new citations have been introduced.
 
