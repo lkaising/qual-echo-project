@@ -111,6 +111,7 @@
 | M99 | alquwaynim2026fusion | Robotic multi-apical fusion echo | Direct project anchor | 4 | 3 | 4 | 11 | Robotic-assisted echo system |
 | M100 | iso2016cobot | Collaborative robot safety standard | Field landscape / background | 3 | 1 | 5 | 9 | Standards background for force-safety derivation; not a compliance claim |
 | M101 | iec2024ultrasound | Diagnostic ultrasound safety standard | Field landscape / background | 3 | 1 | 5 | 9 | Standards background for ultrasound safety framing; not a compliance claim |
+| M102 | mitchell2019guidelines | ASE comprehensive TTE guideline | Clinical / significance | 5 | 3 | 5 | 13 | Comprehensive-exam view and quality standard |
 
 ## Category Tables
 
@@ -195,6 +196,7 @@ Rows below are ranked within each category by `total` descending, then `relevanc
 | M9 | zangiabadi2024musculoskeletal | 5 | 3 | 5 | 13 |
 | M13 | picard2011ase | 5 | 3 | 5 | 13 |
 | M45 | robinson2020practical | 5 | 3 | 5 | 13 |
+| M102 | mitchell2019guidelines | 5 | 3 | 5 | 13 |
 | M6 | won2024soundalarm | 5 | 3 | 4 | 12 |
 | M44 | wharton2015minimum | 5 | 2 | 5 | 12 |
 | M4 | asrt2023staffing | 4 | 3 | 4 | 11 |

@@ -1013,3 +1013,13 @@ Project-internal source-use guide for the qualifying-exam project on closed-loop
 **Paper-specific support:** Defines basic safety and essential-performance requirements for ultrasonic diagnostic equipment and systems, including the safety framing for diagnostic ultrasound operation.
 
 **Project-specific use:** Provides a standards-based background reference for the ultrasound-equipment safety side of the F1 force-safety bound, while avoiding any claim that the proposed robotic TTE system demonstrates formal IEC compliance.
+
+## [M102] `mitchell2019guidelines`
+
+**Project role:** Clinical / significance
+
+**Cited in:** `04_proposal_development/specific_aims/specific_aims.md` ([M102])
+
+**Paper-specific support:** The American Society of Echocardiography’s 2019 guideline for performing a comprehensive transthoracic echocardiographic examination in adults, specifying the standard view set and the acquisition and image-quality expectations for a complete adult TTE study, including the PLAX, mid-papillary PSAX, and A4C views.
+
+**Project-specific use:** Anchors the project’s three-view target subset and the view-specific diagnostic-quality attainment criteria the aims evaluate against, grounding the definition of a diagnostic-quality view in an authoritative society standard rather than a project-internal convention.

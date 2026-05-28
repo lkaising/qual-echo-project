@@ -2,8 +2,8 @@
 
 Single source of truth for every unique citation used anywhere in this qualifying-exam project.
 
-**Current corpus:** 101 unique works across 184 local citation slots in the nine literature files under `03_literature/`, plus two standards added as claim-bank derivation references ([M100], [M101]) that are not part of any literature file.
-**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M101]` support proposal drafting.
+**Current corpus:** 102 unique works. 184 local citation slots span the nine literature files under `03_literature/`; three works are not part of any literature file — two standards added as claim-bank derivation references ([M100], [M101]) and the ASE comprehensive-exam guideline cited on the Specific Aims page ([M102]).
+**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M102]` support proposal drafting.
 
 Active unresolved tasks should live in `citation_todo.md`.
 
@@ -24,7 +24,7 @@ Active unresolved tasks should live in `citation_todo.md`.
 ### Stable handles
 
 - **Citekey:** `firstauthorYearWord`, all lowercase. Hyphenated first-initial disambiguators are used only when needed for duplicate last names, e.g., `jiang-z` vs. `jiang-h`.
-- **Master number:** `[M1]` through `[M101]`. Numbers are stable identity handles only; they do not imply topic, importance, or citation order.
+- **Master number:** `[M1]` through `[M102]`. Numbers are stable identity handles only; they do not imply topic, importance, or citation order.
 
 ### `type` values
 
@@ -112,6 +112,7 @@ Tier is assigned per provenance entry, not globally.
 - [M27] `lin2025standardization` — Autonomous robotic US scanning for standardization/reproducibility
 - [M1]  `lowry2022echocardiography` — Echocardiography (Medicine clinical review)
 - [M31] `madani2018classification` — Fast accurate DL echo view classification
+- [M102] `mitchell2019guidelines` — ASE comprehensive adult TTE examination guideline
 - [M24] `monsky2025telerobotic` — Remote and telerobotic US imaging review
 - [M95] `moravi2023guidance` — Real-time AI-based echo guidance by novices (CCI)
 - [M57] `munim2026echojepa` — EchoJEPA latent predictive foundation model
@@ -1780,6 +1781,20 @@ International Electrotechnical Commission. (2024). *IEC 60601-2-37:2024 — Medi
 **Notes:** Current IEC standard for basic safety and essential performance of ultrasonic diagnostic equipment. Used as a derivation reference for the F1 force-safety bound, **not** as a compliance claim.
 
 ---
+
+#### `mitchell2019guidelines` — [M102]
+
+**Citation:**
+Mitchell, C., Rahko, P. S., Blauwet, L. A., Canaday, B., Finstuen, J. A., Foster, M. C., Horton, K., Ogunyankin, K. O., Palma, R. A., & Velazquez, E. J. (2019). *Guidelines for performing a comprehensive transthoracic echocardiographic examination in adults: recommendations from the American Society of Echocardiography.* Journal of the American Society of Echocardiography, 32(1), 1-64.
+
+**Identifiers:** DOI: 10.1016/j.echo.2018.06.004
+
+**Type:** standard-or-official
+
+**Cited in:**
+- Not in an F-file. Cited in `04_proposal_development/specific_aims/specific_aims.md` ([M102]) — tier: primary.
+
+**Notes:** ASE 2019 comprehensive adult TTE examination guideline. Anchors the project's three-view subset and the view-specific diagnostic-quality attainment criteria used across the aims.
 
 ---
 

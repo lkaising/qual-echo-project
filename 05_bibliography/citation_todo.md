@@ -8,7 +8,7 @@ Completed Phase 2 audit details should be archived in:
 
 ## High priority
 
-> TODO: Add reference [6] from `specific_aims.md` to `master_sources.md` and `annotated_bibliography.md` as [M100].
+- [x] Add reference [6] from `specific_aims.md` to the bibliography — **resolved 2026-05-28:** added as **[M102]**, not [M100] (that handle was already assigned to ISO/TS 15066). The ASE 2019 Mitchell comprehensive-TTE guideline now has a full entry in `master_sources.md` (citekey `mitchell2019guidelines`, type `standard-or-official`, Index 1 and corpus count updated) and is recorded in `source_evaluations.md` (main table + Clinical/significance category table) and `annotated_bibliography.md`. In `specific_aims.md` the `[6]` placeholder was resolved to `[M102]` in both the prose and the reference list, and the stale "Add reference [6]" note was removed. No high-priority items remain.
 
 ## Optional / low priority
 
