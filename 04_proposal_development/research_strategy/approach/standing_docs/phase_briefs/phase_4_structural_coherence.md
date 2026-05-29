@@ -8,7 +8,7 @@ Phase 4 does not work sentences — that is Phase 5. It does not introduce new e
 
 ## Principles for this phase
 
-**Argument grain, not sentence grain.** Phase 4 fixes the kind of problem where a paragraph is missing, a comparator framing is misleading, a fallback is absent, or the falsification logic does not close. It does not fix word choice, sentence rhythm, or filler. Those are Phase 5 concerns. If Phase 4 catches itself wordsmithing, that is a signal it has drifted out of scope.
+**Argument grain, not sentence grain.** Phase 4 fixes the kind of problem where a paragraph is missing, a comparator framing is misleading, a fallback is absent, or the falsification logic does not close. It also fixes paragraph-shape problems where a paragraph is structurally sound but reads poorly at the paragraph level — transitions that don't land, openings that don't earn their weight, paragraphs that wander before reaching their point. Phase 4 owns paragraph shape and paragraph logic. It does not fix word choice, sentence rhythm, or filler. Those are Phase 5 concerns. If Phase 4 catches itself wordsmithing at the sentence level, that is a signal it has drifted out of scope.
 
 **Fix at the surface in this phase.** Lock-when-done means Phase 3's draft is not edited. Phase 4 produces a separate revised draft (saved at `aim_N/phase_4/revised_draft.md`) that holds the fixes. If an issue traces back to a Phase 1 or Phase 2 decision, the fix still lands here — newer phase wins. Phase 4 does not reopen Phase 1, Phase 2, or Phase 3.
 

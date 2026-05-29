@@ -10,13 +10,15 @@ This is the last phase that touches the prose. Phase 6 reads the locked near-fin
 
 **Sentence grain only.** Phase 5 fixes word choice, sentence shape, transitions, filler, nominalizations, voice, named-consistently issues. It does not restructure paragraphs, rebuild moves, or change the argument. Those are Phase 4's territory and Phase 4 is locked. If Phase 5 catches itself wanting to rebuild a paragraph, that is a signal a Phase 4 issue slipped through — surface it to the user as question, context, recommendation. Lock-when-done means the fix lands here, but the user should know a Phase 4 gap was missed.
 
+**Polish serves the prose's job, not a checklist.** The checklist items in the polish work section below (lead with the point, cut filler, named-consistently, voice, transitions, hedging, concision) exist to serve a goal: prose that is clean, clear, alive, and persuasive at the grant level. If a sentence passes every checklist item but reads flat or fails to carry the argument as strongly as the evidence supports, it has failed Phase 5's job — rewrite it. Conversely, never trade a sentence's grant strength, methodological precision, or evidence fidelity for a smoother but weaker version. Reader experience and grant strength are jointly Phase 5's concern; neither is bought at the other's expense.
+
 **The writing guide is the canonical reference.** Phase 5's standards live there. The revision checklist in the writing guide is the work spine, applied to this aim's draft. The self-diagnosis appendix names recurring patterns to watch.
 
 **Compression to bands.** Phase 1 locked soft length-distribution bands for each move (Rationale, Methods, Expected Outcomes, PP&A, Rigor). Phase 5 compresses to those bands. Compression is sentence-grain work — cutting filler, removing unnecessary hedges, replacing wordy phrases with shorter ones, tightening passive voice when it doesn't pay its way. Compression is not a separate pass after polishing; it happens in the polishing itself, guided by the bands.
 
 **Em-dash sweep is mandatory.** The draft contains no em-dashes (—) in the final prose. This is a project-specific convention encoded in the writing guide. Em-dashes get replaced with commas, parentheses, colons, or sentence breaks. Phase 5 is the last guard before the reviewer sees the prose.
 
-**Read aloud at least once.** The single most reliable polish habit. The ear catches what the eye skims. Phase 5 reads the whole near-final draft aloud (literally, or by mentally voicing each sentence) before lock.
+**Read aloud at least once.** The single most reliable polish habit. The ear catches what the eye skims, and it also catches what the eye accepts as "fine" but a reader would experience as flat. The test the ear runs: does this sound like a person who understands the work wrote it, or does it sound like assembled phrases that meet a length target? Phase 5 reads the whole near-final draft aloud (literally, or by mentally voicing each sentence) before lock.
 
 ## Deliverable
 
