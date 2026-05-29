@@ -11,7 +11,7 @@ Citations are `[Mxx]` handles resolved through `05_bibliography/master_sources.m
 **Move:** Rationale
 **Claim:** Prior cardiac robotic acquisition concentrates on attaining a view rather than sustaining it; view maintenance and perturbation recovery under ongoing disturbance are distinct control problems that the closest cardiac prior art does not measure, which is the prediction Aim 3 tests.
 **Cite:** [M30]
-**Caveat:** Frame Echo-Robot's single-acquisition design as a fair description of its published scope (it converges on a view and ends), not a deficiency; the attainment-vs-maintenance distinction is the gap, not a critique.
+**Caveat:** Frame Echo-Robot's single-acquisition design as a fair description of its published scope (it converges on a view and ends), not a deficiency; the attainment-vs-maintenance distinction is the gap, not a critique. [M30] is the single-system exemplar; the field-level negative (closest cardiac prior art not measuring maintenance or recovery) rests on the broader cardiac/TTE comparator cluster in the F6 §4.2 / F5 §4.2 anchors, not on [M30] alone.
 **Lit anchor:** F6 §3.5 and §4.2 (Echo-Robot single-acquisition pipeline; view attainment vs sustained maintenance); F3b §4.4; F5 §4.2.
 
 **Move:** Rationale
@@ -45,8 +45,8 @@ Citations are `[Mxx]` handles resolved through `05_bibliography/master_sources.m
 **Move:** Design and Methods
 **Claim:** Rib-interference, acoustic-window, and coupling-loss disturbances are the target set beyond the respiratory anchor but are build-feasibility-bracketed; each is a recognized TTE-relevant disturbance the field treats as hard, presented as a target rather than a guaranteed deliverable.
 **Cite:** [M84]
-**Caveat:** Rib/lung interference ([M84]), intercostal shadowing ([M28]), and graded coupling-loss ([M51] correlation gate) are individually precedented; the project states honestly where the build cannot reach them rather than claiming the full stack.
-**Lit anchor:** F6 §4.3; F7 §3.4 (rib/intercostal obstruction, shadow metrics); F3b §4.5.
+**Caveat:** Rib/lung interference ([M84]), intercostal shadowing ([M28]), and graded coupling-loss ([M51] correlation gate) are individually precedented; acoustic-window change has no distinct precedent of its own and is represented through the same rib/intercostal/window-access constraint ([M28], [M84]) rather than as an independently cited disturbance. The project states honestly where the build cannot reach them rather than claiming the full stack.
+**Lit anchor:** F6 §4.3; F7 §3.4 (rib/intercostal obstruction, shadow metrics); F3a §8 (rib/intercostal access as the acoustic-window constraint); F3b §4.5.
 
 **Move:** Design and Methods
 **Claim:** Stage 4 runs all four inherited comparator arms under disturbance — open-loop scripted scanning, force-only stabilization without image feedback, pose-only adjustment with image feedback but without force regulation, and integrated closed-loop — with the primary contrast being integrated closed-loop versus pose-only-with-image and a hardware-bounded safety floor matched across all arms so differences trace to the control law.
@@ -70,7 +70,7 @@ Citations are `[Mxx]` handles resolved through `05_bibliography/master_sources.m
 **Move:** Design and Methods
 **Claim:** Aim 3 consumes the inherited runtime adequacy signal at its characterized operating range and the inherited actuator/control-execution latency leg on the same Stage-2-onward platform, and applies the per-stage signal re-confirmation gate independently at the static-to-motion and motion-to-volunteer transitions.
 **Cite:** [M97]
-**Caveat:** Aim 3 does not re-derive the Aim 1→Aim 2 signal or latency legs; it may report stage-specific disturbance-handling latency contributions without redefining the two-layer split.
+**Caveat:** Aim 3 does not re-derive the Aim 1→Aim 2 signal or latency legs; it may report stage-specific disturbance-handling latency contributions without redefining the two-layer split. [M97] anchors only the dual-host / two-rate compute-platform pattern — An & Ko's 100 Hz-prediction-to-1 kHz-control architecture — that underlies the inherited latency leg and Stage-2-onward platform continuity, while the operating-range and latency-leg commitments themselves are cross-aim inheritances rather than [M97] results.
 **Lit anchor:** F8 §3.6–§3.7 (dual-host compute; two-rate control hierarchy); F7 §3.2 (loop/inference rates); platform-continuity and gate cascade in `testing_workstream_design.md` §A.1, §D3.
 **Cross-aim / interface flag:** Inherited-interface commitment — runtime adequacy signal and operating range (Aim 1 interface spec entries 1, 5, 10, 11); actuator/control-execution latency leg and dual-host platform continuity (Aim 2 interface spec entries 2, 5). A failed re-confirmation gate routes to the inherited Aim 1 fallback states, not an Aim-3-specific flavor. Phase 6 records platform/timing continuity and the gate cascade.
 
@@ -149,14 +149,14 @@ Citations are `[Mxx]` handles resolved through `05_bibliography/master_sources.m
 **Move:** Potential Problems and Alternatives
 **Claim:** FM-4 (aim-invalidating, with fallback; the primary falsifier): pose-only-with-image may match the integrated closed-loop on maintenance and recovery under dynamic disturbance; the fallback is a defensible negative or narrowed force-coupling-under-disturbance result (image-driven pose adaptation sufficient for maintenance as well), and the surviving argument is that the negative reads as negative on its own terms without converting Aim 2's attainment-side result into an Aim 3 win.
 **Cite:** [M30]
-**Caveat:** The match would show runtime force coupling adds no demonstrable maintenance-side benefit in the tested regime; pose-only-with-image is a fair strong comparator because prior cardiac systems already decouple force from the image signal (Echo-Robot [M30]; Tang admittance [M42]).
+**Caveat:** The match would show runtime force coupling adds no demonstrable maintenance-side benefit in the tested regime; pose-only-with-image is a fair strong comparator because prior cardiac systems already decouple force from the image signal (Echo-Robot [M30]; Tang admittance [M42]). Whether pose-only-with-image "matches" the integrated loop is an operational definition owed to later phases (Phase 1 §3.8), not an invented equivalence or non-inferiority margin; the falsification-logic fragment carries the deferral with the circularity and survivorship guards.
 **Lit anchor:** F6 §3.3 (force control alone is not equivalent to image-quality-guided force-pose control) and §4.1; F3b §4.3.
 **Cross-aim / interface flag:** Absorbs the inherited Aim 2 FM-A1 conditional force-coupling handoff (Aim 2 interface spec entry 4; Phase 1 §1.8). Aim 3's structure is invariant to whether FM-A1 fires; the integrated-versus-pose-only contrast under disturbance is present regardless and is the designated place the force-coupling question is decided if FM-A1 fired. The Aim 3 force-coupling test is dynamic-disturbance-conditioned by construction and does not extend Aim 2's static-attainment claim into the disturbance regime.
 
 **Move:** Potential Problems and Alternatives
 **Claim:** Falsification logic: the primary falsifier (pose-only-with-image matching the integrated closed-loop on maintenance and recovery under dynamic disturbance) is built into the design at both stages; force-safety and degradation-slope outcomes are narrowing conditions, not separate primary falsifiers.
 **Cite:** [M42]
-**Caveat:** If the integrated loop exceeds force-safety bounds while delivering gains, the "within force-safety bounds" clause narrows; if the degradation slope does not differ from baselines, the robustness-under-severity claim narrows to the binary disturbed-versus-undisturbed result. The view-subset narrowing to PLAX + A4C (if mid-papillary PSAX adds disproportionate difficulty) is an inherited pass-through, not re-originated here.
+**Caveat:** If the integrated loop exceeds force-safety bounds while delivering gains, the "within force-safety bounds" clause narrows; if the degradation slope does not differ from baselines, the robustness-under-severity claim narrows to the binary disturbed-versus-undisturbed result. The view-subset narrowing to PLAX + A4C (if mid-papillary PSAX adds disproportionate difficulty) is an inherited pass-through, not re-originated here. The operational definition of "matches" is owed to later phases (Phase 1 §3.8; "Owed to later phases") and carries no equivalence, non-inferiority, or within-margin reading — the maintenance and recovery posture stays superiority — while the circularity guard and the survivorship guards keep "matches" from being silently conditioned on attained or recovered trials only, so a negative reads as a negative without converting Aim 2's attainment-side result into an Aim 3 win.
 **Lit anchor:** F6 §5 (internal baselines that isolate the missing integration); F3a §3–§4 (PSAX within-window rotation/level-selection difficulty); comparator-isolation discipline in `understanding_the_approach_section.md` §5.
 
 ---
