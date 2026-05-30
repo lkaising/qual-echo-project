@@ -5,7 +5,7 @@ The locked frame for the Innovation subsection. Phase 2 composes from this docum
 ## Scope and non-claims
 
 - **Length:** 500–650 words; one page (`page_budget.md` allots Innovation 1 page).
-- **Central distinctive move:** runtime perception–control integration — coupling a control-relevant image-quality signal with adaptive force-pose control as a single acquisition capability for a defined three-view TTE subset (PLAX, mid-papillary PSAX, A4C).
+- **Central distinctive move:** runtime perception–control integration built on a *characterized* graded image-quality signal, evaluated against *independent* diagnostic-quality endpoints and under realistic disturbance — coupling that signal with adaptive force-pose control as a single acquisition capability for a defined three-view TTE subset (PLAX, mid-papillary PSAX, A4C). The integration is the vehicle; the distinctiveness is the characterized control-ready signal, the independent endpoints, the maintenance/robustness evaluation, and the ablation evidence that quality-driven coupling — not any single component — carries the result.
 - **The section does not claim:** first robotic or first cardiac TTE; invention of any component (runtime ultrasound feedback, image-informed force regulation, and view-adequacy models all exist); sonographer replacement; autonomous diagnosis; comprehensive or all-view coverage; clinical or regulatory deployment readiness; patient-outcome improvement; paradigm-change at a scale the Approach cannot support; or superiority over external systems without matched evaluation. (Inherited from the Specific Aims disclaimer, the comparator guardrails §6, and `scope_and_non_goals.md`.)
 
 ## The claim set
@@ -17,7 +17,7 @@ Three claims, one per aim. All are integrative or methodological — the project
 - **Type:** methodological / technical.
 - **Paradigm:** deep-learning view-adequacy models are used for offline classification or to display real-time guidance to a human operator; the view-adequacy or diagnostic-quality signal is consumed by a person or scored after the fact, not exposed and characterized as a control input.
 - **Move:** convert that model output into a low-latency signal with a characterized latency-and-stability operating envelope, qualifying it as a control input rather than an offline label.
-- **Advantage ("so what"):** once image quality is control-relevant, an actuated system can act on it — the precondition for closed-loop acquisition. The field can then ask whether perception can drive embodied control under contact constraints, not merely inform a human.
+- **Advantage ("so what"):** establishing the signal's latency, stability, and graded coupling-loss response defines whether the runtime output is *control-ready* — a property an end-to-end policy's task-level convergence never establishes. The field gains a characterized control input it can reason about and reuse, not a black-box feature embedding internal to one policy.
 - **Credibility anchor:** the underlying view-adequacy / real-time-guidance model class is demonstrated [M17]; Aim 1 characterizes the latency-and-stability envelope offline and on benchtop *before* the signal is closed in any loop.
 - **Aim trace:** Aim 1 (establishes the signal; qualifies it for Aims 2–3).
 
@@ -26,7 +26,7 @@ Three claims, one per aim. All are integrative or methodological — the project
 - **Type:** integrative.
 - **Paradigm:** integration of deep-learning perception with robotic control is an active, surveyed direction [M56], but realized cardiac/TTE systems leave the pieces decoupled — image-quality scoring drives a view search while contact force is regulated on a separate axis, or image-servo and admittance are combined to optimize an acoustic window rather than to attain a defined diagnostic-quality view. The closest realized system regulates force on one axis, decoupled from its image-quality model [M30]. Where a cardiac loop is integrated rather than decoupled, it is an end-to-end learned policy that servos toward a sonographer-defined feature target, consuming the image signal as a black box rather than exposing and characterizing it as a control input.
 - **Move:** close image quality, pose, and force into one adaptive loop, so the image-quality signal jointly drives force and pose to attain selected standard views.
-- **Advantage ("so what"):** tests whether the *integration*, rather than any single component, drives reliable and efficient diagnostic-quality attainment — making image quality a control-relevant signal rather than a post-hoc measure.
+- **Advantage ("so what"):** the field can test whether a *characterized, graded* quality signal driving the loop attains views that pass *independent, blinded* diagnostic-quality criteria — a harder question than whether a closed loop converges to its own sonographer-defined feature target. The four-condition ablation isolates whether the quality-driven coupling, not any single component, produces that independently rated attainment.
 - **Credibility anchor:** each component (runtime ultrasound feedback, image-informed force regulation, view-adequacy scoring) is individually demonstrated [M56]; Aim 2's less-integrated baselines (open-loop scripted scanning, force-only stabilization, pose-only adjustment with image feedback) isolate the coupling effect, so the claim is tested against its own ablations rather than asserted. What distinguishes the claim from end-to-end servoing is not coupling as such but that the coupled input is a characterized graded quality signal, evaluated against independently rated diagnostic-quality endpoints and isolated by ablations, rather than a self-referential feature-convergence target.
 - **Aim trace:** Aim 2 (and the first prediction of the central hypothesis).
 
@@ -59,6 +59,7 @@ Innovation cites loosely. Anchors:
 - **[M56]** — Han 2026 review, "From Recognition to Action"; frames the integration direction and that components are individually demonstrated (Claim 2 paradigm and anchor). A review, not a competing system.
 - **[M30]** — Echo-Robot; the closest realized system, named at most once in Claim 2.
 - **[M102]** — ASE view criteria; optional, only if "diagnostic-quality selected views" needs a definitional anchor. Prefer to omit (operational detail belongs to Approach).
+- **[M98]** (Zakeri) — deliberately *not* cited in Innovation. The end-to-end-servoing contrast stays at the class level (unnamed); the single named Zakeri concession lives in B&S (addendum call 4). A drafter should not add this citation, and the class-level contrast is intentional, not an oversight.
 
 No component-by-component citation enumeration; [M56] covers "components individually demonstrated" as a review anchor.
 
@@ -70,7 +71,7 @@ No component-by-component citation enumeration; [M56] covers "components individ
 
 ~500–650 words, four paragraphs:
 
-1. **Opener (~80–110 w):** name the central distinctive move — runtime perception–control integration — and the paradigm it departs from (image quality as a post-hoc measure or a human-facing display rather than a control-relevant signal). Frame the integration direction with [M56] and the bounded contribution. One move from limitation to what is different here; no re-arguing the burden (that is B&S).
+1. **Opener (~80–110 w):** name the central distinctive move — runtime perception–control integration whose distinctiveness is a *characterized* graded quality signal evaluated against *independent* diagnostic-quality endpoints under realistic disturbance — and the paradigm it departs from (image quality as a post-hoc measure or human-facing display rather than a characterized control input; closed loops that converge to their own feature target rather than to independently rated quality). Frame the integration direction with [M56]; keep the end-to-end-servoing contrast at class level (no [M98] citation). One move from limitation to what is different here; no re-arguing the burden (that is B&S).
 2. **Claim 1 paragraph (~120–140 w):** the control-relevant signal, three moves + anchor, tied to Aim 1.
 3. **Claim 2 paragraph (~130–150 w):** the joint coupling, three moves + anchor, tied to Aim 2; Echo-Robot [M30] named here if at all.
 4. **Claim 3 paragraph + close (~140–160 w):** the maintenance/recovery/robustness reframing, three moves + anchor, tied to Aim 3; close on the field-level payoff — what bedside cardiac-imaging access this makes reachable — at a scale the Approach supports. No clinical-deployment or patient-outcome promise.
