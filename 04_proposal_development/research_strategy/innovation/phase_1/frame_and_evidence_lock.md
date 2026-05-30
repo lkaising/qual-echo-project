@@ -15,7 +15,7 @@ Three claims, one per aim. All are integrative or methodological — the project
 ### Claim 1 — A control-relevant image-quality signal (Aim 1)
 
 - **Type:** methodological / technical.
-- **Paradigm:** deep-learning view-adequacy models are used for offline classification or to display real-time guidance to a human operator; image quality is consumed by a person or scored after the fact, not by a controller.
+- **Paradigm:** deep-learning view-adequacy models are used for offline classification or to display real-time guidance to a human operator; the view-adequacy or diagnostic-quality signal is consumed by a person or scored after the fact, not exposed and characterized as a control input.
 - **Move:** convert that model output into a low-latency signal with a characterized latency-and-stability operating envelope, qualifying it as a control input rather than an offline label.
 - **Advantage ("so what"):** once image quality is control-relevant, an actuated system can act on it — the precondition for closed-loop acquisition. The field can then ask whether perception can drive embodied control under contact constraints, not merely inform a human.
 - **Credibility anchor:** the underlying view-adequacy / real-time-guidance model class is demonstrated [M17]; Aim 1 characterizes the latency-and-stability envelope offline and on benchtop *before* the signal is closed in any loop.
@@ -24,10 +24,10 @@ Three claims, one per aim. All are integrative or methodological — the project
 ### Claim 2 — Joint image-quality-guided force–pose coupling (Aim 2)
 
 - **Type:** integrative.
-- **Paradigm:** integration of deep-learning perception with robotic control is an active, surveyed direction [M56], but realized cardiac/TTE systems leave the pieces decoupled — image-quality scoring drives a view search while contact force is regulated on a separate axis, or image-servo and admittance are combined to optimize an acoustic window rather than to attain a defined diagnostic-quality view. The closest realized system regulates force on one axis, decoupled from its image-quality model [M30].
+- **Paradigm:** integration of deep-learning perception with robotic control is an active, surveyed direction [M56], but realized cardiac/TTE systems leave the pieces decoupled — image-quality scoring drives a view search while contact force is regulated on a separate axis, or image-servo and admittance are combined to optimize an acoustic window rather than to attain a defined diagnostic-quality view. The closest realized system regulates force on one axis, decoupled from its image-quality model [M30]. Where a cardiac loop is integrated rather than decoupled, it is an end-to-end learned policy that servos toward a sonographer-defined feature target, consuming the image signal as a black box rather than exposing and characterizing it as a control input.
 - **Move:** close image quality, pose, and force into one adaptive loop, so the image-quality signal jointly drives force and pose to attain selected standard views.
 - **Advantage ("so what"):** tests whether the *integration*, rather than any single component, drives reliable and efficient diagnostic-quality attainment — making image quality a control-relevant signal rather than a post-hoc measure.
-- **Credibility anchor:** each component (runtime ultrasound feedback, image-informed force regulation, view-adequacy scoring) is individually demonstrated [M56]; Aim 2's less-integrated baselines (open-loop scripted scanning, force-only stabilization, pose-only adjustment with image feedback) isolate the coupling effect, so the claim is tested against its own ablations rather than asserted.
+- **Credibility anchor:** each component (runtime ultrasound feedback, image-informed force regulation, view-adequacy scoring) is individually demonstrated [M56]; Aim 2's less-integrated baselines (open-loop scripted scanning, force-only stabilization, pose-only adjustment with image feedback) isolate the coupling effect, so the claim is tested against its own ablations rather than asserted. What distinguishes the claim from end-to-end servoing is not coupling as such but that the coupled input is a characterized graded quality signal, evaluated against independently rated diagnostic-quality endpoints and isolated by ablations, rather than a self-referential feature-convergence target.
 - **Aim trace:** Aim 2 (and the first prediction of the central hypothesis).
 
 ### Claim 3 — Maintenance, recovery, and robustness as the endpoint bundle (Aim 3)
@@ -47,8 +47,9 @@ Position by the *pattern* in prior work, not by re-naming systems. Background an
 - Force and contact regulation is mature — so force control is not the claim.
 - View-adequacy and probe-guidance models compute acquisition feedback for a human — so the signal existing is not the claim; making it drive embodied control is.
 - The closest cardiac/TTE systems perform single-shot attainment with force and image quality on separate loops — so the claim is the *joint* runtime coupling plus the *maintenance/recovery* endpoint reframing.
+- Where a cardiac loop is closed end-to-end, the learned signal servos toward a self-referential feature target and is never exposed or characterized as a control input — so the claim is a characterized graded quality signal evaluated against independently rated diagnostic-quality endpoints, not closed-loop coupling as such.
 
-**Naming discipline:** Echo-Robot [M30] may be named at most once, as the single closest realized system, to concede prior work fairly; it can drop to zero if the class-level pattern carries the contrast. Do not enumerate the direct cluster (Tang, Shida ×2, Soemantoro) by name — that is B&S's work and would read as a Background paragraph. Honor the comparator guardrails: concede prior work fairly, claim only the unresolved integration, never "first."
+**Naming discipline:** Echo-Robot [M30] may be named at most once, as the single closest realized system, to concede prior work fairly; it can drop to zero if the class-level pattern carries the contrast. Do not enumerate the direct cluster (Tang, Shida ×2, Soemantoro) by name — that is B&S's work and would read as a Background paragraph. Honor the comparator guardrails: concede prior work fairly, claim only the unresolved integration, never "first." The end-to-end-servoing contrast stays at the class level; the single named Zakeri concession lives in B&S.
 
 ## Citation budget
 
@@ -73,3 +74,21 @@ No component-by-component citation enumeration; [M56] covers "components individ
 2. **Claim 1 paragraph (~120–140 w):** the control-relevant signal, three moves + anchor, tied to Aim 1.
 3. **Claim 2 paragraph (~130–150 w):** the joint coupling, three moves + anchor, tied to Aim 2; Echo-Robot [M30] named here if at all.
 4. **Claim 3 paragraph + close (~140–160 w):** the maintenance/recovery/robustness reframing, three moves + anchor, tied to Aim 3; close on the field-level payoff — what bedside cardiac-imaging access this makes reachable — at a scale the Approach supports. No clinical-deployment or patient-outcome promise.
+
+## Addendum — 2026-05-29: Zakeri [M98] framing lock (ratified)
+
+Six framing calls ratified for handling Zakeri's DBUVS system [M98] and propagating its treatment across the proposal. Verified anatomy of [M98] (read in full): a SAC-trained DRL policy maps a 4096-dim image-feature vector to a velocity screw fed to a low-level hybrid force/position controller; targets PSAX, PLAX, SC, and A4C; trained in a GenAI-simulated environment and tested on a static Blue Phantom training block at five trials per view; success is convergence to a sonographer-defined feature target, benchmarked against a remote sonographer. These calls are cross-cutting: they lock the Innovation frame here and govern Background and Significance, Aim 2, and the Specific Aims defense. They gate the pending edit plan; section prose is not rewritten by this addendum.
+
+1. **Lead differentiator (durable high ground).** The project's primary contrast with Zakeri is the blinded, independent, society-anchored diagnostic-quality endpoint versus Zakeri's self-referential, sonographer-defined feature target (success means converging to a feature signature the same sonographer defined, scored by feature-error norm, with no independent quality rating). All other contrasts are supporting, not lead.
+
+2. **Force framing (everywhere Zakeri appears).** Describe Zakeri's force as normal-axis force regulated to a per-view, image-feature-keyed setpoint, not runtime quality-driven joint force-pose adaptation. Retire "decoupled" for Zakeri; reserve "decoupled" for Echo-Robot [M30], whose z-axis constant-force compliance is genuinely decoupled from its image-quality CNN.
+
+3. **Force-coupling rationale (carry into B&S, Innovation, and the Aim 2 defense).** Quality-driven force adaptation earns its place because graded diagnostic quality is force-sensitive under realistic imaging constraints such as breathing, rib shadowing, and patient-specific acoustic windows. The contrast is not phantom versus no-phantom: the project's staged validation includes phantom work. It is Zakeri's static Blue Phantom plus GenAI-simulation and self-referential feature-convergence endpoint versus the project's staged scope of an independent diagnostic-quality endpoint, dynamic-disturbance testing, and volunteer anatomy, none of which a static, feature-keyed normal-force setpoint on a static phantom addresses.
+
+4. **Innovation handling.** Contrast end-to-end servoing at the class level in Innovation; the single named Zakeri concession lives in Background and Significance, not Innovation, preserving the naming discipline (Innovation names at most Echo-Robot [M30], once).
+
+5. **Specific Aims.** Leave the current "image-quality" wording unchanged and do not add [M98] to the SA citation set. Defense readiness only: the independent-diagnostic-endpoint contrast in call 1 is the answer if the "quality" wording is pressed.
+
+6. **Bounded autonomy.** Keep bounded and shared autonomy as project identity, but do not use it as the Zakeri differentiator: Zakeri is also supervised (deadman activation button plus dual e-stops). Differentiate on characterization, endpoint, and real-anatomy scope, not supervision level.
+
+**Terminology.** "Hand-picked feature target" is internal shorthand only; in proposal prose use "sonographer-defined feature target" or "self-referential feature-convergence endpoint." Reserve "decoupled" for Echo-Robot [M30] (call 2). Do not frame phantom work as out of scope: the project's staged validation includes a phantom stage (call 3).
