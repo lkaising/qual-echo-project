@@ -33,7 +33,8 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
-**Status.** Not started.
+**Status.** In progress.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface, all cells pending). Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
