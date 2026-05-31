@@ -23,8 +23,8 @@ Locked values are mirrored into the proposal prose; this table is the source of 
 
 | Item | Locked choice | Justification | Location in proposal |
 |---|---|---|---|
-| Model (item 3) | Pending | Pending | Pending |
-| Dataset (item 23) | Pending | Pending | Pending |
+| Model (item 3) | Deep-learning view-adequacy estimator, fine-tuned from a pretrained backbone (not de novo, not frozen). Per-frame B-mode input with optional short-window temporal aggregation; continuous 0-to-1 adequacy score. One shared, view-conditioned model class across PLAX, mid-papillary PSAX, and A4C. Architecture and vendor deferred. | Public-dataset anchoring (item 23) makes fine-tuning the sample-efficient, low-overfit posture; continuous real-time TTE quality scoring has precedent in [M55]; a class-level lock with deferred architecture preserves the scope-mandated platform neutrality. | Aim 1 Design and methods (signal definition); Aim 1 Rationale; prose mirror pending. |
+| Dataset (item 23) | Train and validate on four public, expert-annotated echo datasets: CAMUS (apical good/medium/poor quality grades, primary adequacy anchor), TMED-2 (view-type labels plus unlabeled pool), EchoNet-Dynamic (large-scale A4C), Unity Imaging (PLAX plus quality). Inherit each dataset's published labeling level, categories, rater counts, and disagreement rule. Endpoint rating of robot-acquired views is separate (item 25). | Anchors the signal to externally validated expert labels rather than a single in-house rater; spans both target acoustic windows; datasets carry published protocols and splits. Mid-papillary PSAX lacks a public quality-grade source, absorbed by the PLAX+A4C fallback. | Aim 1 Rationale; Aim 1 Design and methods; prose mirror pending. |
 | Controller (item 5) | Pending | Pending | Pending |
 | Robot platform (item 11) | Pending | Pending | Pending |
 | Phantom (item 12) | Pending | Pending | Pending |

@@ -50,7 +50,8 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** Aim 1 is foundational. An unspecified model leaves the entire control-signal premise unsupported.
 
-**Status.** Not started.
+**Status.** In progress.
+- Added Model (item 3) lock at `design_lock/design_lock_table.md` (fine-tuned, shared view-conditioned deep-learning view-adequacy estimator; per-frame 0-to-1 score, optional temporal aggregation; architecture and vendor deferred). Aim 1 prose mirror pending.
 
 ### 4. Quantitative definition of "control-relevant"
 
@@ -276,7 +277,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Aim 1 credibility rests on the data and the labels behind the signal.
 
-**Status.** Not started.
+**Status.** In progress.
+- Added Dataset (item 23) lock at `design_lock/design_lock_table.md` (CAMUS, TMED-2, EchoNet-Dynamic, Unity Imaging; published label protocols inherited). Aim 1 prose mirror pending.
 
 ### 24. Model training and evaluation split
 
