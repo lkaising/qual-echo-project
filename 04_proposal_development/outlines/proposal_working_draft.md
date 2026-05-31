@@ -1,7 +1,5 @@
 # Consolidated Proposal Working Draft
 
-*Consolidation pass: assembled from the Specific Aims, Background and Significance, Innovation, and Aim 1–3 Approach source drafts. Substance, wording, endpoints, comparators, limitations, fallbacks, and bounded claims are preserved from the sources; only headings, per-section reference lists, and figure placeholders have been stitched.*
-
 ## Specific Aims
 
 Transthoracic echocardiography (TTE) is the most widely used bedside cardiac imaging modality. Its diagnostic value depends on continuous operator regulation of probe pose, contact force, and acoustic coupling on a moving, compliant chest wall [M1]. Demand for cardiac imaging continues to rise while the sonography workforce faces elevated vacancies and high rates of work-related musculoskeletal injury [M5], [M7]. Tele-echocardiography redistributes interpretation expertise but still requires bedside acquisition skill, making acquisition the access bottleneck. Robotic ultrasound, echocardiographic image-quality assessment, and cardiac acquisition prototypes have been demonstrated individually but not integrated into a runtime system that attains and maintains selected standard TTE views under realistic transthoracic disturbances [M17], [M56]. The critical barrier is runtime integration, not component invention: image-quality feedback has not been coupled with adaptive force-pose control as a low-latency, contact-aware loop for diagnostic-quality TTE acquisition [M56].
