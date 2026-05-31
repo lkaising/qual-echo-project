@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface, all cells pending). Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3) and Dataset (item 23) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -50,8 +50,8 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** Aim 1 is foundational. An unspecified model leaves the entire control-signal premise unsupported.
 
-**Status.** In progress.
-- Added Model (item 3) lock at `design_lock/design_lock_table.md` (fine-tuned, shared view-conditioned deep-learning view-adequacy estimator; per-frame 0-to-1 score, optional temporal aggregation; architecture and vendor deferred). Aim 1 prose mirror pending.
+**Status.** Done, 2026-05-31.
+- Added the estimator definition to Aim 1 Design and methods (fine-tuned from a pretrained backbone, one shared view-conditioned model across the three views, per-frame B-mode adequacy score with optional temporal aggregation, architecture and vendor deferred); Model row locked in `design_lock/design_lock_table.md`.
 
 ### 4. Quantitative definition of "control-relevant"
 
@@ -277,8 +277,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Aim 1 credibility rests on the data and the labels behind the signal.
 
-**Status.** In progress.
-- Added Dataset (item 23) lock at `design_lock/design_lock_table.md` (CAMUS, TMED-2, EchoNet-Dynamic, Unity Imaging; published label protocols inherited). Aim 1 prose mirror pending.
+**Status.** Done, 2026-05-31.
+- Added the dataset and labeling plan to Aim 1 Design and methods (CAMUS primary quality-grade anchor; TMED-2 view labels plus unlabeled pool; EchoNet-Dynamic large-scale A4C; Unity Imaging PLAX and quality; published labels inherited); Dataset row locked in `design_lock/design_lock_table.md`.
 
 ### 24. Model training and evaluation split
 
@@ -286,7 +286,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This forecloses data leakage and strengthens machine-learning rigor.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Added the train, validation, and test split to Aim 1 Design and methods (patient- or recording-level, view balance where feasible, no training-to-evaluation leakage, held-out test set for final signal characterization).
 
 ### 25. Rater workflow
 
