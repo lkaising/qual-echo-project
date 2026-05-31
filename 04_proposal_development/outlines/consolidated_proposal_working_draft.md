@@ -144,6 +144,6 @@ Aim 3 completes the proposal's arc by testing whether the runtime perception-con
 
 ---
 
-[TODO: Insert Figure 1 showing the four-condition controller comparison and matched factors; a design spec exists at `04_proposal_development/figures/figure_1_aim_2_comparator_design.md` but no rendered figure is embedded in this consolidated draft]
+[TODO: Insert Figure 1 showing the four-condition controller comparison and matched factors; a design spec and rendered PNG exist in `04_proposal_development/figures/figure_1_aim_2_comparator_design/` but no rendered figure is embedded in this consolidated draft]
 
 [TODO: Insert Figure 2 showing stage-by-arm coverage, disturbance taxonomy, and severity sweep; no figure source exists yet and none is embedded in this consolidated draft]

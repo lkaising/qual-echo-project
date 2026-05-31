@@ -1,0 +1,4 @@
+# Rendering environment for the proposal figures (Figure 1, Figure 2).
+# pyenv virtualenv: qual-echo-figures (Python 3.11.13)
+# Created via the .zshrc `pyinit` workflow; pinned for reproducible renders.
+matplotlib==3.10.9
