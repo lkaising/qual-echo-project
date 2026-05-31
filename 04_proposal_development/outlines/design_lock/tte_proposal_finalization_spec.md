@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3) and Dataset (item 23) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Robot platform (item 11), and Phantom (item 12) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -151,7 +151,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Platform identity is a primary feasibility question; the reviewer needs to know what class of system the work assumes.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Changed the platform sentence in Aim 2 Design and methods to a class-level collaborative manipulator with multi-axis software-configurable force/impedance or admittance control and wrist six-axis or joint-torque sensing, vendor deferred; Robot platform row locked in `design_lock/design_lock_table.md`.
 
 ### 12. Phantom
 
@@ -161,7 +162,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Phantom validity underpins both Aim 2 and Aim 3.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Changed the phantom references in Aim 2 (commercial adult TTE training phantom used as-is, realistic-view property stated) and Aim 3 (same phantom on a programmable single-axis motion stage; rib, window, and coupling disturbances as modular build-contingent fixtures); Phantom row locked in `design_lock/design_lock_table.md`.
 
 ### 13. Force-safety bounds
 
