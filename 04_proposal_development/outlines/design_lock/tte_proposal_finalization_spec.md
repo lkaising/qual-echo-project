@@ -11,6 +11,20 @@ The forty-five requirements fall into three groups: items 1 to 20 lock the execu
 
 ---
 
+## Status Tracking and Edit Scope
+
+Each item carries a **Status** line that records finalization progress. It is a ledger, not a discussion: it states the current state and, when relevant, a terse record of what changed. The Specification, Defaults, and Rationale above it remain the stable spec; the Status line is the only mutable part.
+
+**Edit scope.** The primary edit target is `04_proposal_development/outlines/proposal_working_draft.md`. The starting draft `proposal_starting_draft.md` stays frozen as the pre-finalization baseline. Two exceptions are permitted: the item 1 design-lock table artifact in `04_proposal_development/outlines/design_lock/`; and figure assets in `04_proposal_development/figures/`, if item 41 requires updates. No other files are edited as part of finalization.
+
+**State.** Begin the Status line with one of: `Not started`, `In progress`, `Done`, `Deferred`, `N/A`. Append an absolute date once an item reaches `Done` or `Deferred` (for example, `Done, 2026-05-31`).
+
+**Log.** Below the state, add at most a few bullets. Each leads with a verb (Changed, Added, Removed, Deferred), names where in the draft it landed, and gives a one-clause reason only when it is not obvious.
+
+**Restraint.** Do not restate the Specification or Rationale, narrate the process, or speculate. Once an item is `Done`, stop appending; the entry records the final resolution, not the path to it.
+
+---
+
 ## Tier 1. Executable Study Design (Items 1 to 20)
 
 ### 1. Design-lock table
@@ -19,17 +33,23 @@ The forty-five requirements fall into three groups: items 1 to 20 lock the execu
 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
+**Status.** Not started.
+
 ### 2. Replace deferred language with committed values
 
 **Specification.** Locate every instance of deferred phrasing ("pre-specified," "defined later," "fixed before data collection," "decision rule," "operating point," "minimum meaningful difference," "non-inferiority margin," "search-window cap," "hold interval," "trial counts") and replace each with a stated value or an explicit decision rule.
 
 **Rationale.** Deferred specification is the single largest reviewer risk; it makes a planned study read as an unplanned one.
 
+**Status.** Not started.
+
 ### 3. Default image-quality model
 
 **Specification.** State a concrete default estimator in Aim 1: whether it is pretrained, fine-tuned, or trained de novo; whether it operates on B-mode frames, clips, or temporal windows; its output form; whether it is view-specific or shared across views; and its training and validation data source.
 
 **Rationale.** Aim 1 is foundational. An unspecified model leaves the entire control-signal premise unsupported.
+
+**Status.** Not started.
 
 ### 4. Quantitative definition of "control-relevant"
 
@@ -43,6 +63,8 @@ The forty-five requirements fall into three groups: items 1 to 20 lock the execu
 
 **Rationale.** The central premise is that image quality becomes a control-relevant signal, which is only meaningful if "control-relevant" is measurable.
 
+**Status.** Not started.
+
 ### 5. Controller logic description
 
 **Specification.** Describe what the integrated controller does in three to five sentences.
@@ -50,6 +72,8 @@ The forty-five requirements fall into three groups: items 1 to 20 lock the execu
 **Defaults.** The loop consumes the adequacy signal s(t) on 0 to 1. Below threshold, the controller performs bounded gradient-seeking pose adjustment that climbs s while force is held to a setpoint by impedance or admittance control inside the safe envelope. As s rises toward threshold, motion gain damps to limit overshoot. Force is modulated only within bounds: contact increases when s is low and force is below cap, and backs off as force approaches cap. Pose and force are adapted jointly under one objective weighting view-quality gain against a force-safety penalty, with a hard safety floor overriding both.
 
 **Rationale.** The comparator structure is strong, but without this the integrated arm reads as a black box.
+
+**Status.** Not started.
 
 ### 6. Per-aim statistical decision rules
 
@@ -62,6 +86,8 @@ The forty-five requirements fall into three groups: items 1 to 20 lock the execu
 
 **Rationale.** This converts the proposal from descriptive to testable and falsifiable.
 
+**Status.** Not started.
+
 ### 7. Sample size and trial-count logic
 
 **Specification.** Justify trial counts for each aim. State the chosen statistical posture explicitly, because a tightly powered non-inferiority test is not feasible at phantom-trial scale.
@@ -69,6 +95,8 @@ The forty-five requirements fall into three groups: items 1 to 20 lock the execu
 **Defaults.** Two-proportion superiority requires roughly 99 trials per arm to detect a move from 0.78 to 0.92, and roughly 60 per arm to detect 0.78 to 0.95 (alpha 0.05 two-sided, 80% power). A non-inferiority test on a quality rate near 0.90 requires roughly 141 per arm at a 10-percentage-point margin, falling to roughly 63 per arm at a 15-point margin (alpha 0.025 one-sided, 80% power). Choose one posture and state it: commit to roughly 100-plus trials per arm; or widen the non-inferiority margin to about 15 points with justification; or downgrade diagnostic-quality preservation to an estimation endpoint reported as a difference with a 95% confidence interval interpreted against a stated margin. A matched-start-pose design analyzed with a mixed-effects model recovers efficiency on the superiority contrast.
 
 **Rationale.** Replication and power are predictable committee questions, and the non-inferiority feasibility issue must be resolved openly rather than implied away.
+
+**Status.** Not started.
 
 ### 8. Per-view diagnostic-quality criteria
 
@@ -84,11 +112,15 @@ The forty-five requirements fall into three groups: items 1 to 20 lock the execu
 
 **Rationale.** Diagnostic quality cannot remain qualitative if it is the endpoint raters score; the named on-axis and foreshortening criteria are where rater agreement most often splits.
 
+**Status.** Not started.
+
 ### 9. Runtime signal versus diagnostic endpoint separation
 
 **Specification.** State, in Aim 1 Expected Outcomes and in Aim 2 and Aim 3 Design and Methods, that the runtime adequacy signal controls the robot while a blinded expert diagnostic-quality rating determines whether an acquired view counts as diagnostically adequate. Because the runtime and diagnostic-quality vocabularies recur throughout the document, run a focused scope-compliance read of the Background's final two paragraphs and the Innovation closing sentence to confirm the bounded framing holds end to end, with no implied replacement, diagnosis, deployment, or clinical-outcome claim.
 
 **Rationale.** This prevents circularity: the controller's own signal must never grade its own success. The scope-compliance read keeps the heavily used runtime and diagnostic-quality vocabulary inside the project's stated guardrails.
+
+**Status.** Not started.
 
 ### 10. Operational definition of the four comparator arms
 
@@ -107,6 +139,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This is essential for attributing effects to integration rather than to unspecified "closed-loop control."
 
+**Status.** Not started.
+
 ### 11. Robot platform
 
 **Specification.** Name or describe the planned platform: collaborative-arm model or class, force and torque sensing, probe holder, degrees of freedom used, control interface, and update rate.
@@ -114,6 +148,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 **Defaults.** A 6-DOF collaborative arm with wrist force and torque sensing is the field-standard vehicle. A reasonable default is a Universal Robots e-series arm (UR5e or UR3e), which carries built-in joint-torque-derived force estimation and is the most common platform in robotic ultrasound and echocardiography work; for higher-fidelity contact-force regulation, augment it with a dedicated 6-axis wrist force and torque sensor (for example OnRobot HEX, ATI, or Robotiq FT 300). A torque-sensing medical-grade arm (KUKA LBR Med) is the preferable alternative where human contact is anticipated. Control runs through ROS 2 and MoveIt 2; the arm's real-time interface (roughly 500 Hz on the UR e-series) far exceeds the perception loop's update rate, so the perception signal, not the arm, sets the loop bandwidth. The probe is held in a custom probe holder at the end effector.
 
 **Rationale.** Platform identity is a primary feasibility question; the reviewer needs to know what class of system the work assumes.
+
+**Status.** Not started.
 
 ### 12. Phantom
 
@@ -123,6 +159,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Phantom validity underpins both Aim 2 and Aim 3.
 
+**Status.** Not started.
+
 ### 13. Force-safety bounds
 
 **Specification.** State proposed values or derivation logic for peak-force cap, acceptable force variance, dwell time inside the force envelope, abort threshold, and any volunteer-specific lower cap.
@@ -131,11 +169,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** A volunteer-facing robotic ultrasound proposal cannot proceed without an explicit, defensible safety envelope.
 
+**Status.** Not started.
+
 ### 14. Aim 2 stopping criteria
 
 **Specification.** Specify the runtime adequacy threshold, the hold interval the signal must sustain, the maximum search time or motion budget, and the safety-abort conditions. Fix these before data collection and apply them identically across arms.
 
 **Rationale.** Stopping criteria directly determine attainment success, time-to-view, and fairness across arms.
+
+**Status.** Not started.
 
 ### 15. Definition of attainment success
 
@@ -143,11 +185,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This separates controller success from expert-confirmed diagnostic success and prevents conflation of the two.
 
+**Status.** Not started.
+
 ### 16. Definition of maintenance duration
 
 **Specification.** Specify when timing starts, the threshold that must be sustained, whether brief drops are tolerated, how censored trials are handled, and whether maintenance is keyed to the runtime signal, expert-rated quality, or both.
 
 **Rationale.** Maintenance duration is a primary Aim 3 endpoint and must be fully operationalized.
+
+**Status.** Not started.
 
 ### 17. Definition of recovery time
 
@@ -155,11 +201,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Recovery time cannot be interpreted without precise, unbiased boundaries.
 
+**Status.** Not started.
+
 ### 18. Respiratory motion as the unmistakable Aim 3 core
 
 **Specification.** Open Aim 3 Design and Methods with an explicit hierarchy: respiratory motion is the committed core disturbance; rib interference, acoustic-window restriction, and coupling loss are target additions contingent on build feasibility; healthy-volunteer testing is an exploratory extension.
 
 **Rationale.** Aim 3 is ambitious; a clear hierarchy protects feasibility.
+
+**Status.** Not started.
 
 ### 19. Respiratory severity levels
 
@@ -168,6 +218,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 **Defaults.** Low 5 mm, moderate 10 mm, and high 15 mm peak-to-peak at approximately 0.25 Hz (about 15 breaths per minute), plus an irregular-breathing condition with variable amplitude and rate.
 
 **Rationale.** The disturbance test must be concrete rather than conceptual.
+
+**Status.** Not started.
 
 ### 20. Operational definition of each disturbance
 
@@ -183,6 +235,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 | Coupling loss | Gel reduction, lift-off, or air gap | Degradation level | Recovery and quality |
 
 **Rationale.** This clarifies exactly what is built and tested.
+
+**Status.** Not started.
 
 ---
 
@@ -203,11 +257,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This makes the three aims read as one coherent system.
 
+**Status.** Not started.
+
 ### 22. Harmonized fallback states
 
 **Specification.** Verify that the Aim 1 two-view narrowing, the Aim 2 PSAX narrowing, the Aim 3 respiratory-only narrowing, the Aim 2-to-Aim 3 force-coupling handoff, and the Aim 3 pose-only-matches-integrated outcome do not conflict, and present them as one fallback map.
 
 **Rationale.** A predictable question is what precisely happens to Aims 2 and 3 if Aim 1 narrows.
+
+**Status.** Not started.
 
 ### 23. Dataset and labeling plan
 
@@ -217,17 +275,23 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Aim 1 credibility rests on the data and the labels behind the signal.
 
+**Status.** Not started.
+
 ### 24. Model training and evaluation split
 
 **Specification.** State the train, validation, and test separation in one sentence: patient-level split where applicable, view-level balance, no leakage between training and evaluation clips, and a held-out test set for final signal characterization.
 
 **Rationale.** This forecloses data leakage and strengthens machine-learning rigor.
 
+**Status.** Not started.
+
 ### 25. Rater workflow
 
 **Specification.** Specify the number of raters, their clinical expertise level, whether they view still frames or clips, whether images are de-identified and randomized, whether raters are blinded to arm assignment, and how disagreements are adjudicated.
 
 **Rationale.** Blinded diagnostic-quality rating is the central protection against circularity.
+
+**Status.** Not started.
 
 ### 26. Non-inferiority margin
 
@@ -237,6 +301,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** A fixed margin forecloses post hoc reinterpretation of diagnostic-quality preservation.
 
+**Status.** Not started.
+
 ### 27. Minimum meaningful difference for attainment
 
 **Specification.** Define the smallest attainment-success improvement that counts as meaningful: an absolute percentage-point gain, an odds ratio, a confidence-bound criterion, or an improvement over a field-anchored baseline.
@@ -245,11 +311,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Without this, Aim 2 success can be interpreted too flexibly.
 
+**Status.** Not started.
+
 ### 28. Failed-trial accounting
 
 **Specification.** Define the disposition of trials that time out, reach the runtime threshold but fail expert rating, abort for force safety, lose quality after threshold crossing, or end with ambiguous target-view status.
 
 **Rationale.** Explicit accounting forecloses hidden bias in success-rate and recovery analyses.
+
+**Status.** Not started.
 
 ### 29. Definition of imposed loss
 
@@ -257,11 +327,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Recovery cannot be interpreted without a defined loss event.
 
+**Status.** Not started.
+
 ### 30. Explicit denominator logic
 
 **Specification.** Formalize the rule that no arm can win by attaining or recovering rarely. Maintenance analyses condition on initial attainment and report attainment-conditioned denominators per arm; recovery analyses report both recovery time among recovered trials and recovery-success fraction within the fixed budget.
 
 **Rationale.** This forecloses biased interpretation of maintenance and recovery.
+
+**Status.** Not started.
 
 ### 31. Volunteer cohort definition
 
@@ -271,11 +345,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Volunteer feasibility cannot remain vague if it stays in the proposal.
 
+**Status.** Not started.
+
 ### 32. Separation of phantom and volunteer claims
 
 **Specification.** Open Aim 3 Expected Outcomes by stating that phantom experiments test the primary maintenance and recovery hypothesis, while volunteer experiments test feasibility, directionality, and safety-supervised real-anatomy translation.
 
 **Rationale.** This forecloses overclaiming from exploratory human work.
+
+**Status.** Not started.
 
 ### 33. Boundaries of volunteer feasibility
 
@@ -283,11 +361,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This protects the proposal from overinterpreting a small human-subject sample.
 
+**Status.** Not started.
+
 ### 34. Randomized start-pose generation
 
 **Specification.** State how start poses are generated: translation bounds, angular bounds, whether starts are view-specific, whether starts are matched across arms, and how unsafe or impossible starts are excluded.
 
 **Rationale.** Start-pose discipline underpins fairness and repeatability in Aim 2.
+
+**Status.** Not started.
 
 ### 35. Temporal aggregation sweep
 
@@ -297,6 +379,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** A defined sweep is what makes the operating curve a result rather than an assertion.
 
+**Status.** Not started.
+
 ### 36. Precise latency measurement
 
 **Specification.** Specify the timestamp points and the cross-host clock synchronization method.
@@ -304,6 +388,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 **Defaults.** Six points on the dual-host split: frame available at grabber, frame received by pipeline, preprocessing complete, inference complete, aggregation complete, controller-ready signal emitted. Synchronize hosts with IEEE 1588 PTP or a shared hardware trigger so cross-host timestamps are comparable.
 
 **Rationale.** Latency is a primary Aim 1 endpoint; without stated synchronization the composite figure is not defensible.
+
+**Status.** Not started.
 
 ### 37. Stability metric units
 
@@ -313,6 +399,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Stability must not read as qualitative.
 
+**Status.** Not started.
+
 ### 38. Graded coupling-loss levels
 
 **Specification.** Define the ordered coupling-degradation levels that support the monotonic-trend test.
@@ -321,17 +409,23 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Ordered levels are what make the monotonic-trend test interpretable.
 
+**Status.** Not started.
+
 ### 39. Sharpened central hypothesis
 
 **Specification.** Revise the central hypothesis so its two predictions map directly onto Aims 2 and 3: Prediction 1 is reliable and efficient attainment without loss of diagnostic quality; Prediction 2 is longer maintenance, faster recovery, and less degradation under disturbance.
 
 **Rationale.** This aligns the top-level claim with the aim structure.
 
+**Status.** Not started.
+
 ### 40. Clarified "comparable to less-integrated baselines"
 
 **Specification.** Replace the phrasing "diagnostic-quality acquisition rates comparable to less-integrated baselines" with a statement that the integrated loop improves attainment efficiency and reliability while preserving diagnostic-quality rate relative to the strongest image-feedback comparator. In the same scope-compliance pass, confirm the revised wording implies no replacement, diagnosis, deployment, or outcome claim.
 
 **Rationale.** The current wording risks conflating superiority with non-inferiority.
+
+**Status.** Not started.
 
 ---
 
@@ -343,11 +437,15 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Both figures are load-bearing for the aims they support, and the content they depict is already locked in items 10 and 18 to 20; the remaining gap is the rendered asset and a resolved cross-reference.
 
+**Status.** Not started.
+
 ### 42. De-duplicate the Approach aim restatements
 
 **Specification.** The Specific Aims section already states all three aims, yet each Approach aim opens by restating its Specific Aim almost verbatim. Trim each Approach lead to a one-line pointer back to the Specific Aim rather than a full restatement.
 
 **Rationale.** The Approach lead and its matching Specific Aims paragraph are the most redundant pair in the document; consolidating recovers space and removes a reviewer's sense of repetition.
+
+**Status.** Not started.
 
 ### 43. Reconcile Innovation against Background overlap
 
@@ -355,14 +453,20 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Background and Innovation reading as paraphrases of each other weakens both; the distinction between gap and contribution is what each section is meant to carry.
 
+**Status.** Not started.
+
 ### 44. Consolidate the field-baseline attainment anchor
 
 **Specification.** The roughly 0.78 A4C field-baseline figure recurs across Specific Aims framing, Aim 2 rationale, expected outcomes, and potential problems. State it once with full context (source and meaning) and refer back to it thereafter, using the value as locked in items 7 and 27 so the power calculation and the minimum-meaningful-difference anchor stay consistent with the prose.
 
 **Rationale.** A single anchored statement reads as one benchmark rather than four loosely repeated numbers, and keeping it tied to items 7 and 27 prevents drift between the analysis plan and the narrative.
 
+**Status.** Not started.
+
 ### 45. Add an Approach lead-in bridge
 
 **Specification.** The structure currently jumps from Innovation straight to Approach Aim 1 with no overarching Approach lead-in. Add a single bridging sentence that establishes the staged computational, phantom, then volunteer arc before Aim 1 begins.
 
 **Rationale.** One orienting sentence lets the reader hold the whole arc before entering aim-level detail, at minimal cost to length.
+
+**Status.** Not started.
