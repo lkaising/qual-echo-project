@@ -136,20 +136,20 @@ Almost every item hangs off one of these chains:
 
 ### Wave 1 — Foundational decision locks
 *The spine roots; nothing real can be written until these exist.*
-- **3** Model identity → then **23** dataset/labels → then **24** train/val/test split *(strict order: the split depends on the datasets).*
-- **11** Platform and **12** Phantom *(independent of each other; do together).*
-- **7** Statistical posture *(blocks 26, 27, 6).*
+- **3** Model identity → then **23** dataset/labels → then **24** train/val/test split *(strict order: the split depends on the datasets).* **Lock:** Fill the Model (item 3) and Dataset (item 23) rows of `design_lock_table.md`.
+- **11** Platform and **12** Phantom *(independent of each other; do together).* **Lock:** Fill the Robot platform (item 11) and Phantom (item 12) rows of `design_lock_table.md`.
+- **7** Statistical posture *(blocks 26, 27, 6).* **Lock:** Fill the Trial counts (item 7) row of `design_lock_table.md`.
 - **9** Signal-vs-endpoint separation *(a principle the endpoint chain depends on).*
 
 ### Wave 2 — First-order build on the spine
-- **5** Controller logic *(needs 11)* → **10** Four-arm definition *(needs 5; verify against Figure 1).*
-- **4** Control-relevant quantitative criteria *(needs 3; defines the threshold the endpoint chain reuses).*
-- **8** Per-view diagnostic criteria *(near-standalone; needed before 15 and 25).*
-- **26** Non-inferiority margin + **27** Minimum meaningful difference *(both need 7 — decide together).*
-- **13** Force-safety bounds *(needs 11 + 12; the slow one — start early so IRB caveats can settle).*
+- **5** Controller logic *(needs 11)* → **10** Four-arm definition *(needs 5; verify against Figure 1).* **Lock:** Fill the Controller (item 5) row of `design_lock_table.md`.
+- **4** Control-relevant quantitative criteria *(needs 3; defines the threshold the endpoint chain reuses).* **Lock:** Partially fill the Thresholds (items 4, 14) row of `design_lock_table.md` with the item-4 control-relevant criteria; the item-14 stopping values complete it in Wave 3.
+- **8** Per-view diagnostic criteria *(near-standalone; needed before 15 and 25).* **Lock:** Fill the Target views (item 8) row of `design_lock_table.md`.
+- **26** Non-inferiority margin + **27** Minimum meaningful difference *(both need 7 — decide together).* **Lock:** Fill the Statistical margins (items 26, 27) row of `design_lock_table.md`.
+- **13** Force-safety bounds *(needs 11 + 12; the slow one — start early so IRB caveats can settle).* **Lock:** Fill the Safety limits (item 13) row of `design_lock_table.md`.
 
 ### Wave 3 — The endpoint chain (strict order)
-- **14** Aim 2 stopping *(needs 4)* → **15** Attainment success *(needs 14, 8, 9)* → **16** Maintenance *(needs 15)* → **17** Recovery *(needs 16)* → **29** Imposed loss *(needs 16/17)* → **30** Denominator logic *(needs 15–17)* → **28** Failed-trial accounting *(needs 14–17, 29 — last in the chain).*
+- **14** Aim 2 stopping *(needs 4)* → **15** Attainment success *(needs 14, 8, 9)* → **16** Maintenance *(needs 15)* → **17** Recovery *(needs 16)* → **29** Imposed loss *(needs 16/17)* → **30** Denominator logic *(needs 15–17)* → **28** Failed-trial accounting *(needs 14–17, 29 — last in the chain).* **Lock:** Complete the Thresholds (items 4, 14) row of `design_lock_table.md` with the item-14 stopping values, closing the row begun in Wave 2.
 
 ### Wave 4 — Cluster editing passes (parallelizable)
 - **Aim 1 metrology pass:** 35, 36, 37, 38 *(38 also feeds the disturbance set).*
@@ -158,7 +158,7 @@ Almost every item hangs off one of these chains:
 
 ### Wave 5 — Fairness & cohort
 - **34** Randomized start-pose *(needs 11/12).*
-- **31** Volunteer cohort *(needs 13).*
+- **31** Volunteer cohort *(needs 13).* **Lock:** Fill the Volunteer scope (item 31) row of `design_lock_table.md`.
 - **32, 33** Volunteer-claim boundaries *(near-done; quick confirm).*
 
 ### Wave 6 — Statistics, hypothesis, and Approach editorial
