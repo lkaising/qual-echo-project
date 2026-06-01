@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Robot platform (item 11), Phantom (item 12), and Trial counts (item 7) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), and Trial counts (item 7) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -75,7 +75,9 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** The comparator structure is strong, but without this the integrated arm reads as a black box.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Added a compact controller clause to Aim 2 Design and methods: image-driven gradient-seeking pose, an impedance or admittance force loop modulating contact force by image quality within the cap, and the three ablations defined; full control law and ablation map locked in the Controller row of `design_lock/design_lock_table.md`.
+- Compressed the Aim 2 Rationale coupling sentence to offset the addition.
 
 ### 6. Per-aim statistical decision rules
 
@@ -150,7 +152,9 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This is essential for attributing effects to integration rather than to unspecified "closed-loop control."
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Confirmed the four conditions are operationally defined in Aim 2 Design and methods and Figure 1 and distinguishable under the locked item-5 controller; only image feedback, pose adaptation, and force regulation vary, with safety floor, cap, abort, and the search-window cap matched across arms.
+- No design-lock-table row (item 1 row set is fixed); controller behavior recorded in the Controller (item 5) row. Figure 1 matches; optional force-cell sharpening deferred to item 41.
 
 ### 11. Robot platform
 
