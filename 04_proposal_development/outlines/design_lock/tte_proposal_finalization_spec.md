@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Robot platform (item 11), and Phantom (item 12) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Robot platform (item 11), Phantom (item 12), and Trial counts (item 7) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -98,7 +98,11 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** Replication and power are predictable committee questions, and the non-inferiority feasibility issue must be resolved openly rather than implied away.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Added the statistical-posture and trial-count lock to the Trial counts row of `design_lock/design_lock_table.md`: power-oriented matched start-pose design for the attainment-superiority contrast; quality preservation as non-inferiority read from the 95% CI at a widened margin; volunteers exploratory and unpowered.
+- Changed Aim 2 Design and methods: replaced the deferred trial-counts clause with ~50 matched start-pose blocks balanced across the three views (~200 arm-trials total); search-window cap and hold-interval left as item-14 stopping values.
+- Added power-oriented matched-design framing to Aim 2 Rigor and per-arm phantom counts to Aim 3 Rigor.
+- Deferred: margin value (item 26), attainment minimum meaningful difference (item 27), per-aim decision-rule confirmation (item 6).
 
 ### 8. Per-view diagnostic-quality criteria
 
