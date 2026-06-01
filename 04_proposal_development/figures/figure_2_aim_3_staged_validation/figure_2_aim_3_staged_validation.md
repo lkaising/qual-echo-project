@@ -1,80 +1,102 @@
-# Figure 2 — Aim 3 Staged-Validation Schematic (stage × arm coverage × disturbance/severity)
+# Figure 2: Aim 3 Staged-Validation Schematic (arm coverage, disturbance taxonomy, predicted primary-endpoint behavior)
 
-**Source spec for rendering.** This file is the rendering-ready content, layout, footnotes, and caption for Aim 3's experimental-design figure. Rendered assets use the same basename (`figure_2_aim_3_staged_validation.*`) in this directory. **DRAFT — pending lock.**
+**Source spec for rendering.** This file documents the rendering-ready content, layout, and in-panel notes for Aim 3's experimental-design figure. The figure was restructured per the LOCKED revision spec (`99_archive/raw_dumps/5-31/figure_2_revision_spec_LOCKED.md`, tasks T1–T13) from a three-panel layout (A/B/C) to a four-panel layout (A/B/C/D). Rendered assets use the same basename (`figure_2_aim_3_staged_validation.*`) in this directory. The descriptive caption, role-label key, and abbreviation key are document-layer artifacts placed in the proposal body, not rendered into the raster (see "Caption (document layer)" below).
 
-**Provenance.** Figure scope locked in `04_proposal_development/research_strategy/approach/aim_3/phase_1/decisions.md` §4.3 (and its origin in `phase_1/working_notes/cluster_4.md` §C4.3). Arm/substrate partition from §3.1–3.2; comparator-table reuse rule from §3.4; disturbance taxonomy and its two roles from §3.5; staged-validation scope and endpoint partition from §1.2 and §2.7. Design-and-methods prose: `aim_3/phase_5/near_final_draft.md`. Control-channel internals are referenced to Figure 1, not redrawn (§4.3, locked).
+**Provenance.** Original figure scope locked in `04_proposal_development/research_strategy/approach/aim_3/phase_1/decisions.md` §4.3. Revision authority: `figure_2_revision_spec_LOCKED.md` (Section 2 canonical strings, Section 4 target layout, Section 5 definition of done) gated by `figure_1_and_2_revision_preconditions_LOCKED.md` (P1–P4). Design-and-methods prose: `aim_3/phase_5/near_final_draft.md`. Control-channel internals are referenced to Figure 1, not redrawn.
 
-**Hard constraints carried from the lock (do not violate when rendering):**
-- **No operational values** anywhere on the figure: no amplitudes, frequencies, severity steps, window/budget lengths, force caps, sample sizes, or cohort sizes (§4.3). The severity panel is schematic, with qualitatively labeled axes only.
-- **Reviewer-facing substrate names only:** "Programmable motion phantom" and "Exploratory healthy-volunteer feasibility." Internal stage numbers (Stage 4 / Stage 5) must not appear.
-- **Disturbance taxonomy is a separate axis,** not folded into the arm-coverage matrix (§3.4).
-- **Aim-3 role language is maintenance-, recovery-, and disturbance-facing,** not the attainment-framed role language of Aim 2 (§3.4).
+**Hard constraints carried through the revision (do not violate when rendering):**
+- **No operational values** anywhere on the figure: no amplitudes, frequencies, severity steps, window/budget lengths, force caps, sample sizes, or cohort sizes. All schematic axes are qualitative only.
+- **Reviewer-facing stage names only:** "Programmable motion phantom" and "Exploratory healthy-volunteer feasibility." Internal stage numbers must not appear.
+- **Disturbance taxonomy is a separate axis** (Panel B), orthogonal to the arm-by-stage grid (Panel A), not folded into the coverage matrix.
+- **Aim-3 role language is maintenance-, recovery-, and force-safety-facing,** not the attainment-framed role language of Aim 2.
+- **Canonical strings** (spec Section 2) are used verbatim in every panel.
+- **No em dashes** in any rendered label text (project-wide rule); rendered text uses colons / parentheses / semicolons.
+
+**Color and line encoding (invariant; reused in every panel):** solid blue (ACCENT) = Integrated closed-loop; dashed gray (MID) = Pose-only with image; filled circle = runs; open circle = not run.
 
 ---
 
-## Composite layout: three panels
+## Composite layout: four panels
 
-A wide composite. **Panel A** spans the top (arm × substrate coverage). **Panel B** (disturbance taxonomy) sits bottom-left; **Panel C** (severity sweep, schematic) sits bottom-right. A left-to-right "increasing realism" spine runs across the substrate progression.
+A tall composite (figsize 8.4 × 9.0 in). **Panel A** spans the top (arm × stage coverage). The lower block is split: **Panel B** (disturbance taxonomy) upper-left, **Panel D** (severity-degradation inset) lower-left, and **Panel C** (primary-endpoint behavior, the visual centerpiece) occupying the full-height right column. Panel C is the largest plotted element; Panel D is a small secondary inset.
 
-### Panel A — Stage × arm coverage
+### Panel A: Arm coverage across stages of increasing anatomical realism
 
-Four rows (the inherited Aim 2 arm identities, unchanged). Two substrate columns in order of increasing realism. Each cell marks whether the arm runs on that substrate.
+Title: `Arm coverage across stages of increasing anatomical realism`. Four arm rows (inherited Aim 2 identities, unchanged). Two stage columns in order of increasing anatomical realism, marked by a top arrow labeled `increasing anatomical realism`.
 
-| Arm | Aim-3 role (maintenance/recovery-facing) | Programmable motion phantom | Exploratory healthy-volunteer feasibility |
+| Arm | Aim 3 role | Programmable motion phantom | Exploratory healthy-volunteer feasibility |
 |---|---|:---:|:---:|
 | **Open-loop scripted scanning** | Lower bound | runs | not run (phantom-only) |
-| **Force-only stabilization** *(no image feedback)* | Control-only isolation | runs | not run (phantom-only) |
+| **Force-only stabilization** *(no image feedback)* | Force regulation, no image | runs | not run (phantom-only) |
 | **Pose-only with image** *(no force regulation)* | Primary comparator / falsifier | runs | runs |
 | **Integrated closed-loop** | Test condition (full integration) | runs | runs |
 
-- **Coverage glyphs:** a filled marker = arm runs on that substrate; an open/hollow marker + "phantom-only" = arm does not carry to volunteers.
-- **Primary-contrast highlight (accent):** group the bottom two rows (*Pose-only with image* and *Integrated closed-loop*) as the pre-specified primary contrast, present on **both** substrates. Use the same accent + bracket device as Figure 1 so the two figures read as a set.
-- **Internals pointer:** a small note under the arm column, "Control-channel internals (perception input, pose, force): see Figure 1." Panel A does not redraw the toggles.
-- **Realism spine:** a left-to-right arrow above the two substrate columns labeled "increasing realism," reinforcing phantom → volunteers progression.
+- **Coverage glyphs:** filled marker = arm runs at that stage; open marker + "phantom-only" = arm does not carry to volunteers.
+- **Primary-contrast highlight:** the bottom two rows (*Pose-only with image* and *Integrated closed-loop*) are grouped by the accent shading and the `PRIMARY CONTRAST` bracket, present on **both** stages, matching Figure 1's device.
+- **Internals pointer:** `Control-channel internals: see Figure 1.` (Panel A does not redraw the toggles.)
+- **Role-label rename (T6):** the Force-only role is `Force regulation, no image` (formerly "Control-only isolation").
 
-### Panel B — Disturbance taxonomy (separate axis)
+### Panel B: Disturbance taxonomy
 
-Two visual tiers plus a roles strip.
+Title: `Disturbance taxonomy` (the prior "(a separate axis)" subtitle is removed, T10). Text-reduced per T13. Contents:
 
-- **Committed anchor (solid, accent):** **Respiratory motion** — produced by the programmable rig; defines the severity axis.
-- **Target additions (dashed outline, gray):** **Rib interference**, **Limited acoustic-window access**, **Coupling loss** — labeled "target additions: build-feasibility bracketed; reported as not built otherwise."
-- **Two disturbance roles (small strip beneath the taxonomy):**
-  1. **Fixed imposed profile →** maintenance duration + perturbation recovery time.
-  2. **Swept severity →** degradation with severity *(phantom-only)*.
-- **Volunteer note:** "In volunteers: natural breathing only — never programmed or swept severity."
+- **Orthogonality note (T10):** `Orthogonal to the arm x stage grid in (A): every run arm is exposed to the disturbance(s) below.`
+- **Committed anchor (solid, accent box):** `Respiratory motion`, the committed anchor and the only swept-severity variable.
+- **Target additions (dashed gray box):** `Rib interference`, `Limited acoustic-window access`, `Coupling loss`, labeled "build-feasibility bracketed; reported as not built otherwise."
+- **Compact roles line:** `Roles: fixed profile -> maintenance, recovery | swept severity -> degradation slope (phantom only).`
 
-### Panel C — Severity sweep (schematic, phantom-only)
+The expanded two-roles explanation and the volunteer natural-breathing detail live in the caption, not in the panel.
 
-A small schematic plot, explicitly illustrative, that visualizes the degradation-with-severity secondary endpoint.
+### Panel C: Primary endpoints: view maintenance, recovery, and force-safety (schematic)
 
-- **X-axis:** "Disturbance severity (low → high)" — **no numeric ticks.**
-- **Y-axis:** "Endpoint performance (maintenance / recovery)" — **no numeric ticks.**
-- **Two predicted curves:** *Integrated closed-loop* (shallower decline, accent) above *Pose-only with image* (steeper decline, gray). The vertical gap widens with severity.
-- **Label:** "Schematic — predicted trend, not data. Phantom-only (severity is not controllable in volunteers)."
+The visual **centerpiece** (largest plotted element). Two subpanels stacked, sharing the same time x-axis.
+
+- **Top subpanel, runtime adequacy signal s(t) vs time:**
+  - Y-axis: `Runtime adequacy signal s(t) (0 to 1, higher = better)`; X-axis: `Time`.
+  - Horizontal dashed `Runtime control threshold`.
+  - Two arms (solid blue Integrated, dashed gray Pose-only): both hold above threshold pre-perturbation at a **comparable** level; an `Imposed perturbation` (vertical event marker) drives both below threshold; both recover. Integrated holds longer above threshold (crosses down later) and crosses back up sooner than Pose-only.
+  - Annotated features: `Maintenance duration` (span above threshold pre-perturbation), `Imposed perturbation` (vertical marker), `Recovery time` (down-cross to up-cross span, shown for Pose-only).
+  - Directionality note: `Longer maintenance and shorter recovery are better.`
+  - Separation note: `Diagnostic adequacy confirmed separately by blinded expert rating (not shown).`
+- **Bottom subpanel, contact force (shared time axis):**
+  - Y-axis: `Contact force`. Horizontal dashed `Force cap / safety envelope`.
+  - Both arms remain within the envelope, with a small bump at the perturbation that stays under the cap.
+  - Annotation: `Force-safety (primary endpoint): peak force, contact-force variance, dwell within envelope. Identical cap across all arms.`
+- **Panel-wide notes:** `Primary contrast only (Integrated vs Pose-only); Open-loop and Force-only omitted here.` and `Predicted trend, not data.`
+
+### Panel D: Secondary (phantom only): respiratory-severity degradation
+
+A small secondary inset (demoted from the former co-equal Panel C severity sweep, T4).
+
+- Title: `Secondary (phantom only): respiratory-severity degradation`.
+- X-axis: `Respiratory severity (low to high)` (not the generic "Disturbance severity").
+- Y-axis: `Maintenance duration (higher = better)` (single, unambiguous endpoint, T5).
+- Two predicted curves (solid blue Integrated above dashed gray Pose-only) starting from the **same** point at low severity; the gap widens as severity rises.
+- Intentional-equal-start annotation (T12): `Arms predicted comparable at low severity; benefit of integration emerges as severity rises.`
+- Notes: `Primary contrast only (Integrated vs Pose-only); Open-loop and Force-only omitted here.` and `Predicted trend, not data.`
 
 ---
 
-## Footnotes
+## Caption (document layer; place in the proposal body, not rendered into the figure raster)
 
-**Footnote A — substrate coverage.** All four arms run on the programmable motion phantom; only the integrated closed-loop and pose-only-with-image arms carry to exploratory healthy-volunteer feasibility, where open-loop and force-only do not run. The two-arm volunteer subset carries the primary contrast onto real anatomy under supervision and an exploratory safety ceiling.
-
-**Footnote B — matched safety architecture.** An identical safety floor, force cap, and abort criteria hold across all arms on every substrate, so differences trace to the control law, not the safety architecture. The volunteer force-safety envelope is derived from phantom force data, not borrowed from other anatomies.
-
-**Footnote C — runtime signal vs. quality reference.** Perception-driven arms consume the Aim 1 runtime adequacy signal within its characterized operating range, re-confirmed at each substrate transition. That signal is the online control proxy; it does not score diagnostic quality. An external, blinded multi-rater view-adequacy reference, anchored to echocardiography-society criteria, adjudicates quality identically across substrates.
-
----
-
-## Caption
-
-**Figure 2. Staged-validation design for Aim 3: arm coverage, disturbance taxonomy, and severity sweep.** Aim 3 inherits the four Aim 2 arm identities unchanged (control-channel internals in Figure 1) and tests them under disturbance across substrates of increasing realism: a programmable motion phantom, then exploratory healthy-volunteer feasibility. All four arms run on the phantom; only the integrated closed-loop and pose-only-with-image arms carry to volunteers (Panel A), keeping the pre-specified primary contrast, integrated closed-loop versus pose-only-with-image, present on both substrates. The disturbance taxonomy is a separate axis (Panel B): respiratory motion is the committed anchor that sets the severity axis, while rib interference, limited acoustic-window access, and coupling loss are target additions that are build-feasibility-bracketed and reported as not built where the rig cannot reach them. Disturbance serves two roles: a fixed imposed profile for maintenance and recovery measurement, and a swept severity axis for the phantom-only degradation-with-severity secondary endpoint (Panel C, schematic), where the integrated closed-loop is predicted to degrade less than pose-only-with-image. In volunteers, disturbance is natural breathing only, never programmed or swept. An identical safety floor, force cap, and abort criteria hold across all arms on every substrate.
+> **Figure 2. Aim 3 staged validation: arms, disturbances, and predicted primary-endpoint behavior.**
+> **(A)** The four control arms (inherited from Aim 2; control-channel internals in Figure 1) and their Aim 3 roles, mapped against two validation stages of increasing anatomical realism. Filled markers indicate an arm runs at that stage; open markers indicate it is not run. All four arms run at the programmable-motion-phantom stage; only Pose-only with image and Integrated closed-loop carry forward to the exploratory healthy-volunteer stage, which uses natural breathing only. The phantom stage applies programmed and swept disturbances, so disturbance controllability decreases as anatomical realism increases. Primary contrast: Integrated closed-loop versus Pose-only with image (shaded).
+> **(B)** Disturbance taxonomy, orthogonal to the arm-by-stage grid in (A): every run arm is exposed to the disturbance(s) shown. Respiratory motion is the committed anchor and the only swept-severity variable. Rib interference, limited acoustic-window access, and coupling loss are contingent target additions (dashed box), included only if the rig can produce them and reported as not built otherwise. The disturbance serves two roles: as a fixed imposed profile for maintenance and recovery, and as a swept severity for the degradation slope (phantom only). Volunteer scanning uses natural breathing only, never programmed or swept.
+> **(C)** Predicted primary-endpoint behavior (schematic). The trace is the runtime adequacy signal s(t) that drives the controller; it shows view-maintenance duration above the runtime control threshold and recovery time after an imposed perturbation. Diagnostic adequacy is confirmed separately by a blinded expert rating, never by the runtime signal. The contact-force trace shows force held within an identical safety envelope across arms (peak force, contact-force variance, and dwell within the envelope are primary force-safety endpoints). Longer maintenance, shorter recovery, and within-envelope force are better. Primary contrast only.
+> **(D)** Secondary, phantom-only prediction (schematic): maintenance duration versus respiratory severity for the primary contrast. The arms are predicted to perform comparably at low severity and to diverge as severity rises.
+> Schematic panels (C, D) show predicted trends, not data.
+> **Role-label key:** Lower bound = no image, no force regulation; Force regulation, no image = force-only stabilization; Primary comparator / falsifier = image-driven pose, no force regulation; Test condition = full integration (image-driven pose and force).
+> **Abbreviations:** TTE, transthoracic echocardiography; PLAX, parasternal long-axis; PSAX, mid-papillary parasternal short-axis; A4C, apical four-chamber.
 
 ---
 
 ## Rendering notes
 
-- **Shared visual system:** reuse the shared `../_figstyle.py` in the figures/ root (print-safe grayscale + single accent). Match Figure 1's accent, primary-contrast bracket, and pill/marker language so the two figures are a set.
-- **No operational values** (re-stated because it is the highest-risk drift): qualitative axis labels only on Panel C; no numbers anywhere.
-- **No internal stage numbers** on the figure; reviewer-facing substrate names only.
-- **Em-dash discipline:** rendered label text uses colons / parentheses, not em dashes (project-wide rule).
-- **Citations:** caption kept citation-free; body prose carries the citations. The relevant handles are [M30], [M42] (comparator decoupling), [M45] (society-anchored quality reference), [M78], [M97] (phantom/rig), [M80] (volunteer feasibility), [M82] (force envelope).
-- **"Schematic" labeling on Panel C is load-bearing:** it prevents the predicted degradation curves from reading as results.
+- **Shared visual system:** reuse the shared `../_figstyle.py` palette (`configure()`, `blank_axes()`, INK/MID/HAIR/SHADE/ZEBRA/ACCENT/ACCENT_FILL/ACCENT_INK) for a print-safe grayscale + single-accent look. Figure-2-specific drawing is implemented locally in the script (the shared `_figstyle.py` is not modified). Match Figure 1's accent, primary-contrast bracket, and marker language so the two figures read as a set.
+- **PNG only:** the revised deliverable is `figure_2_aim_3_staged_validation.png` (SVG not required for Figure 2).
+- **No operational values** (highest-risk drift): qualitative axis labels only; no numbers anywhere.
+- **No internal stage numbers** on the figure; reviewer-facing stage names only.
+- **Em-dash discipline:** rendered label text uses colons / parentheses / semicolons, never em dashes.
+- **"Schematic" / "Predicted trend, not data." labeling on Panels C and D is load-bearing:** it prevents the predicted traces from reading as results.
+- **Precondition ratification (P4):** the Panel C trace is the runtime adequacy signal s(t) against a runtime control threshold; diagnostic adequacy is rated separately by blinded experts (the in-panel separation note states this). This avoids the circularity where the controller signal would grade its own diagnostic success.
+- **Citations:** caption kept citation-free; body prose carries the citations.
