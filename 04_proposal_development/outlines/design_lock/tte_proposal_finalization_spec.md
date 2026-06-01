@@ -192,7 +192,10 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** A volunteer-facing robotic ultrasound proposal cannot proceed without an explicit, defensible safety envelope.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Locked the Safety limits row in `design_lock/design_lock_table.md`: derivation rule, phantom-stage placeholder setpoint/cap/abort, and the volunteer cap as min(literature ceiling, phantom 95th-percentile force + margin), all marked engineering placeholders pending clinical and IRB sign-off.
+- Kept the prose rule-based; placeholder values held in the table only. The Aim 1, 2, and 3 force passages already carry the architecture (identical floor, cap, and abort across arms; volunteer envelope derived from phantom data; obstetric derivation anchor [M82]), so no working-draft edit was needed.
+- Deferred: prose mirroring of the numeric values; downstream items 31 (volunteer cohort), 34 (unsafe-start exclusion), and the Aim 3 force-safety endpoint inherit this envelope when reached.
 
 ### 14. Aim 2 stopping criteria
 
