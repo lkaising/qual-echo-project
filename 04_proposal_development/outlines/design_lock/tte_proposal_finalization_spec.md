@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), and Trial counts (item 7) rows locked; the Thresholds (items 4, 14) row is partially locked (item-4 control-relevance criteria; item-14 stopping values pending, Wave 3); remaining rows pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), Target views (item 8), and Trial counts (item 7) rows locked; the Thresholds (items 4, 14) row is partially locked (item-4 control-relevance criteria; item-14 stopping values pending, Wave 3); remaining rows pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -123,7 +123,10 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** Diagnostic quality cannot remain qualitative if it is the endpoint raters score; the named on-axis and foreshortening criteria are where rater agreement most often splits.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Locked the three-view subset (PLAX, mid-papillary PSAX, A4C; PLAX + A4C fallback) and the per-view diagnostic-quality landmark criteria in the Target views row of `design_lock/design_lock_table.md`; mid-papillary PSAX uses "circular (non-oblique) LV cavity" and "minimal off-axis obliquity" rather than the looser "minimal foreshortening" default.
+- Added the enumerated per-view landmarks to Aim 2 Design and methods at the blinded multi-rater rating clause, anchored to BSE [M45] and ASE [M102]; Cohen's κ reporting retained.
+- Scope held to the external diagnostic-quality reference; runtime signal (item 4), stopping threshold (item 14), attainment-success rule (item 15), and rater process/rubric format (item 25) left to those items.
 
 ### 9. Runtime signal versus diagnostic endpoint separation
 
