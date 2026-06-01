@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), Target views (item 8), Trial counts (item 7), Statistical margins (items 26, 27), Safety limits (item 13), and Thresholds (items 4, 14) rows locked; Volunteer scope (item 31) pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), Target views (item 8), Trial counts (item 7), Statistical margins (items 26, 27), Safety limits (item 13), Thresholds (items 4, 14), and Volunteer scope (item 31) rows locked; all 11 lock rows filled. Final table consolidation deferred to Wave 8 per the action plan.
 
 ### 2. Replace deferred language with committed values
 
@@ -394,7 +394,12 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Volunteer feasibility cannot remain vague if it stays in the proposal.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Locked the Volunteer scope (item 31) row in `design_lock/design_lock_table.md`: exploratory unpowered cohort of ~8 to 12, sex-balanced and habitus-spanning; standard healthy-adult inclusion and exclusion with the added requirement that participants can report discomfort and trigger the stop; PLAX and A4C core with opportunistic mid-papillary PSAX; integrated and pose-only arms only, open-loop and force-only phantom-only.
+- Changed Aim 3 Design and methods: expanded the volunteer clause with cohort size, inclusion and exclusion, sex and habitus commitment, view subset, supervision, and operator-approved narrowed start poses; absorbed the volunteer force-envelope sentence and stated that no robot-commanded imposed loss is applied to volunteers.
+- Changed Aim 3 Expected outcomes: bounded volunteer interpretation as descriptive direction-and-magnitude, with maintenance under natural breathing translatable and the imposed-loss recovery claim phantom-primary.
+- Inherited the item-13 volunteer force cap, hard abort, and comfort, participant-held, and operator-abort stops by reference, not duplicating the numeric envelope; item 13 left unchanged.
+- Constrains items 32, 33 (phantom-primary vs exploratory volunteer separation) and item 34 (volunteer start poses operator-approved and narrowed); those items left open.
 
 ### 32. Separation of phantom and volunteer claims
 
