@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), Target views (item 8), Trial counts (item 7), and Statistical margins (items 26, 27) rows locked; the Thresholds (items 4, 14) row is partially locked (item-4 control-relevance criteria; item-14 stopping values pending, Wave 3); remaining rows (Safety limits, Volunteer scope) pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), Target views (item 8), Trial counts (item 7), Statistical margins (items 26, 27), Safety limits (item 13), and Thresholds (items 4, 14) rows locked; Volunteer scope (item 31) pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -203,7 +203,10 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Stopping criteria directly determine attainment success, time-to-view, and fairness across arms.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Completed the Thresholds (items 4, 14) row of `design_lock/design_lock_table.md`: threshold s* as the Aim 1 curve-derived operating point (placeholder ~0.7), 2 s hold interval, 120 s search-window cap, safety-abort inherited from item 13.
+- Changed Aim 2 Design and methods: folded s*, the 2 s hold, and the 120 s cap into the two-thresholds and trial-end clauses; abort referenced to the item-13 floor.
+- Added that the threshold-and-hold attainment criterion is scored identically across all four arms on the logged signal.
 
 ### 15. Definition of attainment success
 
@@ -211,7 +214,10 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This separates controller success from expert-confirmed diagnostic success and prevents conflation of the two.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Decision: report controller attainment and blinded diagnostic-quality confirmation as two separate endpoints, not a combined success.
+- Added the explicit two-endpoint separation clause to Aim 2 Design and methods (at the runtime-signal-vs-panel separation sentence) and aligned the Aim 2 Specific Aims summary (threshold-and-hold defines controller attainment; expert criteria adjudicate diagnostic quality); Aim 2 Expected outcomes already reports the two contrasts separately.
+- No design-lock-table row (item 1 row set fixed).
 
 ### 16. Definition of maintenance duration
 
@@ -219,7 +225,9 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Maintenance duration is a primary Aim 3 endpoint and must be fully operationalized.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Changed Aim 3 Expected outcomes: maintenance timed from attainment onset on the runtime signal staying at or above s*; brief sub-threshold dips under ~0.5 s tolerated, a sustained drop ends the held state; right-censored at a fixed 60 s observation window; blinded panel confirms the maintained segment's quality.
+- Keyed to the runtime signal for duration with independent expert confirmation (item-9 separation preserved); aligned the Aim 3 Specific Aims summary to read maintenance above the runtime adequacy threshold with blinded diagnostic-quality confirmation.
 
 ### 17. Definition of recovery time
 
@@ -227,7 +235,9 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Recovery time cannot be interpreted without precise, unbiased boundaries.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Changed Aim 3 Expected outcomes: recovery clocked from imposed-loss onset to re-attainment (signal re-holding s* across the 2 s hold) within a ~20 to 30 s budget; non-recovered trials retained in the recovery-success fraction (no fixed-maximum-time imputation), recovery time summarized among recovered only.
+- Recovery start fixed at the externally imposed-loss event so it is identical across arms.
 
 ### 18. Respiratory motion as the unmistakable Aim 3 core
 
@@ -353,7 +363,9 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Explicit accounting forecloses hidden bias in success-rate and recovery analyses.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Added failed-trial accounting to Aim 2 Rigor (120 s cap timeout = attainment failure in denominator; threshold-met-but-rating-failed = attained but quality failure; force-safety aborts tabulated per arm) and Aim 3 Rigor (abort right-censors maintenance; non-recovered retained in the recovery-success fraction; ambiguous view status adjudicated under the rater workflow, conservatively a quality failure if unresolvable).
+- Ambiguous-status adjudication inherits item 25 (rater workflow, pending).
 
 ### 29. Definition of imposed loss
 
@@ -361,7 +373,9 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Recovery cannot be interpreted without a defined loss event.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Changed Aim 3 Design and methods: imposed-loss event for recovery is a programmed transient excursion of the committed single-axis motion stage, externally timed and calibrated to drop the runtime signal below s*; coupling disruption and rib-shadow occlusion retained as build-contingent secondary loss variants.
+- Reuses the committed respiratory rig (no new hardware) and stays distinct from the continuous respiratory disturbance used for maintenance.
 
 ### 30. Explicit denominator logic
 
@@ -369,7 +383,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This forecloses biased interpretation of maintenance and recovery.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Changed Aim 3 Expected outcomes: formalized per-arm denominators (maintenance conditioned on attainment and reported beside the attainment rate; recovery time among recovered only; recovery success as a fraction over all loss-subjected trials retaining non-recovered trials).
 
 ### 31. Volunteer cohort definition
 
