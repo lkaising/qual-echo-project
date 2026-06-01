@@ -342,7 +342,7 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 **Status.** Done, 2026-05-31.
 - Locked a 15-percentage-point diagnostic-quality non-inferiority margin, read from the lower bound of the 95% CI on the integrated-minus-pose-only quality-rate difference (preserved when the bound exceeds -0.15), as a CI-read guardrail rather than a separately powered non-inferiority test; Statistical margins row filled in `design_lock/design_lock_table.md`.
 - Changed Aim 2 Expected outcomes and Rigor to state the 15-point margin; kept the diagnostic-quality-preservation language bounded to the widened guardrail (margin caps tolerable loss, does not establish equivalence).
-- Inherits the item-7 posture (not reopened); downstream items 6 (decision rules) and 44 (0.78 consolidation) left open.
+- Inherits the item-7 posture (not reopened); downstream item 6 (decision rules) left open; item 44 (0.78 consolidation) completed 2026-05-31.
 
 ### 27. Minimum meaningful difference for attainment
 
@@ -355,7 +355,7 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 **Status.** Done, 2026-05-31.
 - Locked a +10-percentage-point minimum meaningful difference for attainment success, as a confidence-bound criterion on the integrated-minus-pose-only attainment difference (declared when the lower 95% CI bound exceeds +0.10); ~0.78 field baseline used as magnitude anchor only, ~0.88 explanatory, not a separate absolute endpoint; Statistical margins row filled in `design_lock/design_lock_table.md`.
 - Changed Aim 2 Expected outcomes, Rigor, and Potential problems to state the +10-point threshold and keep 0.78 and 0.88 distinct from item 7's illustrative 0.78-to-0.92 / 0.78-to-0.95 and ~0.90 power scenarios.
-- Downstream items 6 (decision rules) and 44 (0.78 consolidation) left open.
+- Downstream item 6 (decision rules) left open; item 44 (0.78 consolidation) completed 2026-05-31.
 
 ### 28. Failed-trial accounting
 
@@ -466,7 +466,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** This aligns the top-level claim with the aim structure.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Rewrote the central hypothesis so Prediction 1 maps to Aim 2 (improves attainment reliability and efficiency while preserving the diagnostic-quality rate relative to the strongest image-feedback comparator) and Prediction 2 maps to Aim 3 (improves maintenance duration, recovery time, and degradation under disturbance). Handled jointly with item 40.
 
 ### 40. Clarified "comparable to less-integrated baselines"
 
@@ -474,7 +475,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** The current wording risks conflating superiority with non-inferiority.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Replaced "diagnostic-quality acquisition rates comparable to less-integrated baselines" with separated clauses: superiority on attainment reliability and efficiency, non-inferiority on preserving the diagnostic-quality rate, both against the strongest image-feedback comparator. Revised wording carries no replacement, diagnosis, deployment, or outcome claim. Handled jointly with item 39.
 
 ---
 
@@ -494,7 +496,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** The Approach lead and its matching Specific Aims paragraph are the most redundant pair in the document; consolidating recovers space and removes a reviewer's sense of repetition.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Compressed each Approach aim opening (Aims 1, 2, 3) from a near-verbatim restatement to a one-sentence orientation pointing back to the Specific Aim and stating the local purpose; about 150 words recovered (228 to 78), with no citations, endpoints, or numeric anchors lost.
 
 ### 43. Reconcile Innovation against Background overlap
 
@@ -510,7 +513,8 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** A single anchored statement reads as one benchmark rather than four loosely repeated numbers, and keeping it tied to items 7 and 27 prevents drift between the analysis plan and the narrative.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Stated the ~0.78 A4C field baseline once with full context in Aim 2 Rationale (Echo-Robot, 6x6 cm randomized-start zone, [M30]); replaced the repeats in Expected outcomes and Potential problems with "the field-baseline anchor" back-references. Locked distinctions preserved: +10 pp minimum meaningful difference on integrated-minus-pose-only attainment, ~0.78 as magnitude anchor only, ~0.88 illustrative, separate 15 pp diagnostic-quality margin.
 
 ### 45. Add an Approach lead-in bridge
 
