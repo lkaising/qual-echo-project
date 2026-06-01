@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), and Trial counts (item 7) rows locked; remaining rows pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), and Trial counts (item 7) rows locked; the Thresholds (items 4, 14) row is partially locked (item-4 control-relevance criteria; item-14 stopping values pending, Wave 3); remaining rows pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -65,7 +65,10 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** The central premise is that image quality becomes a control-relevant signal, which is only meaningful if "control-relevant" is measurable.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Added the control-relevance acceptance criteria to Aim 1 Design and methods, framed as boundaries on the latency-stability operating envelope (not a single operating point) and anchored to the committed respiratory disturbance; latency, update-rate, stability, and graded-response thresholds stated inline per Defaults.
+- Secondary expert-agreement criterion adopts the existing Aim 1 Potential-problems kappa trigger at the [M99] precedent (~0.62-0.64), superseding the generic 0.60 default; no separate prose added.
+- Partially filled the Thresholds (items 4, 14) row of `design_lock/design_lock_table.md` with the item-4 criteria; item-14 stopping values pending, complete the row in Wave 3.
 
 ### 5. Controller logic description
 
