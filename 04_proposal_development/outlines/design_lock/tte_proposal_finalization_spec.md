@@ -396,7 +396,7 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Status.** Done, 2026-05-31.
 - Locked the Volunteer scope (item 31) row in `design_lock/design_lock_table.md`: exploratory unpowered cohort of ~8 to 12, sex-balanced and habitus-spanning; standard healthy-adult inclusion and exclusion with the added requirement that participants can report discomfort and trigger the stop; PLAX and A4C core with opportunistic mid-papillary PSAX; integrated and pose-only arms only, open-loop and force-only phantom-only.
-- Changed Aim 3 Design and methods: expanded the volunteer clause with cohort size, inclusion and exclusion, sex and habitus commitment, view subset, supervision, and operator-approved narrowed start poses; absorbed the volunteer force-envelope sentence and stated that no robot-commanded imposed loss is applied to volunteers.
+- Changed Aim 3 Design and methods: kept the volunteer clause compact, adding only cohort size (~8 to 12), supervision under the inherited safety envelope, and the no-robot-commanded-imposed-loss point; the detailed inclusion and exclusion, view subset, and narrowed start poses live in the lock-table row, not the narrative.
 - Changed Aim 3 Expected outcomes: bounded volunteer interpretation as descriptive direction-and-magnitude, with maintenance under natural breathing translatable and the imposed-loss recovery claim phantom-primary.
 - Inherited the item-13 volunteer force cap, hard abort, and comfort, participant-held, and operator-abort stops by reference, not duplicating the numeric envelope; item 13 left unchanged.
 - Constrains items 32, 33 (phantom-primary vs exploratory volunteer separation) and item 34 (volunteer start poses operator-approved and narrowed); those items left open.
