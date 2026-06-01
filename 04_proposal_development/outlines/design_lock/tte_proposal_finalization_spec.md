@@ -126,7 +126,12 @@ Each item carries a **Status** line that records finalization progress. It is a 
 
 **Rationale.** This prevents circularity: the controller's own signal must never grade its own success. The scope-compliance read keeps the heavily used runtime and diagnostic-quality vocabulary inside the project's stated guardrails.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Confirmed the separation in Aim 3 Design and methods (runtime signal does not score diagnostic quality; external blinded multi-rater reference does; control proxy never grades its own target) and implemented it in Aim 2 via the blinded multi-rater BSE panel.
+- Added a clause to Aim 1 Expected outcomes: in Aims 2 and 3 the runtime signal controls the robot while an independent blinded expert diagnostic-quality rating, not the signal, adjudicates view adequacy.
+- Added an explicit separation sentence to Aim 2 Design and methods: the runtime adequacy signal drives the controller and stopping logic but does not adjudicate diagnostic quality; the blinded multi-rater expert rating does.
+- Read Background final two paragraphs and Innovation closing sentence for scope compliance; bounded framing holds, no replacement, diagnosis, deployment, or outcome claim.
+- No design-lock-table row: item 1's row set is fixed and holds no cross-cutting principle.
 
 ### 10. Operational definition of the four comparator arms
 
