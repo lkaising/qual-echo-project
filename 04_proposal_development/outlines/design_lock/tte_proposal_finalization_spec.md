@@ -34,7 +34,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 **Rationale.** Every downstream item depends on these locks. Until they are fixed, the proposal reads as provisional.
 
 **Status.** In progress.
-- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), Target views (item 8), and Trial counts (item 7) rows locked; the Thresholds (items 4, 14) row is partially locked (item-4 control-relevance criteria; item-14 stopping values pending, Wave 3); remaining rows pending. Fill row-by-row as decisions lock; finalize last.
+- Added skeleton at `design_lock/design_lock_table.md` (11 lock rows, four-column interface). Model (item 3), Dataset (item 23), Controller (item 5), Robot platform (item 11), Phantom (item 12), Target views (item 8), Trial counts (item 7), and Statistical margins (items 26, 27) rows locked; the Thresholds (items 4, 14) row is partially locked (item-4 control-relevance criteria; item-14 stopping values pending, Wave 3); remaining rows (Safety limits, Volunteer scope) pending. Fill row-by-row as decisions lock; finalize last.
 
 ### 2. Replace deferred language with committed values
 
@@ -326,7 +326,10 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** A fixed margin forecloses post hoc reinterpretation of diagnostic-quality preservation.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Locked a 15-percentage-point diagnostic-quality non-inferiority margin, read from the lower bound of the 95% CI on the integrated-minus-pose-only quality-rate difference (preserved when the bound exceeds -0.15), as a CI-read guardrail rather than a separately powered non-inferiority test; Statistical margins row filled in `design_lock/design_lock_table.md`.
+- Changed Aim 2 Expected outcomes and Rigor to state the 15-point margin; kept the diagnostic-quality-preservation language bounded to the widened guardrail (margin caps tolerable loss, does not establish equivalence).
+- Inherits the item-7 posture (not reopened); downstream items 6 (decision rules) and 44 (0.78 consolidation) left open.
 
 ### 27. Minimum meaningful difference for attainment
 
@@ -336,7 +339,10 @@ Only the three middle columns vary across arms; safety floor, cap, and abort cri
 
 **Rationale.** Without this, Aim 2 success can be interpreted too flexibly.
 
-**Status.** Not started.
+**Status.** Done, 2026-05-31.
+- Locked a +10-percentage-point minimum meaningful difference for attainment success, as a confidence-bound criterion on the integrated-minus-pose-only attainment difference (declared when the lower 95% CI bound exceeds +0.10); ~0.78 field baseline used as magnitude anchor only, ~0.88 explanatory, not a separate absolute endpoint; Statistical margins row filled in `design_lock/design_lock_table.md`.
+- Changed Aim 2 Expected outcomes, Rigor, and Potential problems to state the +10-point threshold and keep 0.78 and 0.88 distinct from item 7's illustrative 0.78-to-0.92 / 0.78-to-0.95 and ~0.90 power scenarios.
+- Downstream items 6 (decision rules) and 44 (0.78 consolidation) left open.
 
 ### 28. Failed-trial accounting
 
