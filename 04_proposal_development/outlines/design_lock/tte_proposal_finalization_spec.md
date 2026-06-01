@@ -61,7 +61,7 @@ Each item carries a **Status** line that records finalization progress. It is a 
 - Latency: median sensor-to-formed-signal latency at or below 100 ms; 95th-percentile at or below 150 ms; effective update rate at or above 10 Hz. Stretch target of 30 to 50 ms only if within-cardiac-cycle tracking is later required.
 - Stability: within-window median absolute deviation at or below 0.05 on a 0-to-1 normalized adequacy score over a 2 s held-constant window.
 - Graded response: negative Spearman correlation of magnitude at or above 0.7 (p < 0.05) across at least four ordered coupling-degradation levels, or a significantly negative ordinal mixed-effects slope.
-- Secondary expert agreement: Cohen's kappa at or above 0.60 against expert view-adequacy; below this triggers the two-view (PLAX and A4C) narrowing.
+- Secondary expert agreement: Cohen's kappa at or above the [M99] precedent band (about 0.62 to 0.64) against expert view-adequacy; below this triggers the two-view (PLAX and A4C) narrowing.
 
 **Rationale.** The central premise is that image quality becomes a control-relevant signal, which is only meaningful if "control-relevant" is measurable.
 
