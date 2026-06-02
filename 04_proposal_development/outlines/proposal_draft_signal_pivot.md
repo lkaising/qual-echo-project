@@ -157,4 +157,4 @@ The volunteer stage is exploratory feasibility, not clinical validation [M80]: r
 
 [M102] Mitchell, C., Rahko, P. S., Blauwet, L. A., Canaday, B., Finstuen, J. A., Foster, M. C., Horton, K., Ogunyankin, K. O., Palma, R. A., & Velazquez, E. J. (2019). *Guidelines for performing a comprehensive transthoracic echocardiographic examination in adults: recommendations from the American Society of Echocardiography.* Journal of the American Society of Echocardiography, 32(1), 1-64. DOI: 10.1016/j.echo.2018.06.004
 
-[M103] Raina, D., Al-Zogbi, L., Teixeira, B., Singh, V., Kapoor, A., Fleiter, T., Bell, M. A. L., Pandian, V., & Krieger, A. (2026). *AURA-CVC: Autonomous Ultrasound-guided Robotic Assistance for Central Venous Catheterization.* arXiv preprint arXiv:2507.05979.
+[M103] Raina, D., Al-Zogbi, L., Teixeira, B., Singh, V., Kapoor, A., Fleiter, T., Bell, M. A. L., Pandian, V., & Krieger, A. (2026). *AURA-CVC: Autonomous Ultrasound-guided Robotic Assistance for Central Venous Catheterization.* International Journal of Computer Assisted Radiology and Surgery. DOI: 10.1007/s11548-026-03572-9
