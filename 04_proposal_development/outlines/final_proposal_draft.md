@@ -141,7 +141,7 @@ The volunteer stage is exploratory feasibility, not clinical validation [M80]: r
 
 [M84] Y. Shida, S. Kumagai, and H. Iwata, "Robotic navigation with deep reinforcement learning in transthoracic echocardiography," *International Journal of Computer Assisted Radiology and Surgery*, vol. 20, pp. 191–202, 2025, doi: 10.1007/s11548-024-03275-z.
 
-[M85] P. Arbeille, R. Provost, K. Zuj, D. Dimouro, and M. Georgescu, "Tele-operated echocardiography using a robotic arm and an internet connection," *Ultrasound in Medicine & Biology*, vol. 40, no. 10, pp. 2521–2529, 2014, doi: 10.1016/j.ultrasmedbio.2014.05.015.
+[M85] P. Arbeille, R. Provost, K. Zuj, D. Dimouro, and M. Georgescu, "Teles-operated echocardiography using a robotic arm and an Internet connection," *Ultrasound in Medicine & Biology*, vol. 40, no. 10, pp. 2521–2529, 2014, doi: 10.1016/j.ultrasmedbio.2014.05.015.
 
 [M97] S. An and S. Y. Ko, "Automatic Robotic Scanning System for Echocardiography: Patient Posture Identification and Respiratory Compensation Using Deep Learning," *Mechatronics*, vol. 117, Art. no. 103513, 2026, doi: 10.1016/j.mechatronics.2026.103513.
 
