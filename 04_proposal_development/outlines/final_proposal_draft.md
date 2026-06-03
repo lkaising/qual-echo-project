@@ -103,52 +103,52 @@ The volunteer stage is exploratory feasibility, not clinical validation [M80]: r
 
 ## References
 
-[M1] Lowry, M. T. H., & Gibson, P. H. (2022). *Echocardiography.* Medicine, 50(6), 357-362. DOI: 10.1016/j.mpmed.2022.03.008
+[M1] M. T. H. Lowry and P. H. Gibson, "Echocardiography," *Medicine*, vol. 50, no. 6, pp. 357–362, 2022, doi: 10.1016/j.mpmed.2022.03.008.
 
-[M5] American Society of Radiologic Technologists. (2025). *Radiologic Sciences Workplace and Staffing Survey 2025.* URL: <https://www.asrt.org/docs/default-source/research/staffing-surveys/2025-radiologic-sciences-workplace-and-staffing-survey.pdf>
+[M5] American Society of Radiologic Technologists, *Radiologic Sciences Workplace and Staffing Survey 2025*, 2025. [Online]. Available: https://www.asrt.org/docs/default-source/research/staffing-surveys/2025-radiologic-sciences-workplace-and-staffing-survey.pdf
 
-[M6] Won, D., Walker, J., Horowitz, R., Bharadwaj, S., Carlton, E., & Gabriel, H. (2024). *Sound the Alarm: The Sonographer Shortage Is Echoing Across Healthcare.* Journal of Ultrasound in Medicine, 43(7), 1289-1301. DOI: 10.1002/jum.16453
+[M6] D. Won, J. Walker, R. Horowitz, S. Bharadwaj, E. Carlton, and H. Gabriel, "Sound the Alarm: The Sonographer Shortage Is Echoing Across Healthcare," *Journal of Ultrasound in Medicine*, vol. 43, no. 7, pp. 1289–1301, 2024, doi: 10.1002/jum.16453.
 
-[M7] Walsh, R. J., Sommerich, C. M., Evans, K. D., & Roll, S. C. (2024). *Work Systems Factors Associated With Burnout in Sonographers Working in the United States and Canada.* Journal of Diagnostic Medical Sonography. DOI: 10.1177/87564793241254843
+[M7] R. J. Walsh, C. M. Sommerich, K. D. Evans, and S. C. Roll, "Work Systems Factors Associated With Burnout in Sonographers Working in the United States and Canada," *Journal of Diagnostic Medical Sonography*, 2024, doi: 10.1177/87564793241254843.
 
-[M17] Sabo, S., Pasdeloup, D., Pettersen, H. N., Smistad, E., Østvik, A., Olaisen, S. H., Stølen, S. B., Grenne, B. L., Holte, E., Lovstakken, L., & Dalen, H. (2023). *Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions.* European Heart Journal - Imaging Methods and Practice, 1(2), qyad040. DOI: 10.1093/ehjimp/qyad040
+[M17] S. Sabo et al., "Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions," *European Heart Journal - Imaging Methods and Practice*, vol. 1, no. 2, Art. no. qyad040, 2023, doi: 10.1093/ehjimp/qyad040.
 
-[M22] Narang, A., Bae, R., Hong, H., Thomas, Y., Surette, S., Cadieu, C., Chaudhry, A., Martin, R. P., McCarthy, P. M., Rubenson, D. S., Goldstein, S., Little, S. H., Lang, R. M., Weissman, N. J., & Thomas, J. D. (2021). *Utility of a Deep-Learning Algorithm to Guide Novices to Acquire Echocardiograms for Limited Diagnostic Use.* JAMA Cardiology, 6(6), 624-632. DOI: 10.1001/jamacardio.2021.0185
+[M22] A. Narang et al., "Utility of a Deep-Learning Algorithm to Guide Novices to Acquire Echocardiograms for Limited Diagnostic Use," *JAMA Cardiology*, vol. 6, no. 6, pp. 624–632, 2021, doi: 10.1001/jamacardio.2021.0185.
 
-[M27] Lin, X. X. et al. (2025). *Autonomous robotic ultrasound scanning system: a key to standardization and reproducibility.* Frontiers in Robotics and AI. DOI: 10.3389/frobt.2025.1527686
+[M27] X. X. Lin et al., "Autonomous robotic ultrasound scanning system: a key to standardization and reproducibility," *Frontiers in Robotics and AI*, 2025, doi: 10.3389/frobt.2025.1527686.
 
-[M30] Laurent, E., Soemantoro, R., Jenner, K., Kardos, A., Tang, G., & Zhao, Y. (2025). *Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics.* IEEE Transactions on Medical Robotics and Bionics, 7(3), 1307-1316. DOI: 10.1109/TMRB.2025.3590471
+[M30] E. Laurent, R. Soemantoro, K. Jenner, A. Kardos, G. Tang, and Y. Zhao, "Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics," *IEEE Transactions on Medical Robotics and Bionics*, vol. 7, no. 3, pp. 1307–1316, 2025, doi: 10.1109/TMRB.2025.3590471.
 
-[M40] Shida, Y., Kumagai, S., Tsumura, R., & Iwata, H. (2023). *Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography.* IEEE Robotics and Automation Letters, 8(8), 5228-5235. DOI: 10.1109/LRA.2023.3292568
+[M40] Y. Shida, S. Kumagai, R. Tsumura, and H. Iwata, "Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography," *IEEE Robotics and Automation Letters*, vol. 8, no. 8, pp. 5228–5235, 2023, doi: 10.1109/LRA.2023.3292568.
 
-[M42] Tang, X., Wang, H., Luo, J., Jiang, J., Nian, F., Qi, L., Sang, L., & Gan, Z. (2024). *Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging.* Frontiers in Robotics and AI, 11, Article 1383732. DOI: 10.3389/frobt.2024.1383732
+[M42] X. Tang et al., "Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging," *Frontiers in Robotics and AI*, vol. 11, Art. no. 1383732, 2024, doi: 10.3389/frobt.2024.1383732.
 
-[M45] Robinson, S., Rana, B., Oxborough, D., Steeds, R., Monaghan, M., Stout, M., Pearce, K., Harkness, A., Ring, L., Paton, M., Akhtar, W., Bedair, R., Bhattacharyya, S., Collins, K., Oxley, C., Sandoval, J., Schofield, R., Siva, A., Parker, K., Willis, J., & Augustine, D. X. (2020). *A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset.* Echo Research & Practice, 7(4), G59-G93. DOI: 10.1530/ERP-20-0026
+[M45] S. Robinson et al., "A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset," *Echo Research & Practice*, vol. 7, no. 4, pp. G59–G93, 2020, doi: 10.1530/ERP-20-0026.
 
-[M51] Akbari, M., Carriere, J., Meyer, T., Sloboda, R., Husain, S., Usmani, N., & Tavakoli, M. (2021). *Robotic Ultrasound Scanning With Real-Time Image-Based Force Adjustment: Quick Response for Enabling Physical Distancing During the COVID-19 Pandemic.* Frontiers in Robotics and AI, 8, Article 645424. DOI: 10.3389/frobt.2021.645424
+[M51] M. Akbari et al., "Robotic Ultrasound Scanning With Real-Time Image-Based Force Adjustment: Quick Response for Enabling Physical Distancing During the COVID-19 Pandemic," *Frontiers in Robotics and AI*, vol. 8, Art. no. 645424, 2021, doi: 10.3389/frobt.2021.645424.
 
-[M54] Su, K., Liu, J., Ren, X., Huo, Y., Du, G., Zhao, W., Wang, X., Liang, B., Li, D., & Liu, P. X. (2024). *A fully autonomous robotic ultrasound system for thyroid scanning.* Nature Communications, 15, Article 4004. DOI: 10.1038/s41467-024-48421-y
+[M54] K. Su et al., "A fully autonomous robotic ultrasound system for thyroid scanning," *Nature Communications*, vol. 15, Art. no. 4004, 2024, doi: 10.1038/s41467-024-48421-y.
 
-[M55] Li, X., Liao, L., Wu, K., Meng, A. T., Jiang, Y., Zhu, Y., Cui, C., Xu, X., Shi, B., & Fei, H. (2025). *An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction.* Quantitative Imaging in Medicine and Surgery, 15(1), 770-785. DOI: 10.21037/qims-24-512
+[M55] X. Li et al., "An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction," *Quantitative Imaging in Medicine and Surgery*, vol. 15, no. 1, pp. 770–785, 2025, doi: 10.21037/qims-24-512.
 
-[M56] Han, Y., Wen, P., Liu, Z., Yi, R., Chen, Y., & Cao, S. (2026). *From Recognition to Action: Integrating Deep Learning and Robotic Control in Transthoracic Echocardiography.* Ultrasound in Medicine & Biology. DOI: 10.1016/j.ultrasmedbio.2025.12.007
+[M56] Y. Han, P. Wen, Z. Liu, R. Yi, Y. Chen, and S. Cao, "From Recognition to Action: Integrating Deep Learning and Robotic Control in Transthoracic Echocardiography," *Ultrasound in Medicine & Biology*, 2026, doi: 10.1016/j.ultrasmedbio.2025.12.007.
 
-[M78] Bolwin, K., Czekalla, B., Frohwein, L. J., Büther, F., & Schäfers, K. P. (2018). *Anthropomorphic thorax phantom for cardio-respiratory motion simulation in tomographic imaging.* Physics in Medicine and Biology, 63(3), 035009. DOI: 10.1088/1361-6560/aaa201
+[M78] K. Bolwin, B. Czekalla, L. J. Frohwein, F. Büther, and K. P. Schäfers, "Anthropomorphic thorax phantom for cardio-respiratory motion simulation in tomographic imaging," *Physics in Medicine and Biology*, vol. 63, no. 3, Art. no. 035009, 2018, doi: 10.1088/1361-6560/aaa201.
 
-[M80] Solvin, H., Sajadi, S. M. R., Lippert, M., Massey, R., Holmstrøm, H., Elle, O. J., Mathiassen, K., & Brun, H. (2023). *Feasibility of teleoperated robotic echocardiography - A pilot study.* WFUMB Ultrasound Open, 1(2), 100018. DOI: 10.1016/j.wfumbo.2023.100018
+[M80] H. Solvin et al., "Feasibility of teleoperated robotic echocardiography - A pilot study," *WFUMB Ultrasound Open*, vol. 1, no. 2, Art. no. 100018, 2023, doi: 10.1016/j.wfumbo.2023.100018.
 
-[M82] Ulrich, C. M., & Struijk, L. N. S. A. (2021). *Probe contact forces during obstetric ultrasound scans: A design parameter for robot-assisted ultrasound.* International Journal of Industrial Ergonomics, 86, 103224. DOI: 10.1016/j.ergon.2021.103224
+[M82] C. M. Ulrich and L. N. S. A. Struijk, "Probe contact forces during obstetric ultrasound scans: A design parameter for robot-assisted ultrasound," *International Journal of Industrial Ergonomics*, vol. 86, Art. no. 103224, 2021, doi: 10.1016/j.ergon.2021.103224.
 
-[M84] Shida, Y., Kumagai, S., & Iwata, H. (2025). *Robotic navigation with deep reinforcement learning in transthoracic echocardiography.* International Journal of Computer Assisted Radiology and Surgery, 20, 191-202. DOI: 10.1007/s11548-024-03275-z
+[M84] Y. Shida, S. Kumagai, and H. Iwata, "Robotic navigation with deep reinforcement learning in transthoracic echocardiography," *International Journal of Computer Assisted Radiology and Surgery*, vol. 20, pp. 191–202, 2025, doi: 10.1007/s11548-024-03275-z.
 
-[M85] Arbeille, P., Poisson, G., Vieyres, P., Ayoub, J., Porcher, M., & Boulay, J.-L. (2014). *Tele-operated echocardiography using a robotic arm and an internet connection.* Ultrasonics. DOI: 10.1016/j.ultras.2014.10.015
+[M85] P. Arbeille, G. Poisson, P. Vieyres, J. Ayoub, M. Porcher, and J.-L. Boulay, "Tele-operated echocardiography using a robotic arm and an internet connection," *Ultrasonics*, 2014, doi: 10.1016/j.ultras.2014.10.015.
 
-[M97] An, S., & Ko, S. Y. (2026). *Automatic Robotic Scanning System for Echocardiography: Patient Posture Identification and Respiratory Compensation Using Deep Learning.* Mechatronics, 117, 103513. DOI: 10.1016/j.mechatronics.2026.103513
+[M97] S. An and S. Y. Ko, "Automatic Robotic Scanning System for Echocardiography: Patient Posture Identification and Respiratory Compensation Using Deep Learning," *Mechatronics*, vol. 117, Art. no. 103513, 2026, doi: 10.1016/j.mechatronics.2026.103513.
 
-[M98] Zakeri, E., Spilkin, A., Elmekki, H., Zanuttini, A., Xie, W.-F., Kadem, L., Bentahar, J., & Pibarot, P. (2026). *Deep Reinforcement Learning-Based Ultrasound Visual Servoing Scheme for Autonomous Robotic Echocardiography.* IEEE Transactions on Medical Robotics and Bionics, 8(1), 151-166. DOI: 10.1109/TMRB.2025.3646715
+[M98] E. Zakeri et al., "Deep Reinforcement Learning-Based Ultrasound Visual Servoing Scheme for Autonomous Robotic Echocardiography," *IEEE Transactions on Medical Robotics and Bionics*, vol. 8, no. 1, pp. 151–166, 2026, doi: 10.1109/TMRB.2025.3646715.
 
-[M99] Alquwaynim, K., Noga, M., Becher, H., Windram, J., Alharkan, W., Foster, B., & Punithakumar, K. (2026). *Robotic-Arm Assisted Multi-Apical View 3-D Fusion of Echocardiography for Enhanced Left Ventricular Assessment Using Wavelet.* Ultrasound in Medicine & Biology, 52(4), 947-953. DOI: 10.1016/j.ultrasmedbio.2026.01.006
+[M99] K. Alquwaynim et al., "Robotic-Arm Assisted Multi-Apical View 3-D Fusion of Echocardiography for Enhanced Left Ventricular Assessment Using Wavelet," *Ultrasound in Medicine & Biology*, vol. 52, no. 4, pp. 947–953, 2026, doi: 10.1016/j.ultrasmedbio.2026.01.006.
 
-[M102] Mitchell, C., Rahko, P. S., Blauwet, L. A., Canaday, B., Finstuen, J. A., Foster, M. C., Horton, K., Ogunyankin, K. O., Palma, R. A., & Velazquez, E. J. (2019). *Guidelines for performing a comprehensive transthoracic echocardiographic examination in adults: recommendations from the American Society of Echocardiography.* Journal of the American Society of Echocardiography, 32(1), 1-64. DOI: 10.1016/j.echo.2018.06.004
+[M102] C. Mitchell et al., "Guidelines for performing a comprehensive transthoracic echocardiographic examination in adults: recommendations from the American Society of Echocardiography," *Journal of the American Society of Echocardiography*, vol. 32, no. 1, pp. 1–64, 2019, doi: 10.1016/j.echo.2018.06.004.
 
-[M103] Raina, D., Al-Zogbi, L., Teixeira, B., Singh, V., Kapoor, A., Fleiter, T., Bell, M. A. L., Pandian, V., & Krieger, A. (2026). *AURA-CVC: Autonomous Ultrasound-guided Robotic Assistance for Central Venous Catheterization.* International Journal of Computer Assisted Radiology and Surgery. DOI: 10.1007/s11548-026-03572-9
+[M103] D. Raina et al., "AURA-CVC: Autonomous Ultrasound-guided Robotic Assistance for Central Venous Catheterization," *International Journal of Computer Assisted Radiology and Surgery*, 2026, doi: 10.1007/s11548-026-03572-9.
