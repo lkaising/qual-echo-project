@@ -107,48 +107,48 @@ The volunteer stage is exploratory feasibility, not clinical validation [22]: ro
 
 [2] American Society of Radiologic Technologists, *Radiologic Sciences Workplace and Staffing Survey 2025*, 2025. [Online]. Available: https://www.asrt.org/docs/default-source/research/staffing-surveys/2025-radiologic-sciences-workplace-and-staffing-survey.pdf
 
-[7] D. Won, J. Walker, R. Horowitz, S. Bharadwaj, E. Carlton, and H. Gabriel, "Sound the Alarm: The Sonographer Shortage Is Echoing Across Healthcare," *Journal of Ultrasound in Medicine*, vol. 43, no. 7, pp. 1289–1301, 2024, doi: 10.1002/jum.16453.
-
 [3] R. J. Walsh, K. D. Evans, C. M. Sommerich, and S. C. Roll, "Work Systems Factors Associated With Burnout in Sonographers Working in the United States and Canada," *Journal of Diagnostic Medical Sonography*, vol. 40, no. 6, pp. 529–540, 2024, doi: 10.1177/87564793241254843.
 
 [4] S. Sabo et al., "Real-time guidance by deep learning of experienced operators to improve the standardization of echocardiographic acquisitions," *European Heart Journal - Imaging Methods and Practice*, vol. 1, no. 2, Art. no. qyad040, 2023, doi: 10.1093/ehjimp/qyad040.
 
-[9] A. Narang et al., "Utility of a Deep-Learning Algorithm to Guide Novices to Acquire Echocardiograms for Limited Diagnostic Use," *JAMA Cardiology*, vol. 6, no. 6, pp. 624–632, 2021, doi: 10.1001/jamacardio.2021.0185.
-
-[23] X.-X. Lin et al., "Autonomous robotic ultrasound scanning system: a key to enhancing image analysis reproducibility and observer consistency in ultrasound imaging," *Frontiers in Robotics and AI*, vol. 12, Art. no. 1527686, 2025, doi: 10.3389/frobt.2025.1527686.
-
-[15] E. Laurent, R. Soemantoro, K. Jenner, A. Kardos, G. Tang, and Y. Zhao, "Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics," *IEEE Transactions on Medical Robotics and Bionics*, vol. 7, no. 3, pp. 1307–1316, 2025, doi: 10.1109/TMRB.2025.3590471.
-
-[11] Y. Shida, S. Kumagai, R. Tsumura, and H. Iwata, "Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography," *IEEE Robotics and Automation Letters*, vol. 8, no. 8, pp. 5228–5235, 2023, doi: 10.1109/LRA.2023.3292568.
-
-[14] X. Tang et al., "Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging," *Frontiers in Robotics and AI*, vol. 11, Art. no. 1383732, 2024, doi: 10.3389/frobt.2024.1383732.
-
-[21] S. Robinson et al., "A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset," *Echo Research & Practice*, vol. 7, no. 4, pp. G59–G93, 2020, doi: 10.1530/ERP-20-0026.
-
-[18] M. Akbari et al., "Robotic Ultrasound Scanning With Real-Time Image-Based Force Adjustment: Quick Response for Enabling Physical Distancing During the COVID-19 Pandemic," *Frontiers in Robotics and AI*, vol. 8, Art. no. 645424, 2021, doi: 10.3389/frobt.2021.645424.
-
-[10] K. Su et al., "A fully autonomous robotic ultrasound system for thyroid scanning," *Nature Communications*, vol. 15, Art. no. 4004, 2024, doi: 10.1038/s41467-024-48421-y.
-
-[13] X. Li et al., "An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction," *Quantitative Imaging in Medicine and Surgery*, vol. 15, no. 1, pp. 770–785, 2025, doi: 10.21037/qims-24-512.
-
 [5] Y. Han, P. Wen, Z. Liu, R. Yi, Y. Chen, and S. Cao, "From Recognition to Action: Integrating Deep Learning and Robotic Control in Transthoracic Echocardiography," *Ultrasound in Medicine & Biology*, vol. 52, no. 4, pp. 727–746, 2026, doi: 10.1016/j.ultrasmedbio.2025.12.007.
-
-[24] K. Bolwin, B. Czekalla, L. J. Frohwein, F. Büther, and K. P. Schäfers, "Anthropomorphic thorax phantom for cardio-respiratory motion simulation in tomographic imaging," *Physics in Medicine and Biology*, vol. 63, no. 3, Art. no. 035009, 2018, doi: 10.1088/1361-6560/aaa201.
-
-[22] H. Solvin et al., "Feasibility of teleoperated robotic echocardiography - A pilot study," *WFUMB Ultrasound Open*, vol. 1, no. 2, Art. no. 100018, 2023, doi: 10.1016/j.wfumbo.2023.100018.
-
-[17] C. M. Ulrich and L. N. S. A. Struijk, "Probe contact forces during obstetric ultrasound scans: A design parameter for robot-assisted ultrasound," *International Journal of Industrial Ergonomics*, vol. 86, Art. no. 103224, 2021, doi: 10.1016/j.ergon.2021.103224.
-
-[25] Y. Shida, S. Kumagai, and H. Iwata, "Robotic navigation with deep reinforcement learning in transthoracic echocardiography," *International Journal of Computer Assisted Radiology and Surgery*, vol. 20, pp. 191–202, 2025, doi: 10.1007/s11548-024-03275-z.
-
-[8] P. Arbeille, R. Provost, K. Zuj, D. Dimouro, and M. Georgescu, "Teles-operated echocardiography using a robotic arm and an Internet connection," *Ultrasound in Medicine & Biology*, vol. 40, no. 10, pp. 2521–2529, 2014, doi: 10.1016/j.ultrasmedbio.2014.05.015.
-
-[16] S. An and S. Y. Ko, "Automatic Robotic Scanning System for Echocardiography: Patient Posture Identification and Respiratory Compensation Using Deep Learning," *Mechatronics*, vol. 117, Art. no. 103513, 2026, doi: 10.1016/j.mechatronics.2026.103513.
-
-[12] E. Zakeri et al., "Deep Reinforcement Learning-Based Ultrasound Visual Servoing Scheme for Autonomous Robotic Echocardiography," *IEEE Transactions on Medical Robotics and Bionics*, vol. 8, no. 1, pp. 151–166, 2026, doi: 10.1109/TMRB.2025.3646715.
-
-[19] K. Alquwaynim et al., "Robotic-Arm Assisted Multi-Apical View 3-D Fusion of Echocardiography for Enhanced Left Ventricular Assessment Using Wavelet," *Ultrasound in Medicine & Biology*, vol. 52, no. 4, pp. 947–953, 2026, doi: 10.1016/j.ultrasmedbio.2026.01.006.
 
 [6] C. Mitchell et al., "Guidelines for performing a comprehensive transthoracic echocardiographic examination in adults: recommendations from the American Society of Echocardiography," *Journal of the American Society of Echocardiography*, vol. 32, no. 1, pp. 1–64, 2019, doi: 10.1016/j.echo.2018.06.004.
 
+[7] D. Won, J. Walker, R. Horowitz, S. Bharadwaj, E. Carlton, and H. Gabriel, "Sound the Alarm: The Sonographer Shortage Is Echoing Across Healthcare," *Journal of Ultrasound in Medicine*, vol. 43, no. 7, pp. 1289–1301, 2024, doi: 10.1002/jum.16453.
+
+[8] P. Arbeille, R. Provost, K. Zuj, D. Dimouro, and M. Georgescu, "Teles-operated echocardiography using a robotic arm and an Internet connection," *Ultrasound in Medicine & Biology*, vol. 40, no. 10, pp. 2521–2529, 2014, doi: 10.1016/j.ultrasmedbio.2014.05.015.
+
+[9] A. Narang et al., "Utility of a Deep-Learning Algorithm to Guide Novices to Acquire Echocardiograms for Limited Diagnostic Use," *JAMA Cardiology*, vol. 6, no. 6, pp. 624–632, 2021, doi: 10.1001/jamacardio.2021.0185.
+
+[10] K. Su et al., "A fully autonomous robotic ultrasound system for thyroid scanning," *Nature Communications*, vol. 15, Art. no. 4004, 2024, doi: 10.1038/s41467-024-48421-y.
+
+[11] Y. Shida, S. Kumagai, R. Tsumura, and H. Iwata, "Automated Image Acquisition of Parasternal Long-Axis View With Robotic Echocardiography," *IEEE Robotics and Automation Letters*, vol. 8, no. 8, pp. 5228–5235, 2023, doi: 10.1109/LRA.2023.3292568.
+
+[12] E. Zakeri et al., "Deep Reinforcement Learning-Based Ultrasound Visual Servoing Scheme for Autonomous Robotic Echocardiography," *IEEE Transactions on Medical Robotics and Bionics*, vol. 8, no. 1, pp. 151–166, 2026, doi: 10.1109/TMRB.2025.3646715.
+
+[13] X. Li et al., "An automatic and real-time echocardiography quality scoring system based on deep learning to improve reproducible assessment of left ventricular ejection fraction," *Quantitative Imaging in Medicine and Surgery*, vol. 15, no. 1, pp. 770–785, 2025, doi: 10.21037/qims-24-512.
+
+[14] X. Tang et al., "Autonomous ultrasound scanning robotic system based on human posture recognition and image servo control: an application for cardiac imaging," *Frontiers in Robotics and AI*, vol. 11, Art. no. 1383732, 2024, doi: 10.3389/frobt.2024.1383732.
+
+[15] E. Laurent, R. Soemantoro, K. Jenner, A. Kardos, G. Tang, and Y. Zhao, "Echo-Robot: Semi-Autonomous Cardiac Ultrasound Image Acquisition Using AI and Robotics," *IEEE Transactions on Medical Robotics and Bionics*, vol. 7, no. 3, pp. 1307–1316, 2025, doi: 10.1109/TMRB.2025.3590471.
+
+[16] S. An and S. Y. Ko, "Automatic Robotic Scanning System for Echocardiography: Patient Posture Identification and Respiratory Compensation Using Deep Learning," *Mechatronics*, vol. 117, Art. no. 103513, 2026, doi: 10.1016/j.mechatronics.2026.103513.
+
+[17] C. M. Ulrich and L. N. S. A. Struijk, "Probe contact forces during obstetric ultrasound scans: A design parameter for robot-assisted ultrasound," *International Journal of Industrial Ergonomics*, vol. 86, Art. no. 103224, 2021, doi: 10.1016/j.ergon.2021.103224.
+
+[18] M. Akbari et al., "Robotic Ultrasound Scanning With Real-Time Image-Based Force Adjustment: Quick Response for Enabling Physical Distancing During the COVID-19 Pandemic," *Frontiers in Robotics and AI*, vol. 8, Art. no. 645424, 2021, doi: 10.3389/frobt.2021.645424.
+
+[19] K. Alquwaynim et al., "Robotic-Arm Assisted Multi-Apical View 3-D Fusion of Echocardiography for Enhanced Left Ventricular Assessment Using Wavelet," *Ultrasound in Medicine & Biology*, vol. 52, no. 4, pp. 947–953, 2026, doi: 10.1016/j.ultrasmedbio.2026.01.006.
+
 [20] D. Raina et al., "AURA-CVC: Autonomous Ultrasound-guided Robotic Assistance for Central Venous Catheterization," *International Journal of Computer Assisted Radiology and Surgery*, 2026, doi: 10.1007/s11548-026-03572-9.
+
+[21] S. Robinson et al., "A practical guideline for performing a comprehensive transthoracic echocardiogram in adults: the British Society of Echocardiography minimum dataset," *Echo Research & Practice*, vol. 7, no. 4, pp. G59–G93, 2020, doi: 10.1530/ERP-20-0026.
+
+[22] H. Solvin et al., "Feasibility of teleoperated robotic echocardiography - A pilot study," *WFUMB Ultrasound Open*, vol. 1, no. 2, Art. no. 100018, 2023, doi: 10.1016/j.wfumbo.2023.100018.
+
+[23] X.-X. Lin et al., "Autonomous robotic ultrasound scanning system: a key to enhancing image analysis reproducibility and observer consistency in ultrasound imaging," *Frontiers in Robotics and AI*, vol. 12, Art. no. 1527686, 2025, doi: 10.3389/frobt.2025.1527686.
+
+[24] K. Bolwin, B. Czekalla, L. J. Frohwein, F. Büther, and K. P. Schäfers, "Anthropomorphic thorax phantom for cardio-respiratory motion simulation in tomographic imaging," *Physics in Medicine and Biology*, vol. 63, no. 3, Art. no. 035009, 2018, doi: 10.1088/1361-6560/aaa201.
+
+[25] Y. Shida, S. Kumagai, and H. Iwata, "Robotic navigation with deep reinforcement learning in transthoracic echocardiography," *International Journal of Computer Assisted Radiology and Surgery*, vol. 20, pp. 191–202, 2025, doi: 10.1007/s11548-024-03275-z.
