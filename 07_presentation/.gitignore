@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+
+# Generated outputs
+dist/output.pptx
+dist/output.pdf
+qa/slide-*.jpg
+
+# Temporary files
+*.tmp
+*.log

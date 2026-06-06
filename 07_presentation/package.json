@@ -1,0 +1,23 @@
+{
+  "name": "presentation",
+  "version": "1.0.0",
+  "description": "Programmatic PowerPoint deck generator with a PPTX to PDF to JPEG QA loop",
+  "main": "slides.js",
+  "scripts": {
+    "build": "node slides.js",
+    "pdf": "soffice --headless --convert-to pdf --outdir dist dist/output.pptx",
+    "raster": "rm -f qa/slide-*.jpg && pdftoppm -jpeg -r 150 dist/output.pdf qa/slide",
+    "qa": "npm run build && npm run pdf && npm run raster",
+    "clean": "rm -f dist/output.pptx dist/output.pdf qa/slide-*.jpg"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "lucide-static": "^1.14.0",
+    "mini-svg-data-uri": "^1.4.4",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.34.5"
+  }
+}
