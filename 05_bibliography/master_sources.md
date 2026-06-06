@@ -2,8 +2,8 @@
 
 Single source of truth for every unique citation used anywhere in this qualifying-exam project.
 
-**Current corpus:** 102 unique works. 184 local citation slots span the nine literature files under `03_literature/`; three works are not part of any literature file — two standards added as claim-bank derivation references ([M100], [M101]) and the ASE comprehensive-exam guideline cited on the Specific Aims page ([M102]).
-**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M102]` support proposal drafting.
+**Current corpus:** 103 unique works. 184 local citation slots span the nine literature files under `03_literature/`; four works are not part of any literature file — two standards added as claim-bank derivation references ([M100], [M101]), the ASE comprehensive-exam guideline cited on the Specific Aims page ([M102]), and the AURA-CVC autonomous vascular-access comparator cited in the final proposal draft ([M103]).
+**Stable handles:** citekeys support search/prose/tooling; master numbers `[M1]` through `[M103]` support proposal drafting.
 
 Active unresolved tasks should live in `citation_todo.md`.
 
@@ -129,6 +129,7 @@ Tier is assigned per provenance entry, not globally.
 - [M32] `ouyang2020videobased` — Video-based AI for beat-to-beat cardiac function (Nature)
 - [M13] `picard2011ase` — ASE recommendations for quality echo lab operations
 - [M49] `qin2026review` — Review of techniques for autonomous robotic US acquisitions
+- [M103] `raina2026aura` — AURA-CVC autonomous robotic central venous catheterization
 - [M45] `robinson2020practical` — BSE comprehensive TTE minimum dataset guideline
 - [M14] `rouse2018pediatric` — Pediatric tele-echocardiography trans-Pacific transport
 - [M17] `sabo2023guidance` — Real-time DL guidance for experienced echo operators
@@ -1202,6 +1203,22 @@ Alquwaynim, K., Noga, M., Becher, H., Windram, J., Alharkan, W., Foster, B., & P
 - F8 [7] — tier: primary
 
 **Notes:** Robotic-arm assisted multi-apical view 3-D fusion echocardiography for enhanced LV assessment.
+
+---
+
+#### `raina2026aura` — [M103]
+
+**Citation:**
+Raina, D., Al-Zogbi, L., Teixeira, B., Singh, V., Kapoor, A., Fleiter, T., Bell, M. A. L., Pandian, V., & Krieger, A. (2026). *AURA-CVC: Autonomous Ultrasound-guided Robotic Assistance for Central Venous Catheterization.* International Journal of Computer Assisted Radiology and Surgery.
+
+**Identifiers:** DOI: 10.1007/s11548-026-03572-9
+
+**Type:** peer-reviewed-primary
+
+**Cited in:**
+- Not in an F-file. Cited in `04_proposal_development/outlines/final_proposal_draft.md` (Aim 2, [M103]) — tier: supporting.
+
+**Notes:** Autonomous ultrasound-guided robotic vascular-access (central venous catheterization) system; cited as the precedent for generalizing the in-basin approach to an unknown patient surface, named as future work rather than built here.
 
 ---
 
