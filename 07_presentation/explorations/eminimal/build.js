@@ -31,11 +31,10 @@ async function main() {
   pptx.layout = "LAYOUT_WIDE";
   pptx.title = THEME.name;
   const h = helpers(pptx);
-  const ctx = { backdrop, figure };
 
-  for (const render of RENDERERS) {
+  for (let i = 0; i < RENDERERS.length; i++) {
     const slide = pptx.addSlide();
-    await render(h, slide, THEME, ctx);
+    await RENDERERS[i](h, slide, THEME, { backdrop, figure, idx: i + 1, total: RENDERERS.length });
   }
 
   const pptxPath = path.join(OUT, `${BASE}.pptx`);
