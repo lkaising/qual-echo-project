@@ -1,13 +1,17 @@
 // ---------------------------------------------------------------------------
 // Template registry — the layout-archetype demonstration deck.
 //
-// One slide per ctx.layouts archetype, rendered through the EXACT production
-// pipeline (build.js runBuild + the locked E-Minimal deck/theme/helpers),
-// differing only in this registry and the output target (dist/template.pptx,
-// qa/template-*.jpg). Build it with: npm run qa:template.
+// One slide per layout archetype. Each is a self-contained module under
+// slides/template/ that owns its own content and layout; there is no shared
+// layout library, so the modules compose the helpers directly.
 //
-// This is the living QA surface for the layout library, not production deck
-// content — real slide modules live in slides/ and are registered in registry.js.
+// The deck renders through the exact production pipeline (build.js runBuild
+// plus the locked E-Minimal deck/theme/helpers), differing only in this
+// registry and the output target (dist/template.pptx, qa/template-*.jpg).
+// Build it with: npm run qa:template.
+//
+// These slides are copy-paste starting points for real slides, not production
+// content. Real slide modules live in slides/ and are registered in registry.js.
 // ---------------------------------------------------------------------------
 
 module.exports = [
