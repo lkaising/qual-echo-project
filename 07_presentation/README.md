@@ -2,16 +2,25 @@
 
 A reusable environment for generating a PowerPoint deck programmatically with
 [`pptxgenjs`](https://gitbrent.github.io/PptxGenJS/), plus a PPTX → PDF → JPEG
-loop for visually inspecting the result.
+loop for visually inspecting the result. Built to stay clean as the deck grows:
+one file per slide, a registry that owns ordering, and a fast single-slide
+preview loop.
 
 ## Folder structure
 
-- `slides.js` — the deck implementation (edit this).
-- `source/` — project-specific source materials (your content, notes, text).
-- `assets/` — images, figures, logos, icons, screenshots, fonts.
-- `dist/` — generated `output.pptx` and `output.pdf` (gitignored).
-- `qa/` — rasterized `slide-*.jpg` images for visual inspection (gitignored).
-- `PROJECT_BRIEF.md` — purpose, audience, slide count, content, design notes.
+```
+slides.js          Build orchestrator (assembles the deck from the registry).
+registry.js        Source of truth for which slides exist and in what order.
+src/
+  theme.js         Palette, fonts, slide dimensions (placeholder values for now).
+  deck.js          Creates/configures the shared pptx instance.
+  helpers/         Reusable drawing helpers (addTitle, addFooter, addLine, icons).
+slides/            One file per slide. Tiny modules; the heavy lifting is shared.
+assets/            Images, figures, logos, icons, fonts.
+dist/              Generated .pptx / .pdf (gitignored).
+qa/                Rasterized slide JPEGs for visual inspection (gitignored).
+PROJECT_BRIEF.md   Purpose, audience, slide count, content, design notes.
+```
 
 ## Setup
 
@@ -21,39 +30,59 @@ Install dependencies once:
 npm install
 ```
 
-This environment relies on two command-line tools for the QA loop:
+The QA loop relies on two command-line tools:
 
 - `soffice` — LibreOffice CLI, converts `.pptx` → `.pdf`.
 - `pdftoppm` — Poppler tool, rasterizes PDF pages into JPEGs.
 
 ## Commands
 
-| Command          | What it does                                         |
-| ---------------- | ---------------------------------------------------- |
-| `npm run build`  | Run `slides.js` → `dist/output.pptx`                 |
-| `npm run pdf`    | Convert `dist/output.pptx` → `dist/output.pdf`       |
-| `npm run raster` | Rasterize `dist/output.pdf` → `qa/slide-*.jpg`       |
-| `npm run qa`     | Full loop: build + pdf + raster                      |
-| `npm run clean`  | Delete generated `dist/` and `qa/` outputs           |
+| Command                      | What it does                                              |
+| ---------------------------- | -------------------------------------------------------- |
+| `npm run qa`                 | Full deck: build + pdf + raster → `qa/slide-*.jpg`        |
+| `npm run qa:one -- <id>`     | One slide: build + pdf + raster → `qa/preview-*.jpg`      |
+| `npm run build`              | Full deck → `dist/output.pptx`                            |
+| `npm run pdf` / `raster`     | Convert / rasterize the full deck                         |
+| `npm run clean`              | Delete generated `dist/` and `qa/` outputs               |
 
-## Workflow
+`qa:one` is the fast iteration loop — it renders a single slide to
+`dist/preview.pptx` (so it never clobbers the full-deck outputs) and rasters it
+to `qa/preview-*.jpg`. Target a slide by its `id`, or by position:
 
-1. Fill in `PROJECT_BRIEF.md` (purpose, audience, slide count, content, design).
-2. Add source material to `source/` and visual assets to `assets/`.
-3. Implement the deck in `slides.js` using `pptxgenjs`.
-4. Run `npm run qa`.
-5. Inspect every `qa/slide-*.jpg` for overflow, clipped text, weak contrast,
-   crowding, inconsistent margins, and broken/missing assets.
-6. Revise and rerun the QA loop until the deck is visually clean.
+```bash
+npm run qa:one -- placeholder   # by id
+npm run qa:one -- 1             # by position
+```
 
-The deck is not finished until the rasterized JPEGs have been inspected.
+## Adding a slide
 
-## Implementation notes
+1. Create `slides/<nn>-<name>.js` exporting a slide module:
 
-- `slides.js` ships with a neutral theme (`PALETTE`, `FONTS`, `SLIDE`) and
-  reusable helpers (`addTitle`, `addFooter`, `addLine`, `rasterizeIcon`).
-  Replace the placeholder slide in `main()` with your own content.
-- When a design decision repeats across slides, encode it as a helper function
-  or theme constant rather than duplicating raw positioning.
-- `rasterizeIcon` recolors and rasterizes [`lucide-static`](https://lucide.dev/)
-  SVG icons through `sharp`, since pptxgenjs embeds PNGs more reliably than SVGs.
+   ```js
+   module.exports = {
+     id: "intro",                 // stable; targeted by --only
+     notes: "",                   // speaker notes (optional)
+     render(slide, ctx) {         // ctx = { pptx, theme, h }
+       const { theme, h } = ctx;
+       slide.background = { color: theme.PALETTE.bg };
+       h.addTitle(slide, "Intro", "Subtitle");
+       h.addFooter(slide, "Presentation");
+     },
+   };
+   ```
+
+2. Register it in `registry.js` in the position you want. Ordering lives in the
+   registry, not in filenames — reorder by moving lines, not renaming files.
+3. `npm run qa:one -- intro` to preview just that slide; `npm run qa` for the
+   full deck.
+
+## Notes
+
+- A broken slide renders a visible red error card (and logs its id) instead of
+  failing the whole build, so the rest of the deck still previews.
+- `src/theme.js` holds placeholder values; palette/fonts/type scale are a
+  later, project-specific decision. No infra depends on the specific values.
+- When a design decision repeats across slides, encode it as a helper or theme
+  constant rather than duplicating raw positioning.
+- The deck is not finished until the rasterized JPEGs have been inspected for
+  overflow, clipped text, weak contrast, crowding, and missing assets.

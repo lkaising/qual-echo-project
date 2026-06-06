@@ -1,0 +1,17 @@
+// ---------------------------------------------------------------------------
+// Slide registry — THE source of truth for which slides exist and in what order.
+//
+// Order is defined here, not by filenames. To reorder, move lines in this
+// array; to add a slide, create slides/<nn>-<name>.js and require it here; to
+// remove one, delete its line. Numeric filename prefixes are just readable
+// hints — this list is what the build follows.
+//
+// (Sections/grouping are intentionally not introduced yet — that's a
+// project-specific decision for a later pass. A slide module may carry an
+// optional `section` field when that time comes; the build already tolerates
+// its absence.)
+// ---------------------------------------------------------------------------
+
+module.exports = [
+  require("./slides/00-placeholder"),
+];

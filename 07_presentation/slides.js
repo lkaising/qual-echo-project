@@ -1,134 +1,123 @@
-const fs = require("fs/promises");
-const path = require("path");
-const pptxgen = require("pptxgenjs");
-const sharp = require("sharp");
-
 // ---------------------------------------------------------------------------
-// Theme constants
-// Neutral placeholder palette. Replace with your own deck's colors.
-// ---------------------------------------------------------------------------
-const PALETTE = {
-  bg:       "FFFFFF", // slide background
-  ink:      "1A1A1A", // primary text
-  mutedInk: "5A5A5A", // secondary text
-  hairline: "D8D8D8", // thin dividers / borders
-  accent:   "2D6CDF", // single accent color
-};
-
-const FONTS = { header: "Georgia", body: "Calibri" };
-
-// 16:9 widescreen, in inches.
-const SLIDE = { W: 13.333, H: 7.5, marginX: 0.7, marginY: 0.6 };
-
-const DECK_TITLE = "Presentation";
-
-const pptx = new pptxgen();
-pptx.layout = "LAYOUT_WIDE";
-pptx.title = DECK_TITLE;
-pptx.theme = { headFontFace: FONTS.header, bodyFontFace: FONTS.body, lang: "en-US" };
-
-// ---------------------------------------------------------------------------
-// Reusable helpers
+// Build orchestrator
+//
+// Assembles the deck from registry.js. Each slide is rendered in isolation so
+// one broken slide can't take down the whole build. Supports building a single
+// slide for fast iteration.
+//
+//   node slides.js                 build the full deck -> dist/output.pptx
+//   node slides.js --only <id>     build just one slide -> dist/preview.pptx
+//   node slides.js --qa [--only X] build, then convert to PDF + JPEG
+//
+// Prefer the npm scripts: `npm run qa` (full) and `npm run qa:one -- <id>`.
 // ---------------------------------------------------------------------------
 
-// Draw a straight line between two points. pptxgenjs positions lines by a
-// bounding box plus flip flags, so this wraps that math into (x1,y1)->(x2,y2).
-function addLine(slide, x1, y1, x2, y2, opts = {}) {
-  const x = Math.min(x1, x2);
-  const y = Math.min(y1, y2);
-  const w = Math.max(Math.abs(x2 - x1), 0.001);
-  const h = Math.max(Math.abs(y2 - y1), 0.001);
-  slide.addShape(pptx.ShapeType.line, {
-    x, y, w, h,
-    flipH: x2 < x1,
-    flipV: y2 < y1,
-    line: {
-      color: opts.color || PALETTE.hairline,
-      width: opts.width || 0.75,
-      transparency: opts.transparency != null ? opts.transparency : 0,
-    },
-  });
-}
+const fs = require("fs");
+const { execFileSync } = require("child_process");
 
-// Recolor a lucide-static SVG icon and rasterize it to a PNG data URI.
-// pptxgenjs embeds raster images reliably; SVG support is patchier, so we
-// pre-render through sharp. Returns a data: URI usable in slide.addImage.
-async function rasterizeIcon(name, colorHex = PALETTE.accent, sizePx = 256) {
-  const svgPath = path.join(__dirname, "node_modules", "lucide-static", "icons", `${name}.svg`);
-  const raw = await fs.readFile(svgPath, "utf8");
-  const colored = raw.replace(/stroke="currentColor"/g, `stroke="#${colorHex}"`);
-  const png = await sharp(Buffer.from(colored), { density: 384 })
-    .resize(sizePx, sizePx)
-    .png()
-    .toBuffer();
-  return `data:image/png;base64,${png.toString("base64")}`;
-}
+const { createDeck } = require("./src/deck");
+const { makeHelpers } = require("./src/helpers");
+const theme = require("./src/theme");
+const registry = require("./registry");
 
-function addTitle(slide, text, subtitle) {
-  slide.addText(text, {
-    x: SLIDE.marginX,
-    y: SLIDE.marginY,
-    w: SLIDE.W - 2 * SLIDE.marginX,
-    h: 0.9,
-    fontFace: FONTS.header,
-    fontSize: 32,
-    bold: true,
-    color: PALETTE.ink,
-    margin: 0,
-  });
-  if (subtitle) {
-    slide.addText(subtitle, {
-      x: SLIDE.marginX,
-      y: SLIDE.marginY + 0.95,
-      w: SLIDE.W - 2 * SLIDE.marginX,
-      h: 0.5,
-      fontFace: FONTS.header,
-      fontSize: 16,
-      italic: true,
-      color: PALETTE.mutedInk,
-      margin: 0,
-      valign: "top",
-    });
+function parseArgs(argv) {
+  const args = { only: null, qa: false };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--only") args.only = argv[++i];
+    else if (argv[i] === "--qa") args.qa = true;
   }
+  return args;
 }
 
-function addFooter(slide, text) {
-  if (!text) return;
-  slide.addText(text, {
-    x: SLIDE.marginX,
-    y: SLIDE.H - 0.42,
-    w: SLIDE.W - 2 * SLIDE.marginX,
-    h: 0.22,
-    fontFace: FONTS.body,
-    fontSize: 9,
-    color: PALETTE.mutedInk,
-    margin: 0,
+// Match a slide by its id, its 1-based position, or its zero-padded position.
+function selectSlides(slides, only) {
+  if (!only) return slides;
+  return slides.filter((mod, i) => {
+    const pos = i + 1;
+    return (
+      mod.id === only ||
+      String(pos) === only ||
+      String(pos).padStart(2, "0") === only
+    );
   });
 }
 
-// ---------------------------------------------------------------------------
-// Deck
-// Replace the placeholder slide below with your own content.
-// ---------------------------------------------------------------------------
-async function main() {
-  const slide = pptx.addSlide();
-  slide.background = { color: PALETTE.bg };
-
-  addTitle(slide, "Title slide", "Replace this with your deck. Build with: npm run qa");
-
-  // Accent rule under the title, as a small example of the helpers/theme.
-  addLine(
-    slide,
-    SLIDE.marginX,
-    SLIDE.marginY + 1.55,
-    SLIDE.marginX + 3.5,
-    SLIDE.marginY + 1.55,
-    { color: PALETTE.accent, width: 2 }
+// Visible in-deck error card so a broken slide is obvious in the rendered
+// output, not just the console. Kept dependency-free on purpose.
+function renderErrorCard(pptx, slide, mod, err) {
+  const { SLIDE } = theme;
+  slide.background = { color: "FBE9E7" };
+  slide.addShape(pptx.ShapeType.rect, {
+    x: SLIDE.marginX, y: SLIDE.marginY,
+    w: SLIDE.W - 2 * SLIDE.marginX, h: SLIDE.H - 2 * SLIDE.marginY,
+    fill: { color: "FFFFFF" },
+    line: { color: "C0392B", width: 1.5 },
+  });
+  slide.addText(
+    [
+      { text: `Slide failed to render: ${mod.id}\n`, options: { bold: true, fontSize: 20, color: "C0392B" } },
+      { text: String(err && err.stack ? err.stack : err), options: { fontSize: 11, color: "5A5A5A" } },
+    ],
+    {
+      x: SLIDE.marginX + 0.3, y: SLIDE.marginY + 0.3,
+      w: SLIDE.W - 2 * SLIDE.marginX - 0.6, h: SLIDE.H - 2 * SLIDE.marginY - 0.6,
+      fontFace: "Calibri", valign: "top", margin: 0,
+    }
   );
+}
 
-  addFooter(slide, "Presentation");
+// Convert the written .pptx to PDF (LibreOffice) then rasterize to JPEG
+// (Poppler). Mirrors the npm pdf/raster scripts, but lets `--qa` run the whole
+// single-slide loop in one command.
+function runQaPipeline(base, rasterPrefix) {
+  execFileSync(
+    "soffice",
+    ["--headless", "--convert-to", "pdf", "--outdir", "dist", `dist/${base}.pptx`],
+    { stdio: "inherit" }
+  );
+  for (const f of fs.readdirSync("qa")) {
+    if (f.startsWith(`${rasterPrefix}-`) && f.endsWith(".jpg")) fs.rmSync(`qa/${f}`);
+  }
+  execFileSync(
+    "pdftoppm",
+    ["-jpeg", "-r", "150", `dist/${base}.pdf`, `qa/${rasterPrefix}`],
+    { stdio: "inherit" }
+  );
+}
 
-  await pptx.writeFile({ fileName: "dist/output.pptx" });
+async function main() {
+  const { only, qa } = parseArgs(process.argv.slice(2));
+
+  const selected = selectSlides(registry, only);
+  if (only && selected.length === 0) {
+    console.error(`No slide matched --only "${only}". Available ids:`);
+    registry.forEach((m, i) => console.error(`  ${String(i + 1).padStart(2, "0")}  ${m.id}`));
+    process.exit(1);
+  }
+
+  const pptx = createDeck();
+  const ctx = { pptx, theme, h: makeHelpers(pptx) };
+
+  let hadError = false;
+  for (const mod of selected) {
+    const slide = pptx.addSlide();
+    try {
+      await mod.render(slide, ctx);
+      if (mod.notes) slide.addNotes(mod.notes);
+    } catch (err) {
+      hadError = true;
+      console.error(`[slide "${mod.id}"] render failed: ${err && err.message ? err.message : err}`);
+      renderErrorCard(pptx, slide, mod, err);
+    }
+  }
+
+  const base = only ? "preview" : "output";
+  await pptx.writeFile({ fileName: `dist/${base}.pptx` });
+  console.log(`Wrote dist/${base}.pptx (${selected.length} slide${selected.length === 1 ? "" : "s"})`);
+
+  if (qa) runQaPipeline(base, only ? "preview" : "slide");
+
+  if (hadError) process.exit(1);
 }
 
 main().catch((err) => {

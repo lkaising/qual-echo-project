@@ -1,10 +1,10 @@
 node_modules/
 .DS_Store
 
-# Generated outputs
-dist/output.pptx
-dist/output.pdf
-qa/slide-*.jpg
+# Generated outputs (keep dist/.gitkeep and qa/.gitkeep tracked)
+dist/*.pptx
+dist/*.pdf
+qa/*.jpg
 
 # Temporary files
 *.tmp
