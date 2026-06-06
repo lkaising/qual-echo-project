@@ -59,6 +59,39 @@ const TYPE = {
 // 16:9 widescreen, inches. Generous margins for an airy, refined feel.
 const SLIDE = { W: 13.333, H: 7.5, marginX: 0.9, marginY: 0.7 };
 
+// Per-component geometry (inches, unless noted). Font sizes live in TYPE,
+// colors in PALETTE, the page box in SLIDE; this holds the layout constants
+// the drawing helpers would otherwise inline. Helpers read these as defaults
+// and let callers override per slide.
+const COMPONENTS = {
+  // Content-slide header (addTitle). Offsets are measured from SLIDE.marginY.
+  title: {
+    kickerH: 0.3,               // kicker text-box height
+    kickerSpacing: 2,           // kicker letter-spacing (charSpacing)
+    kickerGap: 0.36,            // marginY -> title top when a kicker is shown
+    titleH: 1.0,                // title text-box height
+    captionOffsetNoKicker: 0.9, // marginY -> caption top (no kicker)
+    captionOffsetKicker: 1.26,  // marginY -> caption top (with kicker)
+    captionH: 0.5,              // caption text-box height
+  },
+  // Subtle functional footer (addFooter).
+  footer: {
+    bottomOffset: 0.46, // SLIDE.H - bottomOffset = footer-text top
+    height: 0.25,       // footer text-box height
+    leftW: 9,           // left (name/dept) text-box width
+    numW: 1,            // right (slide-number) column width
+  },
+  // Straight-line helper (addLine).
+  line: {
+    width: 0.75, // default stroke width (pt)
+  },
+  // Lucide icon rasterization (rasterizeIcon).
+  icon: {
+    sizePx: 256, // output square size in px
+    density: 384, // sharp SVG render density (dpi)
+  },
+};
+
 // Deck identity — single source of truth for the title slide and footer.
 const DECK_TITLE = "Closing the Loop in Robotic Echocardiography";
 const PRESENTER = "Logan Kaising";
@@ -66,6 +99,6 @@ const AFFILIATION = "Department of Biomedical Engineering";
 const FOOTER_LEFT = `${PRESENTER} · ${AFFILIATION}`;
 
 module.exports = {
-  PALETTE, DARK, FONTS, TYPE, SLIDE,
+  PALETTE, DARK, FONTS, TYPE, SLIDE, COMPONENTS,
   DECK_TITLE, PRESENTER, AFFILIATION, FOOTER_LEFT,
 };
