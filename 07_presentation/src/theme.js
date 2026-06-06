@@ -85,6 +85,11 @@ const COMPONENTS = {
   line: {
     width: 0.75, // default stroke width (pt)
   },
+  // Low-level rectangle primitive (rect).
+  rect: {
+    radius: 0.06, // rounded-corner radius (in) when round:true
+    lineW: 1,     // border stroke width (pt) when a line color is set
+  },
   // Lucide icon rasterization (rasterizeIcon).
   icon: {
     sizePx: 256, // output square size in px
@@ -103,6 +108,12 @@ const COMPONENTS = {
     label: "Takeaway:  ", // muted lead-in label
     size: 16,             // default font size (pt)
     height: 0.4,          // text-box height
+  },
+  // Framed image with optional caption (framedImage).
+  framedImage: {
+    frameW: 1,        // hairline frame stroke width (pt)
+    captionGap: 0.12, // image bottom -> caption top (in)
+    captionH: 0.5,    // caption text-box height (in)
   },
 };
 

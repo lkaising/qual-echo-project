@@ -36,6 +36,6 @@ module.exports = {
     );
 
     // Footer: name + dept (left), slide number (right).
-    h.addFooter(slide, undefined, 1);
+    h.addFooter(slide, { right: 1 });
   },
 };

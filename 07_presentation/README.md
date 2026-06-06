@@ -67,8 +67,8 @@ npm run qa:one -- 1             # by position
      render(slide, ctx) {         // ctx = { pptx, theme, h }
        const { theme, h } = ctx;
        slide.background = { color: theme.PALETTE.bg };
-       h.addTitle(slide, "Intro", "Subtitle");
-       h.addFooter(slide, "Presentation");
+       h.addTitle(slide, "Intro", { caption: "Subtitle" });
+       h.addFooter(slide, { left: "Presentation" });
      },
    };
    ```

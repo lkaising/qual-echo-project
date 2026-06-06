@@ -8,14 +8,19 @@ const { PALETTE, FONTS, SLIDE, TYPE, COMPONENTS, FOOTER_LEFT } = require("./them
 // is an engine quirk-guard, not a design token, so it stays a private local.
 const MIN_LINE_DIMENSION = 0.001;
 
-// Rich-text run builder encoding the E-Minimal accent convention. Each pair is
-// [text, isAccent]: accent spans render in semantic cobalt + bold, neutral
-// spans in ink. opts.mono routes accent spans through the mono face (the signal
-// s and code-like tokens); opts.color overrides the neutral color;
-// opts.accentOpts / opts.inkOpts merge extra per-run options (e.g. fontSize).
-// Pure and instance-free: returns an array of pptxgenjs run objects for
-// slide.addText (or the text() helper). Accent stays the locked cobalt by
-// design; vary it only via accentOpts when a span genuinely needs it.
+/**
+ * Build a pptxgenjs rich-text run array encoding the E-Minimal accent
+ * convention: accent spans render bold in semantic cobalt, neutral spans in
+ * ink. Pure (no pptx instance needed).
+ *
+ * @param {Array<[string, boolean]>} pairs - [text, isAccent] per run.
+ * @param {object} [opts]
+ * @param {boolean} [opts.mono] - route accent spans through the mono face (signal s, code-like tokens).
+ * @param {string} [opts.color] - override the neutral-span color.
+ * @param {object} [opts.accentOpts] - extra options merged into each accent run.
+ * @param {object} [opts.inkOpts] - extra options merged into each neutral run.
+ * @returns {Array<object>} run objects for slide.addText (or text()).
+ */
 function runs(pairs, opts = {}) {
   return pairs.map(([txt, accent]) => ({
     text: txt,
@@ -49,10 +54,9 @@ function makeHelpers(pptx) {
     });
   }
 
-  // Arrow-headed connectors, sharing addLine's defaults (hairline color,
-  // COMPONENTS.line width, MIN_LINE_DIMENSION on the flat axis). The head sits
-  // on the leading end (right for hArrow when xTo >= xFrom; down for vArrow when
-  // yTo >= yFrom). opts: color, width, dashType, arrow (head type).
+  // Arrow-headed connectors sharing addLine's defaults. The head sits on the
+  // leading end: right for hArrow when xTo >= xFrom, down for vArrow when
+  // yTo >= yFrom. opts: color, width, dashType, arrow (head type).
   function hArrow(slide, xFrom, xTo, y, opts = {}) {
     const pointsRight = xTo >= xFrom;
     slide.addShape(pptx.ShapeType.line, {
@@ -82,37 +86,37 @@ function makeHelpers(pptx) {
   }
 
   // Recolor a lucide-static SVG icon and rasterize it to a PNG data URI.
-  // pptxgenjs embeds raster images reliably; SVG support is patchier, so we
-  // pre-render through sharp. Returns a data: URI usable in slide.addImage.
+  // pptxgenjs embeds rasters reliably but SVG support is patchier, so we
+  // pre-render through sharp. Returns a data: URI for slide.addImage.
   async function rasterizeIcon(name, colorHex = PALETTE.accent, sizePx = COMPONENTS.icon.sizePx) {
-    // Resolve the package root from its manifest rather than hardcoding a
+    // Resolve the package root from its manifest rather than a hardcoded
     // node_modules path, so this survives hoisting / non-local installs.
     const iconsDir = path.join(path.dirname(require.resolve("lucide-static/package.json")), "icons");
     const raw = await fs.readFile(path.join(iconsDir, `${name}.svg`), "utf8");
     const colored = raw.replace(/stroke="currentColor"/g, `stroke="#${colorHex}"`);
     const png = await sharp(Buffer.from(colored), { density: COMPONENTS.icon.density })
-      // contain preserves aspect for non-square art (square Lucide icons are
-      // unaffected); the letterbox stays transparent in the PNG.
+      // contain preserves aspect for non-square art; the letterbox stays transparent.
       .resize(sizePx, sizePx, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png()
       .toBuffer();
     return `data:image/png;base64,${png.toString("base64")}`;
   }
 
-  // Content-slide header in the locked E-Minimal style: a muted kicker over an
-  // Optima title, with NO accent underline. Geometry defaults come from
-  // COMPONENTS.title; callers may override per slide via opts:
-  //   kicker    optional muted kicker line
-  //   caption   optional muted italic caption below the title
-  //   subtitle  back-compat alias for caption (caption wins if both are set)
-  //   titleH    title text-box height (e.g. taller for a long two-line title)
-  //   titleSize title font size (defaults to TYPE.contentTitle)
-  // Returns the y where slide content should begin: below the title block, or
-  // below the caption when present, so callers pick their own content gap.
+  /**
+   * Content-slide header in the locked E-Minimal style: a muted kicker over an
+   * Optima title, no accent underline. Geometry defaults come from
+   * COMPONENTS.title.
+   *
+   * @param {object} [opts]
+   * @param {string} [opts.kicker] - muted kicker line above the title.
+   * @param {string} [opts.caption] - muted italic caption below the title.
+   * @param {number} [opts.titleH] - title box height (taller for a long two-line title).
+   * @param {number} [opts.titleSize] - title font size (default TYPE.contentTitle).
+   * @returns {number} y where slide content should begin (below the caption when present).
+   */
   function addTitle(slide, text, opts = {}) {
     const T = COMPONENTS.title;
-    const { kicker } = opts;
-    const caption = opts.caption ?? opts.subtitle;
+    const { kicker, caption } = opts;
     const w = SLIDE.W - 2 * SLIDE.marginX;
 
     if (kicker) {
@@ -142,19 +146,19 @@ function makeHelpers(pptx) {
     return caption ? captionY + T.captionH : captionY;
   }
 
-  // Subtle footer: name + dept (left), optional slide number (right). Muted,
-  // no rule. Title/divider slides typically omit the left text or the footer.
-  // Geometry defaults come from COMPONENTS.footer. Two call forms, both valid:
-  //   addFooter(slide, leftText, rightText)               positional (back-compat)
-  //   addFooter(slide, { left, right, leftW, numW, color }) opts object
-  // In either form, omitting/undefined left falls back to FOOTER_LEFT; pass
-  // left: null (or "") to suppress it. `color` overrides the muted default so
-  // dark-surface archetypes (aim dividers) can render a readable footer.
-  function addFooter(slide, leftOrOpts, rightText) {
+  /**
+   * Subtle footer: name + dept (left), optional slide number (right). Muted, no
+   * rule. Geometry defaults come from COMPONENTS.footer.
+   *
+   * @param {object} [opts]
+   * @param {string|null} [opts.left] - left text; omit for FOOTER_LEFT, pass null/"" to suppress.
+   * @param {string|number} [opts.right] - right text (e.g. slide number); omit to suppress.
+   * @param {number} [opts.leftW] - left text-box width.
+   * @param {number} [opts.numW] - right (slide-number) column width.
+   * @param {string} [opts.color] - override the muted default (readable footer on dark dividers).
+   */
+  function addFooter(slide, opts = {}) {
     const F = COMPONENTS.footer;
-    const opts = (leftOrOpts !== null && typeof leftOrOpts === "object")
-      ? leftOrOpts
-      : { left: leftOrOpts, right: rightText };
     const left = opts.left !== undefined ? opts.left : FOOTER_LEFT;
     const right = opts.right;
     const leftW = opts.leftW ?? F.leftW;
@@ -176,9 +180,7 @@ function makeHelpers(pptx) {
   }
 
   // Thin wrapper over slide.addText applying the deck's one universal default
-  // (zero box margin). Every other option passes straight through, so this
-  // never hides raw pptxgenjs behavior; it only removes the repeated
-  // `margin: 0`. Accepts a string or a run array (e.g. from runs()).
+  // (margin: 0). All other options pass through. Accepts a string or run array.
   function text(slide, content, opts = {}) {
     return slide.addText(content, { margin: 0, ...opts });
   }
@@ -186,19 +188,18 @@ function makeHelpers(pptx) {
   // Low-level rectangle primitive (content-agnostic). opts: fill (hex), line
   // (hex) + lineW, round (bool) + radius. Omitted fill/line render as none.
   function rect(slide, x, y, w, h, opts = {}) {
+    const R = COMPONENTS.rect;
     return slide.addShape(opts.round ? pptx.ShapeType.roundRect : pptx.ShapeType.rect, {
       x, y, w, h,
       fill: opts.fill ? { color: opts.fill } : { type: "none" },
-      line: opts.line ? { color: opts.line, width: opts.lineW ?? 1 } : { type: "none" },
-      ...(opts.round ? { rectRadius: opts.radius ?? 0.06 } : {}),
+      line: opts.line ? { color: opts.line, width: opts.lineW ?? R.lineW } : { type: "none" },
+      ...(opts.round ? { rectRadius: opts.radius ?? R.radius } : {}),
     });
   }
 
-  // E-Minimal bullet list: a small muted square tick + body text per item, no
-  // cards. Each item is a plain string OR a runs()-style pairs array (so accent
-  // spans work inline). step (vertical pitch) and size (font) are per-call;
-  // remaining geometry comes from COMPONENTS.bullet. Returns the y below the
-  // last item, so a caller can place a takeaway beneath it.
+  // E-Minimal bullet list: a muted square tick + body text per item (no cards).
+  // Each item is a string or a runs()-style pairs array. step/size are per-call;
+  // the rest comes from COMPONENTS.bullet. Returns the y below the last item.
   function bullets(slide, x, y, w, items, opts = {}) {
     const B = COMPONENTS.bullet;
     const step = opts.step ?? B.step;
@@ -206,6 +207,7 @@ function makeHelpers(pptx) {
     items.forEach((item, i) => {
       const yy = y + i * step;
       const pairs = typeof item === "string" ? [[item, 0]] : item;
+      // size/200 nudges the tick down onto the text's optical baseline.
       rect(slide, x, yy + size / 200, B.tick, B.tick, { fill: PALETTE.muted });
       text(slide, runs(pairs), {
         x: x + B.indent, y: yy, w: w - B.indent, h: step,
@@ -228,16 +230,15 @@ function makeHelpers(pptx) {
   }
 
   // Image with a thin E-Minimal hairline frame, plus an optional caption below.
-  // Kept small and generic: the caption is opt-in and is the only mildly
-  // layout-ish part. opts: frameColor, frameW, caption (string or runs),
-  // captionGap, captionH, imageOpts (extra slide.addImage options). Returns the
-  // y below the image (or below the caption when present).
+  // opts: frameColor, frameW, caption (string or runs), captionGap, captionH,
+  // imageOpts (extra slide.addImage options). Returns the y below image/caption.
   function framedImage(slide, data, x, y, w, h, opts = {}) {
+    const FI = COMPONENTS.framedImage;
     slide.addImage({ data, x, y, w, h, ...opts.imageOpts });
-    rect(slide, x, y, w, h, { line: opts.frameColor ?? PALETTE.hairline, lineW: opts.frameW ?? 1 });
+    rect(slide, x, y, w, h, { line: opts.frameColor ?? PALETTE.hairline, lineW: opts.frameW ?? FI.frameW });
     if (!opts.caption) return y + h;
-    const gap = opts.captionGap ?? 0.12;
-    const ch = opts.captionH ?? 0.5;
+    const gap = opts.captionGap ?? FI.captionGap;
+    const ch = opts.captionH ?? FI.captionH;
     text(slide, opts.caption, {
       x, y: y + h + gap, w, h: ch,
       fontFace: FONTS.body, fontSize: TYPE.caption, italic: true, color: PALETTE.muted, valign: "top",
