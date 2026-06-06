@@ -67,3 +67,4 @@ yarn-error.log*
 # === Presentation build artifacts (07_presentation) ===
 07_presentation/dist/
 07_presentation/qa/
+07_presentation/explorations/out/
