@@ -1,9 +1,5 @@
-// ---------------------------------------------------------------------------
-// Build orchestrator
-//
-// Assembles the deck from registry.js. Each slide renders in isolation, so one
-// broken slide can't take down the whole build, and a single slide can be built
-// alone for fast iteration.
+// Build orchestrator: assembles the deck from registry.js and writes a .pptx,
+// optionally running the PDF + JPEG QA pass.
 //
 //   node build.js                 build the full deck   -> dist/output.pptx
 //   node build.js --only <id>     build just one slide  -> dist/preview.pptx
@@ -11,7 +7,6 @@
 //   node build.js --list          print the deck outline (no build)
 //
 // Prefer the npm scripts: `npm run qa` (full) and `npm run qa:one -- <id>`.
-// ---------------------------------------------------------------------------
 
 const fs = require("fs");
 const { execFileSync } = require("child_process");
@@ -22,8 +17,6 @@ const theme = require("./src/theme");
 const registry = require("./registry");
 
 const slideCount = (n) => `${n} slide${n === 1 ? "" : "s"}`;
-
-// --- CLI ---------------------------------------------------------------------
 
 function parseArgs(argv) {
   const args = { only: null, qa: false, list: false };
@@ -44,15 +37,10 @@ function parseArgs(argv) {
   return args;
 }
 
-// One readable line per slide ("  01  intro"), shared by --list and errors.
 function outlineLines(slides) {
   return slides.map((mod, i) => `  ${String(i + 1).padStart(2, "0")}  ${mod.id}`);
 }
 
-// --- Registry ----------------------------------------------------------------
-
-// Fail fast on authoring mistakes that otherwise surface late or silently:
-// a non-module entry, a missing/duplicate id, or a non-function render.
 function validateRegistry(slides) {
   const errors = [];
   const seen = new Map();
@@ -80,7 +68,6 @@ function validateRegistry(slides) {
   }
 }
 
-// Match a slide by its id, its 1-based position, or its zero-padded position.
 function selectSlides(slides, only) {
   if (!only) return slides;
   return slides.filter((mod, i) => {
@@ -89,11 +76,8 @@ function selectSlides(slides, only) {
   });
 }
 
-// --- Rendering ---------------------------------------------------------------
-
-// Visible in-deck error card so a broken slide is obvious in the rendered
-// output, not just the console. Colors are hardcoded (not from the theme) so a
-// broken theme can't also break the error display.
+// Colors are hardcoded rather than pulled from the theme so a broken theme
+// can't also break the error display.
 function renderErrorCard(pptx, slide, mod, err) {
   const { SLIDE } = theme;
   const w = SLIDE.W - 2 * SLIDE.marginX;
@@ -118,11 +102,8 @@ function renderErrorCard(pptx, slide, mod, err) {
   );
 }
 
-// --- QA ----------------------------------------------------------------------
-
-// Convert the written .pptx to PDF (LibreOffice) and rasterize it to JPEGs
-// (Poppler), so `--qa` runs the whole inspect loop in one command. Mirrors the
-// npm pdf/raster scripts; stale JPEGs for this prefix are cleared first.
+// soffice (LibreOffice) renders the .pptx to PDF; pdftoppm (Poppler) rasterizes
+// it to JPEGs. Stale JPEGs for this prefix are cleared first.
 function runQaPipeline(base, rasterPrefix) {
   execFileSync(
     "soffice",
@@ -138,8 +119,6 @@ function runQaPipeline(base, rasterPrefix) {
     { stdio: "inherit" }
   );
 }
-
-// --- Orchestration -----------------------------------------------------------
 
 async function main() {
   const { only, qa, list } = parseArgs(process.argv.slice(2));
@@ -179,8 +158,7 @@ async function main() {
     }
   }
 
-  // Single-slide builds write a separate preview file (and raster prefix) so
-  // they never clobber the full-deck outputs.
+  // Single-slide builds write to preview.* so they never clobber the full deck.
   const { base, rasterPrefix } = only
     ? { base: "preview", rasterPrefix: "preview" }
     : { base: "output", rasterPrefix: "slide" };
