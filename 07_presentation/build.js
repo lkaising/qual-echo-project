@@ -1,25 +1,36 @@
-// Build orchestrator: assembles the deck from registry.js and writes a .pptx,
-// optionally running the PDF + JPEG QA pass.
+// Build orchestrator: assembles the deck from a registry and writes a .pptx,
+// optionally running the PDF + JPEG QA pass. The production and template decks
+// run the SAME pipeline, differing only by --registry / --out.
 //
 //   node build.js                 build the full deck   -> dist/output.pptx
 //   node build.js --only <id>     build just one slide  -> dist/preview.pptx
 //   node build.js --qa [--only X] build, then convert to PDF + JPEG
 //   node build.js --list          print the deck outline (no build)
+//   node build.js --registry <p>  build an alternate registry (e.g. templates)
+//   node build.js --out <base>    write dist/<base>.pptx + qa/<base>-*.jpg
 //
-// Prefer the npm scripts: `npm run qa` (full) and `npm run qa:one -- <id>`.
+// Prefer the npm scripts: `npm run qa`, `npm run qa:one -- <id>`, `npm run qa:template`.
 
 const fs = require("fs");
+const path = require("path");
 const { execFileSync } = require("child_process");
 
 const { createDeck } = require("./src/deck");
 const { makeHelpers } = require("./src/helpers");
 const theme = require("./src/theme");
-const registry = require("./registry");
 
 const slideCount = (n) => `${n} slide${n === 1 ? "" : "s"}`;
 
 function parseArgs(argv) {
-  const args = { only: null, qa: false, list: false };
+  const args = { only: null, qa: false, list: false, registry: null, out: null };
+  const requireValue = (i, flag) => {
+    const val = argv[i];
+    if (!val || val.startsWith("--")) {
+      console.error(`${flag} requires a value.`);
+      process.exit(1);
+    }
+    return val;
+  };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--qa") {
       args.qa = true;
@@ -32,9 +43,24 @@ function parseArgs(argv) {
         process.exit(1);
       }
       args.only = val;
+    } else if (argv[i] === "--registry") {
+      args.registry = requireValue(++i, "--registry");
+    } else if (argv[i] === "--out") {
+      args.out = requireValue(++i, "--out");
     }
   }
   return args;
+}
+
+// Output target: production full -> output/slide (special prefix preserved);
+// --out X -> X/X; --only -> a preview variant so it never clobbers a full deck.
+function resolveTarget({ only, out }) {
+  if (only) {
+    const base = out ? `${out}-preview` : "preview";
+    return { base, rasterPrefix: base };
+  }
+  if (out) return { base: out, rasterPrefix: out };
+  return { base: "output", rasterPrefix: "slide" };
 }
 
 function outlineLines(slides) {
@@ -121,7 +147,9 @@ function runQaPipeline(base, rasterPrefix) {
 }
 
 async function main() {
-  const { only, qa, list } = parseArgs(process.argv.slice(2));
+  const { only, qa, list, registry: registryPath, out } = parseArgs(process.argv.slice(2));
+  // Production default is registry.js; --registry <path> loads an alternate.
+  const registry = registryPath ? require(path.resolve(registryPath)) : require("./registry");
 
   validateRegistry(registry);
 
@@ -131,10 +159,6 @@ async function main() {
     return;
   }
 
-  // dist/ and qa/ are gitignored, so recreate them on demand (fresh clones).
-  fs.mkdirSync("dist", { recursive: true });
-  fs.mkdirSync("qa", { recursive: true });
-
   const selected = selectSlides(registry, only);
   if (only && selected.length === 0) {
     console.error(`No slide matched --only "${only}". Available:`);
@@ -142,14 +166,19 @@ async function main() {
     process.exit(1);
   }
 
+  // dist/ and qa/ are gitignored, so recreate them on demand (fresh clones).
+  fs.mkdirSync("dist", { recursive: true });
+  fs.mkdirSync("qa", { recursive: true });
+
   const pptx = createDeck();
   const ctx = { pptx, theme, h: makeHelpers(pptx) };
 
   let hadError = false;
-  for (const mod of selected) {
+  for (const [i, mod] of selected.entries()) {
     const slide = pptx.addSlide();
     try {
-      await mod.render(slide, ctx);
+      // slideNumber lets each slide's footer auto-number by deck position.
+      await mod.render(slide, { ...ctx, slideNumber: i + 1 });
       if (mod.notes) slide.addNotes(mod.notes);
     } catch (err) {
       hadError = true;
@@ -158,14 +187,9 @@ async function main() {
     }
   }
 
-  // Single-slide builds write to preview.* so they never clobber the full deck.
-  const { base, rasterPrefix } = only
-    ? { base: "preview", rasterPrefix: "preview" }
-    : { base: "output", rasterPrefix: "slide" };
-
+  const { base, rasterPrefix } = resolveTarget({ only, out });
   await pptx.writeFile({ fileName: `dist/${base}.pptx` });
   console.log(`Wrote dist/${base}.pptx (${slideCount(selected.length)})`);
-
   if (qa) runQaPipeline(base, rasterPrefix);
 
   if (hadError) process.exit(1);
