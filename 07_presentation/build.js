@@ -1,6 +1,6 @@
-// Build orchestrator: assembles the deck from a registry and writes a .pptx,
-// optionally running the PDF + JPEG QA pass. The production and template decks
-// run the SAME pipeline, differing only by --registry / --out.
+// Build orchestrator: render a registry of slide modules into dist/<base>.pptx,
+// optionally running the PDF + JPEG QA pass. Production and template decks use
+// the SAME pipeline, differing only by --registry / --out.
 //
 //   node build.js                 build the full deck   -> dist/output.pptx
 //   node build.js --only <id>     build just one slide  -> dist/preview.pptx
@@ -21,39 +21,32 @@ const theme = require("./src/theme");
 
 const slideCount = (n) => `${n} slide${n === 1 ? "" : "s"}`;
 
+// Read the token following a value-taking flag, exiting if it is missing.
+function takeValue(argv, i, flag) {
+  const val = argv[i];
+  if (!val || val.startsWith("--")) {
+    console.error(`${flag} requires a value.`);
+    process.exit(1);
+  }
+  return val;
+}
+
 function parseArgs(argv) {
   const args = { only: null, qa: false, list: false, registry: null, out: null };
-  const requireValue = (i, flag) => {
-    const val = argv[i];
-    if (!val || val.startsWith("--")) {
-      console.error(`${flag} requires a value.`);
-      process.exit(1);
-    }
-    return val;
-  };
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--qa") {
-      args.qa = true;
-    } else if (argv[i] === "--list") {
-      args.list = true;
-    } else if (argv[i] === "--only") {
-      const val = argv[++i];
-      if (!val || val.startsWith("--")) {
-        console.error('--only requires a slide id or position (e.g. "--only intro").');
-        process.exit(1);
-      }
-      args.only = val;
-    } else if (argv[i] === "--registry") {
-      args.registry = requireValue(++i, "--registry");
-    } else if (argv[i] === "--out") {
-      args.out = requireValue(++i, "--out");
+    switch (argv[i]) {
+      case "--qa": args.qa = true; break;
+      case "--list": args.list = true; break;
+      case "--only": args.only = takeValue(argv, ++i, "--only"); break;
+      case "--registry": args.registry = takeValue(argv, ++i, "--registry"); break;
+      case "--out": args.out = takeValue(argv, ++i, "--out"); break;
     }
   }
   return args;
 }
 
-// Output target: production full -> output/slide (special prefix preserved);
-// --out X -> X/X; --only -> a preview variant so it never clobbers a full deck.
+// Map flags to output names. --only writes a *-preview deck so it never clobbers
+// a full build; --out renames the deck and its rasters; otherwise output/slide.
 function resolveTarget({ only, out }) {
   if (only) {
     const base = out ? `${out}-preview` : "preview";
@@ -87,11 +80,10 @@ function validateRegistry(slides) {
       errors.push(`${where} ("${mod.id || "?"}"): "render" must be a function.`);
     }
   });
-  if (errors.length) {
-    console.error("Registry validation failed:");
-    errors.forEach((e) => console.error(`  - ${e}`));
-    process.exit(1);
-  }
+  if (!errors.length) return;
+  console.error("Registry validation failed:");
+  errors.forEach((e) => console.error(`  - ${e}`));
+  process.exit(1);
 }
 
 function selectSlides(slides, only) {
@@ -102,8 +94,8 @@ function selectSlides(slides, only) {
   });
 }
 
-// Colors are hardcoded rather than pulled from the theme so a broken theme
-// can't also break the error display.
+// Colors are hardcoded rather than read from the theme so a broken theme can't
+// also break the error display.
 function renderErrorCard(pptx, slide, mod, err) {
   const { SLIDE } = theme;
   const w = SLIDE.W - 2 * SLIDE.marginX;
@@ -128,6 +120,27 @@ function renderErrorCard(pptx, slide, mod, err) {
   );
 }
 
+// Render each selected slide module into a fresh deck. A slide that throws is
+// replaced by a visible error card; returns the deck and whether any failed.
+async function renderDeck(selected) {
+  const pptx = createDeck();
+  const ctx = { pptx, theme, h: makeHelpers(pptx) };
+  let hadError = false;
+  for (const [i, mod] of selected.entries()) {
+    const slide = pptx.addSlide();
+    try {
+      // slideNumber lets a slide's footer auto-number by its deck position.
+      await mod.render(slide, { ...ctx, slideNumber: i + 1 });
+      if (mod.notes) slide.addNotes(mod.notes);
+    } catch (err) {
+      hadError = true;
+      console.error(`[slide "${mod.id}"] render failed: ${err && err.message ? err.message : err}`);
+      renderErrorCard(pptx, slide, mod, err);
+    }
+  }
+  return { pptx, hadError };
+}
+
 // soffice (LibreOffice) renders the .pptx to PDF; pdftoppm (Poppler) rasterizes
 // it to JPEGs. Stale JPEGs for this prefix are cleared first.
 function runQaPipeline(base, rasterPrefix) {
@@ -146,16 +159,18 @@ function runQaPipeline(base, rasterPrefix) {
   );
 }
 
+function printOutline(registry) {
+  console.log(`Deck: ${slideCount(registry.length)}`);
+  outlineLines(registry).forEach((line) => console.log(line));
+}
+
 async function main() {
   const { only, qa, list, registry: registryPath, out } = parseArgs(process.argv.slice(2));
-  // Production default is registry.js; --registry <path> loads an alternate.
   const registry = registryPath ? require(path.resolve(registryPath)) : require("./registry");
-
   validateRegistry(registry);
 
   if (list) {
-    console.log(`Deck: ${slideCount(registry.length)}`);
-    outlineLines(registry).forEach((line) => console.log(line));
+    printOutline(registry);
     return;
   }
 
@@ -166,26 +181,11 @@ async function main() {
     process.exit(1);
   }
 
-  // dist/ and qa/ are gitignored, so recreate them on demand (fresh clones).
+  // dist/ and qa/ are gitignored; recreate them so fresh clones build.
   fs.mkdirSync("dist", { recursive: true });
   fs.mkdirSync("qa", { recursive: true });
 
-  const pptx = createDeck();
-  const ctx = { pptx, theme, h: makeHelpers(pptx) };
-
-  let hadError = false;
-  for (const [i, mod] of selected.entries()) {
-    const slide = pptx.addSlide();
-    try {
-      // slideNumber lets each slide's footer auto-number by deck position.
-      await mod.render(slide, { ...ctx, slideNumber: i + 1 });
-      if (mod.notes) slide.addNotes(mod.notes);
-    } catch (err) {
-      hadError = true;
-      console.error(`[slide "${mod.id}"] render failed: ${err && err.message ? err.message : err}`);
-      renderErrorCard(pptx, slide, mod, err);
-    }
-  }
+  const { pptx, hadError } = await renderDeck(selected);
 
   const { base, rasterPrefix } = resolveTarget({ only, out });
   await pptx.writeFile({ fileName: `dist/${base}.pptx` });
