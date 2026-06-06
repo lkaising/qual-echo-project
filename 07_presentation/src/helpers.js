@@ -8,6 +8,23 @@ const { PALETTE, FONTS, SLIDE, TYPE, COMPONENTS, FOOTER_LEFT } = require("./them
 // is an engine quirk-guard, not a design token, so it stays a private local.
 const MIN_LINE_DIMENSION = 0.001;
 
+// Rich-text run builder encoding the E-Minimal accent convention. Each pair is
+// [text, isAccent]: accent spans render in semantic cobalt + bold, neutral
+// spans in ink. opts.mono routes accent spans through the mono face (the signal
+// s and code-like tokens); opts.color overrides the neutral color;
+// opts.accentOpts / opts.inkOpts merge extra per-run options (e.g. fontSize).
+// Pure and instance-free: returns an array of pptxgenjs run objects for
+// slide.addText (or the text() helper). Accent stays the locked cobalt by
+// design; vary it only via accentOpts when a span genuinely needs it.
+function runs(pairs, opts = {}) {
+  return pairs.map(([txt, accent]) => ({
+    text: txt,
+    options: accent
+      ? { fontFace: opts.mono ? FONTS.mono : FONTS.body, color: PALETTE.accent, bold: true, ...opts.accentOpts }
+      : { fontFace: FONTS.body, color: opts.color ?? PALETTE.ink, ...opts.inkOpts },
+  }));
+}
+
 // Helpers are created per-build and bound to the active pptx instance, so
 // shape helpers can reach `pptx.ShapeType` (which lives on the instance, not
 // statically). Slide modules receive these as `ctx.h`.
@@ -125,7 +142,77 @@ function makeHelpers(pptx) {
     }
   }
 
-  return { addLine, rasterizeIcon, addTitle, addFooter };
+  // Thin wrapper over slide.addText applying the deck's one universal default
+  // (zero box margin). Every other option passes straight through, so this
+  // never hides raw pptxgenjs behavior; it only removes the repeated
+  // `margin: 0`. Accepts a string or a run array (e.g. from runs()).
+  function text(slide, content, opts = {}) {
+    return slide.addText(content, { margin: 0, ...opts });
+  }
+
+  // Low-level rectangle primitive (content-agnostic). opts: fill (hex), line
+  // (hex) + lineW, round (bool) + radius. Omitted fill/line render as none.
+  function rect(slide, x, y, w, h, opts = {}) {
+    return slide.addShape(opts.round ? pptx.ShapeType.roundRect : pptx.ShapeType.rect, {
+      x, y, w, h,
+      fill: opts.fill ? { color: opts.fill } : { type: "none" },
+      line: opts.line ? { color: opts.line, width: opts.lineW ?? 1 } : { type: "none" },
+      ...(opts.round ? { rectRadius: opts.radius ?? 0.06 } : {}),
+    });
+  }
+
+  // E-Minimal bullet list: a small muted square tick + body text per item, no
+  // cards. Each item is a plain string OR a runs()-style pairs array (so accent
+  // spans work inline). step (vertical pitch) and size (font) are per-call;
+  // remaining geometry comes from COMPONENTS.bullet. Returns the y below the
+  // last item, so a caller can place a takeaway beneath it.
+  function bullets(slide, x, y, w, items, opts = {}) {
+    const B = COMPONENTS.bullet;
+    const step = opts.step ?? B.step;
+    const size = opts.size ?? B.size;
+    items.forEach((item, i) => {
+      const yy = y + i * step;
+      const pairs = typeof item === "string" ? [[item, 0]] : item;
+      rect(slide, x, yy + size / 200, B.tick, B.tick, { fill: PALETTE.muted });
+      text(slide, runs(pairs), {
+        x: x + B.indent, y: yy, w: w - B.indent, h: step,
+        fontFace: FONTS.body, fontSize: size, valign: "top", lineSpacingMultiple: B.lineSpacing,
+      });
+    });
+    return y + items.length * step;
+  }
+
+  // Opt-in slide takeaway: a muted "Takeaway:" label followed by a sentence
+  // whose key phrase is accented (pairs => runs()). size/label are per-call;
+  // box height comes from COMPONENTS.takeaway. Returns the y below the line.
+  function takeaway(slide, x, y, w, pairs, opts = {}) {
+    const T = COMPONENTS.takeaway;
+    text(slide, [
+      { text: opts.label ?? T.label, options: { fontFace: FONTS.body, color: PALETTE.muted, bold: true } },
+      ...runs(pairs),
+    ], { x, y, w, h: T.height, fontFace: FONTS.body, fontSize: opts.size ?? T.size, valign: "middle" });
+    return y + T.height;
+  }
+
+  // Image with a thin E-Minimal hairline frame, plus an optional caption below.
+  // Kept small and generic: the caption is opt-in and is the only mildly
+  // layout-ish part. opts: frameColor, frameW, caption (string or runs),
+  // captionGap, captionH, imageOpts (extra slide.addImage options). Returns the
+  // y below the image (or below the caption when present).
+  function framedImage(slide, data, x, y, w, h, opts = {}) {
+    slide.addImage({ data, x, y, w, h, ...opts.imageOpts });
+    rect(slide, x, y, w, h, { line: opts.frameColor ?? PALETTE.hairline, lineW: opts.frameW ?? 1 });
+    if (!opts.caption) return y + h;
+    const gap = opts.captionGap ?? 0.12;
+    const ch = opts.captionH ?? 0.5;
+    text(slide, opts.caption, {
+      x, y: y + h + gap, w, h: ch,
+      fontFace: FONTS.body, fontSize: TYPE.caption, italic: true, color: PALETTE.muted, valign: "top",
+    });
+    return y + h + gap + ch;
+  }
+
+  return { addLine, rasterizeIcon, addTitle, addFooter, runs, text, rect, bullets, takeaway, framedImage };
 }
 
 module.exports = { makeHelpers };

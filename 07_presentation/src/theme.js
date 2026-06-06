@@ -90,6 +90,20 @@ const COMPONENTS = {
     sizePx: 256, // output square size in px
     density: 384, // sharp SVG render density (dpi)
   },
+  // Bullet list (bullets). step/size are per-call; the rest is fixed identity.
+  bullet: {
+    tick: 0.1,         // muted square tick-mark size
+    indent: 0.36,      // text inset from the tick
+    step: 0.95,        // default vertical pitch between items
+    size: 20,          // default body font size (pt)
+    lineSpacing: 1.18, // text line-spacing multiple
+  },
+  // Opt-in slide takeaway (takeaway). size is per-call.
+  takeaway: {
+    label: "Takeaway:  ", // muted lead-in label
+    size: 16,             // default font size (pt)
+    height: 0.4,          // text-box height
+  },
 };
 
 // Deck identity — single source of truth for the title slide and footer.
