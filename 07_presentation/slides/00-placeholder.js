@@ -1,39 +1,41 @@
-// Throwaway smoke-test slide. Exists only so the build renders something and
-// the QA loop stays green. Delete it once real slides land in the registry.
+// Smoke-test slide demonstrating the LOCKED E-Minimal theme end to end.
+// Exists so the build renders and the QA loop stays green; replace it with real
+// slide modules as they land in the registry.
 //
-// Slide module contract (Pass 1):
+// Slide module contract:
 //   id      - stable identifier; targeted by `--only <id>`
-//   notes   - speaker notes (optional; empty for now)
+//   notes   - speaker notes (optional)
 //   render  - (slide, ctx) => void;  ctx = { pptx, theme, h }
-//
-// Pass 2 will add reusable layouts; render() will then typically delegate to
-// one (e.g. ctx.layouts.content(...)). The contract above does not change.
 
 module.exports = {
   id: "placeholder",
   notes: "",
   render(slide, ctx) {
     const { theme, h } = ctx;
-    const { PALETTE, SLIDE } = theme;
+    const { PALETTE, FONTS, SLIDE, TYPE, DECK_TITLE } = theme;
+    const mx = SLIDE.marginX;
+    const cw = SLIDE.W - 2 * mx;
 
     slide.background = { color: PALETTE.bg };
 
-    h.addTitle(
-      slide,
-      "Placeholder slide",
-      "Infra smoke-test. Real slides are registered in registry.js."
+    // Muted kicker + Optima title, no underline (E-Minimal content header).
+    h.addTitle(slide, DECK_TITLE, { kicker: "Locked theme · E-Minimal" });
+
+    // Cobalt is semantic: demonstrate it on the runtime signal only.
+    slide.addText(
+      [
+        { text: "Accent is semantic, reserved for ", options: { color: PALETTE.ink, fontFace: FONTS.body } },
+        { text: "s = P(view) × adequacy", options: { color: PALETTE.accent, bold: true, fontFace: FONTS.mono } },
+      ],
+      { x: mx, y: 2.7, w: cw, h: 0.4, fontSize: TYPE.body, margin: 0 }
     );
 
-    // Small accent rule — exercises the theme + addLine helper end to end.
-    h.addLine(
-      slide,
-      SLIDE.marginX,
-      SLIDE.marginY + 1.55,
-      SLIDE.marginX + 3.5,
-      SLIDE.marginY + 1.55,
-      { color: PALETTE.accent, width: 2 }
+    slide.addText(
+      "Theme tokens are wired into src/theme.js. Real slide modules replace this placeholder.",
+      { x: mx, y: 3.35, w: cw, h: 0.4, fontFace: FONTS.body, fontSize: TYPE.caption, italic: true, color: PALETTE.muted, margin: 0 }
     );
 
-    h.addFooter(slide, "Presentation");
+    // Footer: name + dept (left), slide number (right).
+    h.addFooter(slide, undefined, 1);
   },
 };

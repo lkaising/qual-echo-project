@@ -38,8 +38,11 @@ locking content.
 
 These are intentionally NOT locked by the infra; decide them when ready.
 
-- [ ] **Decide theme** — palette, fonts, type scale → replace placeholders in
-      `src/theme.js`.
+- [x] **Decide theme** — LOCKED: **E-Minimal** (light master + cobalt semantic
+      accent + dark ultrasound aim dividers; Optima / Helvetica Neue / Menlo).
+      Wired into `src/theme.js`; sample layouts live in
+      `explorations/eminimal/`. Next: port those layouts into a `ctx.layouts`
+      library + real slide modules.
 - [ ] **Define deck structure** — sections + approximate slide count for ~40 min.
 - [ ] **Fill in `PROJECT_BRIEF.md`** — purpose, audience, core message, outline.
 - [ ] **Gather assets** — figures, diagrams, screenshots into `assets/`.

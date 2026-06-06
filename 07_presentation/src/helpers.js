@@ -1,7 +1,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const sharp = require("sharp");
-const { PALETTE, FONTS, SLIDE } = require("./theme");
+const { PALETTE, FONTS, SLIDE, TYPE, FOOTER_LEFT } = require("./theme");
 
 // Helpers are created per-build and bound to the active pptx instance, so
 // shape helpers can reach `pptx.ShapeType` (which lives on the instance, not
@@ -42,46 +42,46 @@ function makeHelpers(pptx) {
     return `data:image/png;base64,${png.toString("base64")}`;
   }
 
-  function addTitle(slide, text, subtitle) {
+  // Content-slide header in the locked E-Minimal style: a muted kicker over an
+  // Optima title, with NO accent underline. `kicker` is optional.
+  function addTitle(slide, text, { kicker, subtitle } = {}) {
+    const w = SLIDE.W - 2 * SLIDE.marginX;
+    if (kicker) {
+      slide.addText(kicker.toUpperCase(), {
+        x: SLIDE.marginX, y: SLIDE.marginY, w, h: 0.3,
+        fontFace: FONTS.body, fontSize: TYPE.kicker, bold: true,
+        color: PALETTE.muted, charSpacing: 2, margin: 0,
+      });
+    }
     slide.addText(text, {
-      x: SLIDE.marginX,
-      y: SLIDE.marginY,
-      w: SLIDE.W - 2 * SLIDE.marginX,
-      h: 0.9,
-      fontFace: FONTS.header,
-      fontSize: 32,
-      bold: true,
-      color: PALETTE.ink,
-      margin: 0,
+      x: SLIDE.marginX, y: SLIDE.marginY + (kicker ? 0.36 : 0), w, h: 1.0,
+      fontFace: FONTS.header, fontSize: TYPE.contentTitle, bold: true,
+      color: PALETTE.ink, valign: "top", margin: 0,
     });
     if (subtitle) {
       slide.addText(subtitle, {
-        x: SLIDE.marginX,
-        y: SLIDE.marginY + 0.95,
-        w: SLIDE.W - 2 * SLIDE.marginX,
-        h: 0.5,
-        fontFace: FONTS.header,
-        fontSize: 16,
-        italic: true,
-        color: PALETTE.mutedInk,
-        margin: 0,
-        valign: "top",
+        x: SLIDE.marginX, y: SLIDE.marginY + (kicker ? 1.26 : 0.9), w, h: 0.5,
+        fontFace: FONTS.body, fontSize: TYPE.caption, italic: true,
+        color: PALETTE.muted, valign: "top", margin: 0,
       });
     }
   }
 
-  function addFooter(slide, text) {
-    if (!text) return;
-    slide.addText(text, {
-      x: SLIDE.marginX,
-      y: SLIDE.H - 0.42,
-      w: SLIDE.W - 2 * SLIDE.marginX,
-      h: 0.22,
-      fontFace: FONTS.body,
-      fontSize: 9,
-      color: PALETTE.mutedInk,
-      margin: 0,
-    });
+  // Subtle footer: name + dept (left), optional slide number (right). Muted,
+  // no rule. Title/divider slides typically omit the left text or the footer.
+  function addFooter(slide, leftText = FOOTER_LEFT, rightText) {
+    const base = {
+      y: SLIDE.H - 0.46, h: 0.25, fontFace: FONTS.body, fontSize: TYPE.footer,
+      color: PALETTE.muted, margin: 0, valign: "middle",
+    };
+    if (leftText) {
+      slide.addText(leftText, { ...base, x: SLIDE.marginX, w: 9, align: "left" });
+    }
+    if (rightText != null) {
+      slide.addText(String(rightText), {
+        ...base, x: SLIDE.W - SLIDE.marginX - 1, w: 1, align: "right",
+      });
+    }
   }
 
   return { addLine, rasterizeIcon, addTitle, addFooter };
