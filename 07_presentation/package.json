@@ -1,6 +1,7 @@
 {
   "name": "presentation",
   "version": "1.0.0",
+  "private": true,
   "description": "Programmatic PowerPoint deck generator with a PPTX to PDF to JPEG QA loop",
   "main": "build.js",
   "scripts": {
@@ -9,7 +10,8 @@
     "raster": "mkdir -p qa && rm -f qa/slide-*.jpg && pdftoppm -jpeg -r 150 dist/output.pdf qa/slide",
     "qa": "npm run build && npm run pdf && npm run raster",
     "qa:one": "node build.js --qa --only",
-    "clean": "rm -f dist/output.pptx dist/output.pdf dist/preview.pptx dist/preview.pdf qa/slide-*.jpg qa/preview-*.jpg"
+    "list": "node build.js --list",
+    "clean": "rm -rf dist qa"
   },
   "keywords": [],
   "author": "",

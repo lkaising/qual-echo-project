@@ -42,9 +42,10 @@ The QA loop relies on two command-line tools:
 | ---------------------------- | -------------------------------------------------------- |
 | `npm run qa`                 | Full deck: build + pdf + raster → `qa/slide-*.jpg`        |
 | `npm run qa:one -- <id>`     | One slide: build + pdf + raster → `qa/preview-*.jpg`      |
+| `npm run list`               | Print the deck outline (positions + ids), no build       |
 | `npm run build`              | Full deck → `dist/output.pptx`                            |
 | `npm run pdf` / `raster`     | Convert / rasterize the full deck                         |
-| `npm run clean`              | Delete generated `dist/` and `qa/` outputs               |
+| `npm run clean`              | Delete the generated `dist/` and `qa/` directories       |
 
 `qa:one` is the fast iteration loop — it renders a single slide to
 `dist/preview.pptx` (so it never clobbers the full-deck outputs) and rasters it
