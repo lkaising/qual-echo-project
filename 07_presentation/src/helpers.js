@@ -1,7 +1,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const sharp = require("sharp");
-const { PALETTE, FONTS, SLIDE } = require("../theme");
+const { PALETTE, FONTS, SLIDE } = require("./theme");
 
 // Helpers are created per-build and bound to the active pptx instance, so
 // shape helpers can reach `pptx.ShapeType` (which lives on the instance, not
@@ -31,7 +31,7 @@ function makeHelpers(pptx) {
   // pre-render through sharp. Returns a data: URI usable in slide.addImage.
   async function rasterizeIcon(name, colorHex = PALETTE.accent, sizePx = 256) {
     const svgPath = path.join(
-      __dirname, "..", "..", "node_modules", "lucide-static", "icons", `${name}.svg`
+      __dirname, "..", "node_modules", "lucide-static", "icons", `${name}.svg`
     );
     const raw = await fs.readFile(svgPath, "utf8");
     const colored = raw.replace(/stroke="currentColor"/g, `stroke="#${colorHex}"`);

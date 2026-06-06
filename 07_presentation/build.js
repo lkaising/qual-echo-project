@@ -5,9 +5,9 @@
 // one broken slide can't take down the whole build. Supports building a single
 // slide for fast iteration.
 //
-//   node slides.js                 build the full deck -> dist/output.pptx
-//   node slides.js --only <id>     build just one slide -> dist/preview.pptx
-//   node slides.js --qa [--only X] build, then convert to PDF + JPEG
+//   node build.js                 build the full deck -> dist/output.pptx
+//   node build.js --only <id>     build just one slide -> dist/preview.pptx
+//   node build.js --qa [--only X] build, then convert to PDF + JPEG
 //
 // Prefer the npm scripts: `npm run qa` (full) and `npm run qa:one -- <id>`.
 // ---------------------------------------------------------------------------
@@ -87,6 +87,10 @@ function runQaPipeline(base, rasterPrefix) {
 
 async function main() {
   const { only, qa } = parseArgs(process.argv.slice(2));
+
+  // Generated dirs are gitignored, so recreate them on demand (fresh clones).
+  fs.mkdirSync("dist", { recursive: true });
+  fs.mkdirSync("qa", { recursive: true });
 
   const selected = selectSlides(registry, only);
   if (only && selected.length === 0) {

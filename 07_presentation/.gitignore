@@ -1,10 +1,9 @@
 node_modules/
 .DS_Store
 
-# Generated outputs (keep dist/.gitkeep and qa/.gitkeep tracked)
-dist/*.pptx
-dist/*.pdf
-qa/*.jpg
+# Generated outputs — dirs are recreated by the build, so ignore them wholesale
+dist/
+qa/
 
 # Temporary files
 *.tmp

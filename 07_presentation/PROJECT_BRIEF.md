@@ -25,7 +25,7 @@
 
 ## Source files
 
-<!-- List the files in source/ and assets/ that each slide draws from. -->
+<!-- List the files in assets/ that each slide draws from. -->
 
 ## Design preferences
 

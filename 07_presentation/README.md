@@ -9,18 +9,19 @@ preview loop.
 ## Folder structure
 
 ```
-slides.js          Build orchestrator (assembles the deck from the registry).
+build.js           Build orchestrator (assembles the deck from the registry).
 registry.js        Source of truth for which slides exist and in what order.
 src/
   theme.js         Palette, fonts, slide dimensions (placeholder values for now).
   deck.js          Creates/configures the shared pptx instance.
-  helpers/         Reusable drawing helpers (addTitle, addFooter, addLine, icons).
+  helpers.js       Reusable drawing helpers (addTitle, addFooter, addLine, icons).
 slides/            One file per slide. Tiny modules; the heavy lifting is shared.
 assets/            Images, figures, logos, icons, fonts.
-dist/              Generated .pptx / .pdf (gitignored).
-qa/                Rasterized slide JPEGs for visual inspection (gitignored).
 PROJECT_BRIEF.md   Purpose, audience, slide count, content, design notes.
 ```
+
+`dist/` (generated `.pptx`/`.pdf`) and `qa/` (rasterized JPEGs) are created by
+the build and gitignored, so they don't appear in the tracked tree.
 
 ## Setup
 
