@@ -49,6 +49,38 @@ function makeHelpers(pptx) {
     });
   }
 
+  // Arrow-headed connectors, sharing addLine's defaults (hairline color,
+  // COMPONENTS.line width, MIN_LINE_DIMENSION on the flat axis). The head sits
+  // on the leading end (right for hArrow when xTo >= xFrom; down for vArrow when
+  // yTo >= yFrom). opts: color, width, dashType, arrow (head type).
+  function hArrow(slide, xFrom, xTo, y, opts = {}) {
+    const pointsRight = xTo >= xFrom;
+    slide.addShape(pptx.ShapeType.line, {
+      x: Math.min(xFrom, xTo), y,
+      w: Math.max(Math.abs(xTo - xFrom), MIN_LINE_DIMENSION), h: MIN_LINE_DIMENSION,
+      line: {
+        color: opts.color ?? PALETTE.hairline,
+        width: opts.width ?? COMPONENTS.line.width,
+        dashType: opts.dashType ?? "solid",
+        [pointsRight ? "endArrowType" : "beginArrowType"]: opts.arrow ?? "triangle",
+      },
+    });
+  }
+
+  function vArrow(slide, x, yFrom, yTo, opts = {}) {
+    const pointsDown = yTo >= yFrom;
+    slide.addShape(pptx.ShapeType.line, {
+      x, y: Math.min(yFrom, yTo),
+      w: MIN_LINE_DIMENSION, h: Math.max(Math.abs(yTo - yFrom), MIN_LINE_DIMENSION),
+      line: {
+        color: opts.color ?? PALETTE.hairline,
+        width: opts.width ?? COMPONENTS.line.width,
+        dashType: opts.dashType ?? "solid",
+        [pointsDown ? "endArrowType" : "beginArrowType"]: opts.arrow ?? "triangle",
+      },
+    });
+  }
+
   // Recolor a lucide-static SVG icon and rasterize it to a PNG data URI.
   // pptxgenjs embeds raster images reliably; SVG support is patchier, so we
   // pre-render through sharp. Returns a data: URI usable in slide.addImage.
@@ -113,10 +145,11 @@ function makeHelpers(pptx) {
   // Subtle footer: name + dept (left), optional slide number (right). Muted,
   // no rule. Title/divider slides typically omit the left text or the footer.
   // Geometry defaults come from COMPONENTS.footer. Two call forms, both valid:
-  //   addFooter(slide, leftText, rightText)        positional (back-compat)
-  //   addFooter(slide, { left, right, leftW, numW }) opts object
+  //   addFooter(slide, leftText, rightText)               positional (back-compat)
+  //   addFooter(slide, { left, right, leftW, numW, color }) opts object
   // In either form, omitting/undefined left falls back to FOOTER_LEFT; pass
-  // left: null (or "") to suppress it.
+  // left: null (or "") to suppress it. `color` overrides the muted default so
+  // dark-surface archetypes (aim dividers) can render a readable footer.
   function addFooter(slide, leftOrOpts, rightText) {
     const F = COMPONENTS.footer;
     const opts = (leftOrOpts !== null && typeof leftOrOpts === "object")
@@ -130,7 +163,7 @@ function makeHelpers(pptx) {
     const base = {
       y: SLIDE.H - F.bottomOffset, h: F.height,
       fontFace: FONTS.body, fontSize: TYPE.footer,
-      color: PALETTE.muted, margin: 0, valign: "middle",
+      color: opts.color ?? PALETTE.muted, margin: 0, valign: "middle",
     };
     if (left) {
       slide.addText(left, { ...base, x: SLIDE.marginX, w: leftW, align: "left" });
@@ -212,7 +245,10 @@ function makeHelpers(pptx) {
     return y + h + gap + ch;
   }
 
-  return { addLine, rasterizeIcon, addTitle, addFooter, runs, text, rect, bullets, takeaway, framedImage };
+  return {
+    addLine, hArrow, vArrow, rasterizeIcon, addTitle, addFooter,
+    runs, text, rect, bullets, takeaway, framedImage,
+  };
 }
 
 module.exports = { makeHelpers };
