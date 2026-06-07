@@ -5,25 +5,26 @@
 const GEO = {
   subY: 1.55, subH: 0.45, subSize: 14,
 
-  groupHeaderY: 2.85, groupHeaderH: 0.3, groupHeaderSize: 12, groupHeaderSpacing: 2,
+  groupHeaderY: 2.65, groupHeaderH: 0.3, groupHeaderSize: 12, groupHeaderSpacing: 2,
 
   // Left group: the matched 2011-to-2021 comparison, two stacked proportional bars.
   labelX: 0.9, labelW: 2.2, labelSize: 13.5, labelLineSpacing: 1.04,
   barOriginX: 3.3, barMaxW: 2.3, barH: 0.17,
-  row1Y: 3.65, rowGap: 0.78, // bar-top of each row
-  valueGap: 0.14, valueW: 1.4, valueSize: 20,
+  row1Y: 3.45, rowGap: 0.78, // bar-top of each row
+  valueGap: 0.14, valueW: 1.5, valueSize: 21,
 
   // Subtle divider between the comparison and the current-pressure figure.
-  dividerX: 7.4, dividerY1: 3.0, dividerY2: 4.7,
+  dividerX: 7.4, dividerY1: 2.8, dividerY2: 4.5,
 
   // Right group: the single accented current-pressure indicator.
   vacX: 7.75, vacW: 4.68,
-  vacNumY: 3.2, vacNumH: 1.05, vacNumSize: 46,
-  vacLabelY: 4.3, vacLabelH: 0.34, vacLabelSize: 15,
-  vacSubY: 4.66, vacSubH: 0.3, vacSubSize: 12,
+  vacNumY: 3.0, vacNumH: 1.05, vacNumSize: 46,
+  vacLabelY: 4.1, vacLabelH: 0.34, vacLabelSize: 15,
+  vacSubY: 4.46, vacSubH: 0.3, vacSubSize: 12,
 
-  takeawayY: 5.78,
-  citeY: 6.42, citeGap: 0.2, citeSize: 9, citeH: 0.22,
+  // Bounded-scope line: quieter than a takeaway so it does not read as the conclusion.
+  scopeY: 5.78, scopeSize: 14,
+  citeY: 6.42, citeGap: 0.17, citeSize: 9, citeH: 0.2,
 };
 
 module.exports = {
@@ -53,9 +54,10 @@ module.exports = {
       title: "Skilled acquisition is the access bottleneck",
       subtitle: "Open positions are growing faster than the training pipeline.",
       groupHeader: "2011 to 2021",
+      vacHeader: "Current pressure",
       comparison: [
-        { label: "Open sonography positions", value: "+36.3%", pct: 36.3, color: PALETTE.ink },
-        { label: "Sonography graduates", value: "+23.5%", pct: 23.5, color: PALETTE.muted },
+        { label: "Open positions", value: "+36.3%", pct: 36.3, color: PALETTE.ink },
+        { label: "New graduates", value: "+23.5%", pct: 23.5, color: PALETTE.muted },
       ],
       vacancy: { num: "12.4%", label: "Vacancy rate", sub: "2025" },
       takeaway: [
@@ -99,7 +101,7 @@ module.exports = {
 
       h.text(slide, r.value, {
         x: GEO.barOriginX + barW + GEO.valueGap, y: barTop - 0.15, w: GEO.valueW, h: 0.47,
-        align: "left", valign: "middle", fontFace: FONTS.mono, fontSize: GEO.valueSize, color: r.color,
+        align: "left", valign: "middle", fontFace: FONTS.mono, fontSize: GEO.valueSize, bold: true, color: r.color,
       });
     });
 
@@ -109,6 +111,11 @@ module.exports = {
     });
 
     // --- Right group: current-pressure indicator (accented) --------------------
+    h.text(slide, c.vacHeader.toUpperCase(), {
+      x: GEO.vacX, y: GEO.groupHeaderY, w: GEO.vacW, h: GEO.groupHeaderH,
+      align: "center", valign: "top", fontFace: FONTS.body, fontSize: GEO.groupHeaderSize,
+      bold: true, color: PALETTE.muted, charSpacing: GEO.groupHeaderSpacing,
+    });
     h.text(slide, c.vacancy.num, {
       x: GEO.vacX, y: GEO.vacNumY, w: GEO.vacW, h: GEO.vacNumH,
       align: "center", valign: "middle", fontFace: FONTS.mono, fontSize: GEO.vacNumSize,
@@ -123,8 +130,8 @@ module.exports = {
       align: "center", valign: "top", fontFace: FONTS.body, fontSize: GEO.vacSubSize, color: PALETTE.muted,
     });
 
-    // --- Bounded-claim takeaway + citations ------------------------------------
-    h.takeaway(slide, mx, GEO.takeawayY, cw, c.takeaway);
+    // --- Bounded-scope statement + citations -----------------------------------
+    h.takeaway(slide, mx, GEO.scopeY, cw, c.takeaway, { label: "Scope:  ", size: GEO.scopeSize });
 
     c.cite.forEach((line, i) => {
       h.text(slide, line, {
