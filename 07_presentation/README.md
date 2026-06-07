@@ -9,15 +9,17 @@ preview loop.
 ## Folder structure
 
 ```
-build.js           Build orchestrator (assembles the deck from the registry).
+build.js               Build orchestrator (assembles the deck from the registry).
 src/
-  registry.js      Source of truth for which slides exist and in what order.
-  theme.js         Palette, fonts, slide dimensions (placeholder values for now).
-  deck.js          Creates/configures the shared pptx instance.
-  helpers.js       Reusable drawing helpers (addTitle, addFooter, addLine, icons).
-slides/            One file per slide. Tiny modules; the heavy lifting is shared.
-assets/            Images, figures, logos, icons, fonts.
-PROJECT_BRIEF.md   Purpose, audience, slide count, content, design notes.
+  registry.js          Source of truth for which slides exist and in what order.
+  registry_template.js Alternate registry: the layout-archetype demo deck.
+  theme.js             Palette, fonts, type scale, geometry, deck identity (LOCKED: E-Minimal).
+  deck.js              Creates/configures the shared pptx instance.
+  helpers.js           Reusable drawing helpers (addTitle, addFooter, addLine, icons).
+slides/                One file per slide. Tiny modules; the heavy lifting is shared.
+  template/            Copy-paste layout archetypes (the qa:template deck).
+assets/                Images, figures, logos, icons, fonts.
+PROJECT_BRIEF.md       Purpose, audience, slide count, content, design notes.
 ```
 
 `dist/` (generated `.pptx`/`.pdf`) and `qa/` (rasterized JPEGs) are created by
@@ -52,8 +54,8 @@ The QA loop relies on two command-line tools:
 to `qa/preview-*.jpg`. Target a slide by its `id`, or by position:
 
 ```bash
-npm run qa:one -- placeholder   # by id
-npm run qa:one -- 1             # by position
+npm run qa:one -- title   # by id
+npm run qa:one -- 1       # by position
 ```
 
 ## Adding a slide
@@ -64,7 +66,7 @@ npm run qa:one -- 1             # by position
    module.exports = {
      id: "intro",                 // stable; targeted by --only
      notes: "",                   // speaker notes (optional)
-     render(slide, ctx) {         // ctx = { pptx, theme, h }
+     render(slide, ctx) {         // ctx = { pptx, theme, h, slideNumber }
        const { theme, h } = ctx;
        slide.background = { color: theme.PALETTE.bg };
        h.addTitle(slide, "Intro", { caption: "Subtitle" });
@@ -82,8 +84,8 @@ npm run qa:one -- 1             # by position
 
 - A broken slide renders a visible red error card (and logs its id) instead of
   failing the whole build, so the rest of the deck still previews.
-- `src/theme.js` holds placeholder values; palette/fonts/type scale are a
-  later, project-specific decision. No infra depends on the specific values.
+- `src/theme.js` is LOCKED (E-Minimal): palette, fonts, type scale, and
+  geometry are tuned tokens the slides depend on. Change them deliberately.
 - When a design decision repeats across slides, encode it as a helper or theme
   constant rather than duplicating raw positioning.
 - The deck is not finished until the rasterized JPEGs have been inspected for

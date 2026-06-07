@@ -2,9 +2,8 @@
 // Theme — LOCKED: E-Minimal
 //
 // Light content master + cobalt SEMANTIC accent + dark "ultrasound" aim
-// dividers. Locked from the E-Minimal exploration
-// (07_presentation/explorations/eminimal/), which holds the full set of sample
-// layouts this token set was tuned against.
+// dividers. Locked from the E-Minimal exploration this token set was tuned
+// against.
 //
 // Fonts are referenced by name. The deck is presented from PDF for portability,
 // and the QA raster (LibreOffice) needs these installed locally:
