@@ -11,15 +11,15 @@
 // Build it with: npm run qa:template.
 //
 // These slides are copy-paste starting points for real slides, not production
-// content. Real slide modules live in slides/ and are registered in registry.js.
+// content. Real slide modules live in slides/ and are registered in src/registry.js.
 // ---------------------------------------------------------------------------
 
 module.exports = [
-  require("./slides/template/00-title"),
-  require("./slides/template/01-aim-divider"),
-  require("./slides/template/02-system-diagram"),
-  require("./slides/template/03-table"),
-  require("./slides/template/04-two-column-right"),
-  require("./slides/template/05-two-column-left"),
-  require("./slides/template/06-text-bullets"),
+  require("../slides/template/00-title"),
+  require("../slides/template/01-aim-divider"),
+  require("../slides/template/02-system-diagram"),
+  require("../slides/template/03-table"),
+  require("../slides/template/04-two-column-right"),
+  require("../slides/template/05-two-column-left"),
+  require("../slides/template/06-text-bullets"),
 ];

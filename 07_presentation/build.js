@@ -166,7 +166,7 @@ function printOutline(registry) {
 
 async function main() {
   const { only, qa, list, registry: registryPath, out } = parseArgs(process.argv.slice(2));
-  const registry = registryPath ? require(path.resolve(registryPath)) : require("./registry");
+  const registry = registryPath ? require(path.resolve(registryPath)) : require("./src/registry");
   validateRegistry(registry);
 
   if (list) {

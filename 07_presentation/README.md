@@ -10,8 +10,8 @@ preview loop.
 
 ```
 build.js           Build orchestrator (assembles the deck from the registry).
-registry.js        Source of truth for which slides exist and in what order.
 src/
+  registry.js      Source of truth for which slides exist and in what order.
   theme.js         Palette, fonts, slide dimensions (placeholder values for now).
   deck.js          Creates/configures the shared pptx instance.
   helpers.js       Reusable drawing helpers (addTitle, addFooter, addLine, icons).
@@ -73,7 +73,7 @@ npm run qa:one -- 1             # by position
    };
    ```
 
-2. Register it in `registry.js` in the position you want. Ordering lives in the
+2. Register it in `src/registry.js` in the position you want. Ordering lives in the
    registry, not in filenames — reorder by moving lines, not renaming files.
 3. `npm run qa:one -- intro` to preview just that slide; `npm run qa` for the
    full deck.

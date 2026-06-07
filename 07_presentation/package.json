@@ -8,7 +8,7 @@
     "build": "node build.js",
     "qa": "node build.js --qa",
     "qa:one": "node build.js --qa --only",
-    "qa:template": "node build.js --qa --registry registry_template.js --out template",
+    "qa:template": "node build.js --qa --registry src/registry_template.js --out template",
     "list": "node build.js --list",
     "clean": "rm -rf dist qa"
   },
