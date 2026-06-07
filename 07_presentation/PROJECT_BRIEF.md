@@ -76,6 +76,8 @@ Introduce the project and presenter.
 
 Use the title slide to provide a brief one-sentence orientation to the project before beginning the formal background.
 
+State the central contribution in one sentence, for example: "This work tests whether a characterized image-quality signal can serve as a real-time control signal for robotic echocardiographic acquisition." Reuse this same line on the Specific Aims slide, since it doubles as a plain-language statement of the hypothesis (advisor feedback F1 #1; see `ADVISOR_FEEDBACK.md`).
+
 **Unresolved items**
 
 The final approved title, advisor listing, and examination date should be inserted only after they are confirmed.
@@ -286,6 +288,10 @@ The hypothesis contains two linked parts:
 1. A characterized runtime image signal can guide bounded local pose refinement to attain selected views from controlled near-view starts while preserving independently judged diagnostic quality.
 2. Coupling that refinement with adaptive contact-force regulation will improve maintenance duration, recovery behavior, and robustness under disturbance relative to pose-only image feedback.
 
+**Presentation format (confirmed)**
+
+Present this two-part central hypothesis on the main hypothesis slide; it fits the 2–3 minute slot. Keep the advisor's alternate framing, a single central statement plus four sub-hypotheses mapped one-to-one to the three aims, as spoken elaboration and as a backup slide, since the committee is expected to probe the scientific-hypothesis framing directly. See the decisions log in `ADVISOR_FEEDBACK.md` and Feedback 2 Q14.
+
 **Aim sequence**
 
 **Aim 1: Qualify the signal**
@@ -423,6 +429,10 @@ Can the Aim 1 signal guide local view attainment, and does adaptive force coupli
 - Scripted movement to the local search region
 - Bounded local refinement rather than whole-chest autonomous search
 
+**Scope framing (capture basin)**
+
+The near-view-start assumption and the bounded capture basin are introduced and defended here, not in Background or Impact. This is where the committee's "local refinement versus true acquisition" concern is addressed in the main deck, kept matter-of-fact rather than defensive (advisor feedback F2 Q8, Q11, Q13; see the decisions log in `ADVISOR_FEEDBACK.md`).
+
 **Comparator arms**
 
 1. Integrated image-guided pose and adaptive force control
@@ -500,6 +510,10 @@ Aim 3 asks whether the system can:
 - Preserve acoustic coupling
 - Maintain diagnostic quality
 - Recover after imposed loss
+
+**Scope framing (capture basin)**
+
+Maintenance and recovery are evaluated within the bounded capture basin around an attained view. As in Aim 2, the local-refinement scope is stated plainly here rather than foregrounded earlier in the talk, and the deep capture-basin defense is reserved for this section and the rehearse-hard backup slide (advisor feedback F2 Q8, Q11, Q13).
 
 **Primary phantom experiment**
 
@@ -639,6 +653,14 @@ Return to the central engineering problem and contribution.
 
 The project does not seek to produce a deployable autonomous echocardiography system. It seeks to establish the acquisition-side foundation required to study one responsibly: a characterized image signal, an externally judged force-pose controller, and a measured understanding of how that controller behaves under disturbance.
 
+**Closing language (advisor-provided)**
+
+Use the advisor's concluding paragraph as the spine of the verbal close, lightly trimmed for speaking. Preserved verbatim in `ADVISOR_FEEDBACK.md`:
+
+> Successful completion of this work will establish a rigorous foundation for closed-loop robotic echocardiographic acquisition by demonstrating that image-derived feedback can function not merely as a classification output, but as a control-relevant signal capable of guiding adaptive force-pose regulation in real time. By integrating perception, contact mechanics, and robotic control into a disturbance-tolerant acquisition framework, this project addresses a critical bottleneck in cardiac imaging: the dependence on highly specialized operators for reliable image acquisition. Beyond the immediate goal of maintaining diagnostic-quality PLAX, PSAX, and A4C views, the proposed system provides a generalizable framework for future autonomous and shared-autonomy ultrasound platforms. Ultimately, this work may enable expansion to larger view sets, more complex clinical environments, remote and resource-limited settings, and a new generation of intelligent imaging systems that improve access to high-quality cardiovascular diagnostics worldwide.
+
+(Advisor feedback F1 #10 and the concluding paragraph.)
+
 **Likely visual direction**
 
 A simplified return to the system-level aims or contribution diagram, now annotated with the expected outputs of the project.
@@ -683,6 +705,14 @@ Prepare backup slides for anticipated committee questions. Candidate topics incl
 - Detailed fallback and decision rules
 - Prior-system comparison table
 - Optional disturbance modules and their validation requirements
+- Four sub-hypotheses mapped to the three aims (for the scientific-hypothesis question; ADVISOR_FEEDBACK.md Q14)
+- Observability and active-sensing rationale: why a scalar signal is usable despite being non-injective, and how local structure is recovered through probe perturbations (Q12)
+- Threshold sensitivity: how attainment and maintenance metrics behave under small changes in the operating threshold (Q3)
+- Derivative-free control justification: why derivative-free local search rather than gradient-based methods or reinforcement learning (Q4)
+- Signal-validity disentanglement: how a controller failure is distinguished from a signal-coverage failure if controlled views are judged inadequate (Q9)
+- Converge-to-wrong-window example: a concrete local-optimum case and the defenses against it (Q13)
+
+High-priority backups (rehearse hardest): the capture-basin definition and the converge-to-wrong-window example are the committee's main pressure point (Feedback 2 Q8, Q11, Q13). Per the decisions log in `ADVISOR_FEEDBACK.md`, the deep defense of the capture-basin scope is delivered here and in the Aim 2 and Aim 3 framing, not foregrounded in Background or Impact.
 
 Backup content should support answers to likely questions without overloading the main scientific narrative.
 
@@ -728,6 +758,8 @@ If those example presentations are later added to the project assets, they may b
 - Use consistent internal organization across the three aim sections.
 - Keep scope limitations and fallback rules visible rather than hiding them in narration.
 - Avoid overstating autonomy, clinical readiness, or diagnostic capability.
+- Name each core concept ("image-derived feedback," "force-pose control," "closed-loop control") deliberately and avoid repeating the same phrases across slides; lean on the anchor diagram instead (advisor feedback F1 #3).
+- State the bounded claims (not autonomous diagnosis, not sonographer replacement) once, clearly, then focus on what the system does, rather than relitigating the disclaimer throughout the talk (advisor feedback F1 #9).
 - Avoid a rigid template that prevents individual slides from using the layout best suited to their content.
 - Keep detailed protocol and statistical material in backup unless it is necessary to understand the primary test.
 
