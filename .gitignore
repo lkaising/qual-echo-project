@@ -63,3 +63,8 @@ yarn-error.log*
 99_archive/*
 99_archive/**/*
 !99_archive/.gitkeep
+
+# === Presentation build artifacts (07_presentation) ===
+07_presentation/dist/
+07_presentation/qa/
+07_presentation/explorations/**/out/
