@@ -6,13 +6,13 @@ const GEO = {
   gapMarkY: 2.74,
   gapTextY: 2.98, gapTextH: 0.62, gapTextSize: 14, gapLineSpacing: 1.08,
   dividerY: 3.95, dividerW: 1.25,
-  cueY1: 3.6, cueY2: 4.28, cueW: 1,
+  cueY1: 3.72, cueY2: 4.28, cueW: 1,
   contribMarkY: 4.6,
   contribTextY: 4.84, contribTextH: 0.72, contribTextSize: 14, contribLineSpacing: 1.08,
   markD: 0.24, markRingW: 1.4,
   regTopY: 2.78, regTopH: 0.7,
   regBotY: 4.55, regBotH: 0.95,
-  regSize: 12, regSpacing: 1.5, regLineSpacing: 1.12, regGap: 0.25,
+  regSize: 12, regSpacing: 1.5, regLineSpacing: 1.12, regGap: 0.08,
   takeawayY: 6.05, takeawaySize: 16,
 };
 
@@ -56,13 +56,13 @@ module.exports = {
         bottom: [{ text: "THIS PROJECT", options: { breakLine: true } }, { text: "TESTS" }],
       },
       cols: [
-        { anchor: "Control signal", gap: "consumed as a black box", give: "a characterized signal" },
-        { anchor: "Success criterion", gap: "internal target defines success", give: "blinded readers judge diagnostic adequacy" },
-        { anchor: "Robustness", gap: "view reached, then stopped", give: "disturbance-tested maintenance & recovery" },
+        { anchor: "Control signal", gap: "consumed as a black box", give: ["a characterized signal"] },
+        { anchor: "Success criterion", gap: "internal target defines success", give: ["blinded readers judge", "diagnostic adequacy"] },
+        { anchor: "Robustness", gap: "view reached, then stopped", give: ["disturbance-tested", "maintenance & recovery"] },
       ],
       takeaway: [
-        ["Not a missing component: ", 0],
-        ["a precise, testable gap.", 1],
+        ["Not a missing component—", 0],
+        ["three precise, testable requirements.", 1],
       ],
     };
 
@@ -118,9 +118,12 @@ module.exports = {
       // Subtle vertical transition cue (gap flows down into what is tested).
       h.vArrow(slide, cx, GEO.cueY1, GEO.cueY2, { color: PALETTE.muted, width: GEO.cueW });
 
-      // Contribution: solid cobalt dot + accent phrase.
+      // Contribution: solid cobalt dot + accent phrase (explicit line breaks).
       mark(cx, GEO.contribMarkY, "filled");
-      h.text(slide, col.give, {
+      const giveRuns = col.give.map((ln, k) => ({
+        text: ln, options: { breakLine: k < col.give.length - 1 },
+      }));
+      h.text(slide, giveRuns, {
         x: colX, y: GEO.contribTextY, w: colW, h: GEO.contribTextH,
         align: "center", valign: "top", fontFace: FONTS.body, fontSize: GEO.contribTextSize,
         color: PALETTE.accent, lineSpacingMultiple: GEO.contribLineSpacing,
