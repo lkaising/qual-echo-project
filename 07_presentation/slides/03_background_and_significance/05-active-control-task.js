@@ -133,7 +133,8 @@ module.exports = {
     c.cite.forEach((line, i) => {
       h.text(slide, line, {
         x: mx, y: GEO.citeY + i * GEO.citeGap, w: cw, h: GEO.citeH,
-        fontFace: FONTS.body, fontSize: GEO.citeSize, color: PALETTE.muted, valign: "top",
+        align: "right", valign: "top", fontFace: FONTS.body,
+        fontSize: GEO.citeSize, color: PALETTE.muted,
       });
     });
 
