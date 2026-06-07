@@ -1,20 +1,21 @@
 // 07-prior-work-capability-matrix.js
 
 const GEO = {
-  legendY: 1.5, legendH: 0.3, legendSize: 11, legendMarkD: 0.16,
+  legendY: 1.5, legendH: 0.3, legendSize: 11.5,
+  legendMarkGap: 0.1, legendInterGap: 0.35,
 
-  gutterW: 3.0,
-  groupHeaderY: 2.12, groupHeaderH: 0.3, groupHeaderSize: 12, groupHeaderSpacing: 1.5,
-  colHeaderY: 2.5, colHeaderH: 0.5, colHeaderSize: 11, colHeaderLineSpacing: 1.04,
-  headerRuleY: 3.04,
+  gutterW: 2.8,
+  groupHeaderY: 2.0, groupHeaderH: 0.3, groupHeaderSize: 12, groupHeaderSpacing: 1.5,
+  colHeaderY: 2.3, colHeaderH: 0.6, colHeaderSize: 12, colHeaderLineSpacing: 1.04,
+  headerRuleY: 2.92,
 
-  row0Mid: 3.42, rowGap: 0.6,
-  labelSize: 14.5, descSize: 11, labelBoxH: 0.54, labelLineSpacing: 1.05,
-  markD: 0.2, markRingW: 1.1,
+  row0Mid: 3.3, rowGap: 0.6,
+  labelSize: 14.5, descSize: 11.5, labelBoxH: 0.54, labelLineSpacing: 1.05,
+  markD: 0.22, markRingW: 1.4,
 
-  dividerY1: 2.0, dividerY2: 6.05, dividerW: 1.25,
+  dividerY1: 1.9, dividerY2: 5.92, dividerW: 1.25,
 
-  citeY: 6.42, citeGap: 0.2, citeSize: 9, citeH: 0.22,
+  citeY: 6.42, citeGap: 0.17, citeSize: 9, citeH: 0.22,
 };
 
 module.exports = {
@@ -68,8 +69,8 @@ module.exports = {
         ["Runtime", "image signal"],
         ["Force", "regulation"],
         ["Signal qualified", "for control"],
-        ["Independent", "diagnostic eval"],
-        ["Disturbance-tested", "maintenance"],
+        ["External", "diagnostic", "standard"],
+        ["Maintenance", "under", "disturbance"],
       ],
       // marks: full = demonstrated, half = partial/adjacent, open = not established
       rows: [
@@ -78,7 +79,7 @@ module.exports = {
           marks: ["full", "open", "half", "open", "half", "open"],
         },
         {
-          label: "AI scan guidance", desc: "signal to a human operator",
+          label: "AI scan guidance", desc: "image guidance to a human operator",
           marks: ["open", "full", "open", "half", "full", "open"],
         },
         {
@@ -86,7 +87,7 @@ module.exports = {
           marks: ["full", "full", "full", "open", "half", "half"],
         },
         {
-          label: "Cardiac view acquisition", desc: "PLAX / A4C robotic",
+          label: "Cardiac view acquisition", desc: "PLAX · A4C systems",
           marks: ["full", "full", "half", "open", "half", "open"],
         },
         {
@@ -95,13 +96,13 @@ module.exports = {
         },
       ],
       legend: [
-        ["full", "demonstrated"],
-        ["half", "partial or adjacent evidence"],
-        ["open", "not established in the reviewed class"],
+        { state: "full", text: "demonstrated", w: 1.1 },
+        { state: "half", text: "partial or adjacent evidence", w: 2.15 },
+        { state: "open", text: "not established in the reviewed class", w: 2.85 },
       ],
       cite: [
-        "Representative systems by class. Telerobotic echo: Arbeille 2014 [5]. AI scan guidance: Narang 2021 [6]. Non-cardiac autonomy: Su 2024 [7].",
-        "Cardiac view acquisition: Laurent (Echo-Robot) 2025 [8], Zakeri 2026 [9]. Force / image servoing: Tang 2024 [10].",
+        "Representative systems by class. Telerobotic echo: Arbeille 2014 [5]; AI scan guidance: Narang 2021 [6]; Non-cardiac autonomy: Su 2024 [7];",
+        "Cardiac view acquisition: Laurent (Echo-Robot) 2025 [8], Zakeri 2026 [9]; Force / image servoing: Tang 2024 [10].",
       ],
     };
 
@@ -133,16 +134,18 @@ module.exports = {
       });
     };
 
-    // Legend (drawn marks + labels), left-aligned under the title.
-    const legSpots = [mx, mx + 1.6, mx + 4.7];
+    // Legend: one grouped key, chained left to right with a uniform gap so it
+    // reads as a single object. Marks are identical to the matrix marks (same
+    // size, stroke, construction via statusMark at GEO.markD).
     const legMid = GEO.legendY + GEO.legendH / 2;
-    c.legend.forEach(([state, text], i) => {
-      const sx = legSpots[i];
-      statusMark(sx + GEO.legendMarkD / 2, legMid, state, GEO.legendMarkD);
+    let lx = mx;
+    c.legend.forEach(({ state, text, w }) => {
+      statusMark(lx + GEO.markD / 2, legMid, state, GEO.markD);
       h.text(slide, text, {
-        x: sx + GEO.legendMarkD + 0.12, y: GEO.legendY, w: 3.6, h: GEO.legendH,
+        x: lx + GEO.markD + GEO.legendMarkGap, y: GEO.legendY, w, h: GEO.legendH,
         fontFace: FONTS.body, fontSize: GEO.legendSize, color: PALETTE.muted, valign: "middle",
       });
+      lx += GEO.markD + GEO.legendMarkGap + w + GEO.legendInterGap;
     });
 
     // Column-group headers + the cobalt divider that separates the two halves.
@@ -159,10 +162,8 @@ module.exports = {
 
     // Column headers (two-line, stacked) + the hairline rule beneath them.
     c.cols.forEach((lines, i) => {
-      h.text(slide, [
-        { text: lines[0], options: { breakLine: true } },
-        { text: lines[1], options: {} },
-      ], {
+      const runs = lines.map((ln, k) => ({ text: ln, options: { breakLine: k < lines.length - 1 } }));
+      h.text(slide, runs, {
         x: x(i) - colW / 2, y: GEO.colHeaderY, w: colW, h: GEO.colHeaderH,
         align: "center", valign: "bottom", fontFace: FONTS.body, fontSize: GEO.colHeaderSize,
         bold: true, color: PALETTE.muted, lineSpacingMultiple: GEO.colHeaderLineSpacing,

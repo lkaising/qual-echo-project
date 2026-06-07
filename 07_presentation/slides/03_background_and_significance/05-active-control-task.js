@@ -11,7 +11,7 @@ const GEO = {
   firstRowTop: 3.4, rowGap: 0.62,
   leaderW: 1, leadGap: 0.1,
   dot: 0.09,
-  citeY: 6.42, citeGap: 0.2, citeSize: 9, citeH: 0.22,
+  citeY: 6.42, citeGap: 0.17, citeSize: 9, citeH: 0.22,
 };
 
 module.exports = {
