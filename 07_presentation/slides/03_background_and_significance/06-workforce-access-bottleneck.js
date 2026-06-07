@@ -1,28 +1,17 @@
 // 06-workforce-access-bottleneck.js
-// Addresses F1 #7 (translational / access vision) and states the bounded claim
-// once (F1 #9). See ADVISOR_FEEDBACK.md and PROJECT_BRIEF.md section 3.3.
 
 const GEO = {
   subY: 1.55, subH: 0.45, subSize: 14,
-
   groupHeaderY: 2.65, groupHeaderH: 0.3, groupHeaderSize: 12, groupHeaderSpacing: 2,
-
-  // Left group: the matched 2011-to-2021 comparison, two stacked proportional bars.
   labelX: 0.9, labelW: 2.2, labelSize: 13.5, labelLineSpacing: 1.04,
   barOriginX: 3.3, barMaxW: 2.3, barH: 0.17,
-  row1Y: 3.45, rowGap: 0.78, // bar-top of each row
+  row1Y: 3.45, rowGap: 0.78,
   valueGap: 0.14, valueW: 1.5, valueSize: 21,
-
-  // Subtle divider between the comparison and the current-pressure figure.
   dividerX: 7.4, dividerY1: 2.8, dividerY2: 4.5,
-
-  // Right group: the single accented current-pressure indicator.
   vacX: 7.75, vacW: 4.68,
   vacNumY: 3.0, vacNumH: 1.05, vacNumSize: 46,
   vacLabelY: 4.1, vacLabelH: 0.34, vacLabelSize: 15,
   vacSubY: 4.46, vacSubH: 0.3, vacSubSize: 12,
-
-  // Bounded-scope line: quieter than a takeaway so it does not read as the conclusion.
   scopeY: 5.78, scopeSize: 14,
   citeY: 6.42, citeGap: 0.17, citeSize: 9, citeH: 0.2,
 };
@@ -79,7 +68,6 @@ module.exports = {
       fontFace: FONTS.body, fontSize: GEO.subSize, italic: true, color: PALETTE.ink, valign: "top",
     });
 
-    // --- Left group: matched 2011-to-2021 comparison ---------------------------
     h.text(slide, c.groupHeader.toUpperCase(), {
       x: GEO.labelX, y: GEO.groupHeaderY, w: GEO.dividerX - GEO.labelX, h: GEO.groupHeaderH,
       align: "left", valign: "top", fontFace: FONTS.body, fontSize: GEO.groupHeaderSize,
@@ -105,12 +93,10 @@ module.exports = {
       });
     });
 
-    // --- Divider ---------------------------------------------------------------
     h.addLine(slide, GEO.dividerX, GEO.dividerY1, GEO.dividerX, GEO.dividerY2, {
       color: PALETTE.hairline, width: 1,
     });
 
-    // --- Right group: current-pressure indicator (accented) --------------------
     h.text(slide, c.vacHeader.toUpperCase(), {
       x: GEO.vacX, y: GEO.groupHeaderY, w: GEO.vacW, h: GEO.groupHeaderH,
       align: "center", valign: "top", fontFace: FONTS.body, fontSize: GEO.groupHeaderSize,
@@ -130,7 +116,6 @@ module.exports = {
       align: "center", valign: "top", fontFace: FONTS.body, fontSize: GEO.vacSubSize, color: PALETTE.muted,
     });
 
-    // --- Bounded-scope statement + citations -----------------------------------
     h.takeaway(slide, mx, GEO.scopeY, cw, c.takeaway, { label: "Scope:  ", size: GEO.scopeSize });
 
     c.cite.forEach((line, i) => {
