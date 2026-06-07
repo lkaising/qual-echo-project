@@ -2,56 +2,60 @@
 //
 // Background & Significance, support slide 1. Premise of the whole funnel:
 // TTE's diagnostic value begins at acquisition, so every downstream step (the
-// view, its interpretation by human + AI, and the clinical decision) inherits
-// the quality of the acquired view. Lightweight by design (outline: support,
-// not a major visual). Grounds Theme D; answers no advisor F-item directly, and
+// view, then its clinical interpretation and decision) is constrained by the
+// quality of the acquired view. Lightweight by design (outline: support, not a
+// major visual). Grounds Theme D; answers no advisor F-item directly, and
 // deliberately carries no bounded-claims disclaimer or workforce statistics
 // (those belong to the workforce/access slide). See PROJECT_BRIEF.md 3.1.
 
 const GEO = {
+  // Subtitle (custom, slightly higher contrast than a muted caption).
+  subY: 1.6, subH: 0.5, subSize: 14,
   // Four-node strip. cellW is fixed; the inter-cell gap is derived from the
-  // content width so the strip always spans the page evenly.
-  cellW: 2.35,
-  stripTop: 2.98, // icon-row top
-  iconSize: 0.84, iconGap: 0.18,
+  // content width so the strip always spans the page evenly. Enlarged and
+  // raised relative to the first pass to make the workflow the dominant visual.
+  cellW: 2.45,
+  stripTop: 2.7, // icon-row top
+  iconSize: 0.92, iconGap: 0.2,
   arrowInset: 0.62, arrowWidth: 1.5,
-  nameSize: 15, descSize: 12, textH: 1.05, textLineSpacing: 1.16,
-  // Under-bracket grouping the two post-acquisition nodes (3-4).
-  bracketY: 5.18, bracketCap: 0.1, bracketInset: 0.06, bracketWidth: 1,
-  bracketLabelY: 5.26, bracketLabelSize: 12, bracketLabelH: 0.3,
-  takeawayY: 6.06,
+  nameSize: 16, descSize: 13, textH: 0.74, textLineSpacing: 1.16,
+  // lucide stroke-width that matches the bespoke assets' lighter weight.
+  lucideStroke: 1.4,
+  takeawayY: 6.0, // bottom-anchored, preserving the original composition
 };
+
+const SECTION_LABEL = "Background & Significance";
 
 module.exports = {
   id: "bg-clinical-premise",
   notes:
     "Transthoracic echocardiography is the frontline cardiac modality: fast, " +
-    "bedside, no ionizing radiation, and it drives triage and management in the " +
-    "emergency department, the ICU, and the operating room. Every use runs the " +
-    "same chain: a probe acquires a view, the view is interpreted (increasingly " +
-    "with AI assistance), and a clinical decision follows. But the chain is " +
-    "gated at step one. Echo's reach is limited less by interpretation than by " +
-    "acquisition: better interpretation tools, AI, scheduling, or telehealth " +
-    "cannot remove the bedside step of physically acquiring a diagnostic-quality " +
-    "view, and everything downstream inherits how well that view was acquired. " +
-    "(~45 s.)\n\n" +
+    "bedside, no ionizing radiation, and it informs time-sensitive triage and " +
+    "management in the emergency department, the ICU, and the operating room. " +
+    "Every use runs the same chain: a probe acquires a view, the view is " +
+    "interpreted, and a clinical decision follows. But the chain is gated at " +
+    "step one. Echo's reach is limited less by interpretation than by " +
+    "acquisition: better interpretation tools, scheduling, or telehealth cannot " +
+    "remove the bedside step of physically acquiring a diagnostic-quality view, " +
+    "and every downstream interpretation is constrained by how well that view " +
+    "was acquired. (~45 s.)\n\n" +
     "Transition: \"And acquiring that view well is not a one-time placement, it " +
     "is a continuous control task.\"",
   async render(slide, ctx) {
     const { theme, h } = ctx;
-    const { PALETTE, FONTS } = theme;
-    const { SLIDE } = theme;
+    const { PALETTE, FONTS, SLIDE } = theme;
     const mx = SLIDE.marginX;
     const cw = SLIDE.W - 2 * mx;
 
-    // Four nodes, one bespoke icon each (assets/03_background_and_significance).
-    // `focal` marks acquisition as the gate; the rest render a notch lighter so
-    // the emphasis is a grayscale weight story, never an accent-color story.
+    // Four nodes: three bespoke assets plus a lucide eye-in-frame for the
+    // interpretation stage (no bespoke interpretation glyph exists). `accent`
+    // marks acquisition with the slide's single restrained accent: a cobalt
+    // icon. Labels stay uniform so the right side does not read text-heavy.
     const nodes = [
-      { svg: "0311", name: "Patient",                desc: "at bedside",        focal: false },
-      { svg: "0312", name: "Acquisition",            desc: "probe on chest",    focal: true },
-      { svg: "0313", name: "Diagnostic-quality\nview", desc: "",                focal: false },
-      { svg: "0314", name: "Interpretation\n& decision", desc: "human + AI reading", focal: false },
+      { svg: "0311", name: "Patient",           desc: "at bedside" },
+      { svg: "0312", name: "Probe acquisition", desc: "pose + contact", accent: true },
+      { svg: "0313", name: "Diagnostic image",  desc: "view quality" },
+      { lucide: "scan-eye", name: "Clinical interpretation", desc: "decision-making" },
     ];
 
     const n = nodes.length;
@@ -61,22 +65,26 @@ module.exports = {
     const cx = (i) => colX(i) + colW / 2;
 
     slide.background = { color: PALETTE.bg };
-    h.addTitle(slide, "Diagnostic value begins with acquisition", {
-      kicker: "Background & Significance",
-      caption:
-        "Frontline cardiac imaging, informing triage and management across " +
-        "emergency, intensive care, and operative settings.",
+
+    // Title, no kicker (the section label now lives in the footer).
+    h.addTitle(slide, "Diagnostic value begins with acquisition");
+
+    // Subtitle: tighter than a caption and a notch higher in contrast (ink,
+    // not muted), kept subordinate to the Optima title by face, italics, size.
+    h.text(slide, "TTE informs time-sensitive clinical decisions, but every interpretation depends on the acquired view.", {
+      x: mx, y: GEO.subY, w: cw, h: GEO.subH,
+      fontFace: FONTS.body, fontSize: GEO.subSize, italic: true, color: PALETTE.ink, valign: "top",
     });
 
-    // Icons are rasterized at ink (focal) or muted (downstream) so the gate
-    // reads in grayscale without spending the slide's one cobalt accent here.
+    // Acquisition renders in cobalt; the other three in ink. One accent, no
+    // bold/frame piled on top.
     const iconData = await Promise.all(
-      nodes.map((node) =>
-        h.rasterizeAsset(
-          `03_background_and_significance/${node.svg}.svg`,
-          node.focal ? PALETTE.ink : PALETTE.muted
-        )
-      )
+      nodes.map((node) => {
+        const color = node.accent ? PALETTE.accent : PALETTE.ink;
+        return node.lucide
+          ? h.rasterizeIcon(node.lucide, color, undefined, GEO.lucideStroke)
+          : h.rasterizeAsset(`03_background_and_significance/${node.svg}.svg`, color);
+      })
     );
 
     const iconY = GEO.stripTop;
@@ -87,19 +95,10 @@ module.exports = {
         data: iconData[i],
         x: cx(i) - GEO.iconSize / 2, y: iconY, w: GEO.iconSize, h: GEO.iconSize,
       });
-
-      const nameColor = node.focal ? PALETTE.ink : PALETTE.muted;
-      const labelRuns = [{
-        text: node.desc ? `${node.name}\n` : node.name,
-        options: { fontFace: FONTS.body, fontSize: GEO.nameSize, bold: node.focal, color: nameColor },
-      }];
-      if (node.desc) {
-        labelRuns.push({
-          text: node.desc,
-          options: { fontFace: FONTS.body, fontSize: GEO.descSize, color: PALETTE.muted },
-        });
-      }
-      h.text(slide, labelRuns, {
+      h.text(slide, [
+        { text: `${node.name}\n`, options: { fontFace: FONTS.body, fontSize: GEO.nameSize, color: PALETTE.ink } },
+        { text: node.desc, options: { fontFace: FONTS.body, fontSize: GEO.descSize, color: PALETTE.muted } },
+      ], {
         x: colX(i), y: textY, w: colW, h: GEO.textH,
         align: "center", valign: "top", lineSpacingMultiple: GEO.textLineSpacing,
       });
@@ -113,25 +112,13 @@ module.exports = {
       });
     }
 
-    // Under-bracket beneath the two post-acquisition nodes: everything from the
-    // formed view onward inherits the quality of what acquisition produced.
-    const bL = colX(2) + GEO.bracketInset;
-    const bR = colX(3) + colW - GEO.bracketInset;
-    h.addLine(slide, bL, GEO.bracketY, bR, GEO.bracketY, { color: PALETTE.muted, width: GEO.bracketWidth });
-    h.addLine(slide, bL, GEO.bracketY, bL, GEO.bracketY - GEO.bracketCap, { color: PALETTE.muted, width: GEO.bracketWidth });
-    h.addLine(slide, bR, GEO.bracketY, bR, GEO.bracketY - GEO.bracketCap, { color: PALETTE.muted, width: GEO.bracketWidth });
-    h.text(slide, "inherits the acquired view’s quality", {
-      x: bL, y: GEO.bracketLabelY, w: bR - bL, h: GEO.bracketLabelH,
-      fontFace: FONTS.body, fontSize: GEO.bracketLabelSize, color: PALETTE.muted, align: "center", valign: "top",
-    });
-
-    // Slide thesis, the one cobalt accent on the slide.
+    // Slide thesis carries the dependency message (no separate bracket). The
+    // cobalt accent on "Acquisition quality" ties back to the cobalt node.
     h.takeaway(slide, mx, GEO.takeawayY, cw, [
-      ["Interpretation only matters once the view is ", 0],
-      ["acquired well", 1],
-      [".", 0],
+      ["Acquisition quality", 1],
+      [" constrains every downstream interpretation.", 0],
     ]);
 
-    h.addFooter(slide, { right: ctx.slideNumber });
+    h.addFooter(slide, { center: SECTION_LABEL, right: ctx.slideNumber });
   },
 };

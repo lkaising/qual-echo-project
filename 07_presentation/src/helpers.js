@@ -88,12 +88,15 @@ function makeHelpers(pptx) {
   // Recolor a lucide-static SVG icon and rasterize it to a PNG data URI.
   // pptxgenjs embeds rasters reliably but SVG support is patchier, so we
   // pre-render through sharp. Returns a data: URI for slide.addImage.
-  async function rasterizeIcon(name, colorHex = PALETTE.accent, sizePx = COMPONENTS.icon.sizePx) {
+  async function rasterizeIcon(name, colorHex = PALETTE.accent, sizePx = COMPONENTS.icon.sizePx, strokeWidth) {
     // Resolve the package root from its manifest rather than a hardcoded
     // node_modules path, so this survives hoisting / non-local installs.
     const iconsDir = path.join(path.dirname(require.resolve("lucide-static/package.json")), "icons");
     const raw = await fs.readFile(path.join(iconsDir, `${name}.svg`), "utf8");
-    const colored = raw.replace(/stroke="currentColor"/g, `stroke="#${colorHex}"`);
+    let colored = raw.replace(/stroke="currentColor"/g, `stroke="#${colorHex}"`);
+    // lucide ships stroke-width="2" in a 24-unit viewBox, heavier than the
+    // thinner-stroked project assets; let a caller thin it to match alongside.
+    if (strokeWidth != null) colored = colored.replace(/stroke-width="[^"]*"/g, `stroke-width="${strokeWidth}"`);
     const png = await sharp(Buffer.from(colored), { density: COMPONENTS.icon.density })
       // contain preserves aspect for non-square art; the letterbox stays transparent.
       .resize(sizePx, sizePx, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
@@ -164,11 +167,15 @@ function makeHelpers(pptx) {
   }
 
   /**
-   * Subtle footer: name + dept (left), optional slide number (right). Muted, no
-   * rule. Geometry defaults come from COMPONENTS.footer.
+   * Subtle footer: name + dept (left), optional section label (center), optional
+   * slide number (right). Muted, no rule. The center slot carries the deck-wide
+   * section label (e.g. "Background & Significance") so the section the slide
+   * belongs to reads without spending a title kicker. Geometry defaults come
+   * from COMPONENTS.footer.
    *
    * @param {object} [opts]
    * @param {string|null} [opts.left] - left text; omit for FOOTER_LEFT, pass null/"" to suppress.
+   * @param {string} [opts.center] - centered section label; omit to suppress.
    * @param {string|number} [opts.right] - right text (e.g. slide number); omit to suppress.
    * @param {number} [opts.leftW] - left text-box width.
    * @param {number} [opts.numW] - right (slide-number) column width.
@@ -177,6 +184,7 @@ function makeHelpers(pptx) {
   function addFooter(slide, opts = {}) {
     const F = COMPONENTS.footer;
     const left = opts.left !== undefined ? opts.left : FOOTER_LEFT;
+    const center = opts.center;
     const right = opts.right;
     const leftW = opts.leftW ?? F.leftW;
     const numW = opts.numW ?? F.numW;
@@ -188,6 +196,11 @@ function makeHelpers(pptx) {
     };
     if (left) {
       slide.addText(left, { ...base, x: SLIDE.marginX, w: leftW, align: "left" });
+    }
+    if (center) {
+      slide.addText(center, {
+        ...base, x: SLIDE.marginX, w: SLIDE.W - 2 * SLIDE.marginX, align: "center",
+      });
     }
     if (right != null) {
       slide.addText(String(right), {
