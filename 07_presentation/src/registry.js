@@ -15,4 +15,5 @@
 
 module.exports = [
   require("../slides/01_title_slide/01-title"),
+  require("../slides/02_outline_table_of_contents/02-presentation-roadmap"),
 ];
