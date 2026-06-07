@@ -1,10 +1,7 @@
-const { BACKDROP } = require("./_placeholder");
-
 const GEO = {
   labelY: 2.85, labelW: 6, labelSize: 16, labelSpacing: 3,
   titleY: 3.3, titleW: 9.6, titleH: 1.3,
   questionY: 4.85, questionW: 8.8, questionH: 1.0, questionSize: 17,
-  backdropTransparency: 64,
 };
 
 module.exports = {
@@ -18,13 +15,9 @@ module.exports = {
       label: "AIM 2",
       title: "Closed-loop attainment of diagnostic-quality views",
       question: "Can image-guided force-pose control reliably and efficiently attain selected TTE views on a static phantom?",
-      backdrop: BACKDROP,
     };
 
     slide.background = { color: DARK.bg };
-    if (c.backdrop) {
-      slide.addImage({ data: c.backdrop, x: 0, y: 0, w: SLIDE.W, h: SLIDE.H, transparency: GEO.backdropTransparency });
-    }
     if (c.label) {
       h.text(slide, c.label, {
         x: mx, y: GEO.labelY, w: GEO.labelW, h: 0.4, fontFace: FONTS.body,

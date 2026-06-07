@@ -13,7 +13,7 @@ module.exports = {
   notes: "",
   render(slide, ctx) {
     const { theme, h } = ctx;
-    const { PALETTE, FONTS, TYPE, SLIDE, DECK_TITLE, PRESENTER } = theme;
+    const { DARK, FONTS, TYPE, SLIDE, DECK_TITLE, PRESENTER } = theme;
     const mx = SLIDE.marginX;
     const cw = SLIDE.W - 2 * mx;
 
@@ -26,36 +26,26 @@ module.exports = {
       advisor: "Advisor: Dr. Martin Yarmush",
     };
 
-    slide.background = { color: PALETTE.bg };
-
-    // Cobalt kicker — the only accent on the title slide.
+    slide.background = { color: DARK.bg };
     h.text(slide, c.kicker, {
       x: mx, y: GEO.kickerY, w: cw, h: 0.3, fontFace: FONTS.body,
-      fontSize: GEO.kickerSize, color: PALETTE.accent, charSpacing: GEO.kickerSpacing, bold: true,
+      fontSize: GEO.kickerSize, color: DARK.accent, charSpacing: GEO.kickerSpacing, bold: true,
     });
-
-    // Muted org / term line under the kicker.
     h.text(slide, c.org, {
       x: mx, y: GEO.orgY, w: cw, h: 0.3,
-      fontFace: FONTS.body, fontSize: TYPE.kicker, color: PALETTE.muted,
+      fontFace: FONTS.body, fontSize: TYPE.kicker, color: DARK.muted,
     });
-
-    // Optima headline (ink, no accent).
     h.text(slide, c.title, {
       x: mx, y: GEO.titleY, w: cw, h: GEO.titleH, fontFace: FONTS.header,
-      fontSize: TYPE.titleSlide, bold: true, color: PALETTE.ink, valign: "top",
+      fontSize: TYPE.titleSlide, bold: true, color: DARK.ink, valign: "top",
     });
-
-    // Muted subtitle, inset from the right margin so it wraps cleanly.
     h.text(slide, c.subtitle, {
       x: mx, y: GEO.subtitleY, w: cw - GEO.subtitleInset, h: GEO.subtitleH,
-      fontFace: FONTS.body, fontSize: TYPE.subtitle, color: PALETTE.muted, valign: "top",
+      fontFace: FONTS.body, fontSize: TYPE.subtitle, color: DARK.muted, valign: "top",
     });
-
-    // Presenter (ink, bold) + advisor (muted) byline, anchored low.
     h.text(slide, [
-      { text: c.presenter + "    ", options: { color: PALETTE.ink, bold: true } },
-      { text: c.advisor, options: { color: PALETTE.muted } },
+      { text: c.presenter + "    ", options: { color: DARK.ink, bold: true } },
+      { text: c.advisor, options: { color: DARK.muted } },
     ], { x: mx, y: GEO.bylineY, w: cw, h: 0.4, fontFace: FONTS.body, fontSize: GEO.bylineSize });
   },
 };
