@@ -19,4 +19,5 @@ module.exports = [
   require("../slides/03_background_and_significance/03-background-and-significance-divider"),
   require("../slides/03_background_and_significance/04-clinical-premise"),
   require("../slides/03_background_and_significance/05-active-control-task"),
+  require("../slides/03_background_and_significance/06-workforce-access-bottleneck"),
 ];
