@@ -79,10 +79,11 @@ const COMPONENTS = {
   },
   // Subtle functional footer (addFooter).
   footer: {
-    bottomOffset: 0.46, // SLIDE.H - bottomOffset = footer-text top
-    height: 0.25,       // footer text-box height
-    leftW: 9,           // left (name/dept) text-box width
-    numW: 1,            // right (slide-number) column width
+    bottomOffset: 0.46,  // SLIDE.H - bottomOffset = footer-text top
+    height: 0.25,        // footer text-box height
+    leftW: 9,            // left (name/dept) text-box width
+    numW: 1,             // right (slide-number) column width
+    centerSpacing: 1.5,  // tracking for the uppercased center section label
   },
   // Straight-line helper (addLine).
   line: {

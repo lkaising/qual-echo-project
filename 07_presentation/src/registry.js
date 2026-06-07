@@ -16,4 +16,10 @@
 module.exports = [
   require("../slides/01_title_slide/01-title"),
   require("../slides/02_outline_table_of_contents/02-presentation-roadmap"),
+  require("../slides/03_background_and_significance/03-background-and-significance-divider"),
+  require("../slides/03_background_and_significance/04-clinical-premise"),
+  require("../slides/03_background_and_significance/05-active-control-task"),
+  require("../slides/03_background_and_significance/06-workforce-access-bottleneck"),
+  require("../slides/03_background_and_significance/07-prior-work-capability-matrix"),
+  require("../slides/03_background_and_significance/08-the-unresolved-gap"),
 ];

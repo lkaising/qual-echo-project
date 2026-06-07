@@ -239,7 +239,7 @@ Status values: `planned` (slide intended, not built), `planned (backup)` (lives 
 | F1 #2 | Closed-loop concept figure (Image to Score to Controller to Motion to Image) | `concept-loop` (new anchor slide) | planned |
 | F1 #3 | Reduce repetition of stock phrases | — | delivery/design rule |
 | F1 #4 | Shorten methodology, push stats to backup | `aim1-*`, `aim2-*`, `aim3-*`, `backup-*` | planned |
-| F1 #5 | Clinical rationale for the three views | `view-rationale` (or `bg-clinical`) | planned |
+| F1 #5 | Clinical rationale for the three views | `view-rationale` | planned (distinct from `bg-clinical-premise`, which is premise only) |
 | F1 #6 | Innovation is image quality as a control variable | `innovation` | planned (already in brief) |
 | F1 #7 | Translational / access vision | `bg-workforce`, `impact-overview` | planned |
 | F1 #8 | Difficult patients as future scope | `aim3-*`, `future` | planned (already in brief) |
