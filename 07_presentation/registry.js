@@ -13,5 +13,5 @@
 // ---------------------------------------------------------------------------
 
 module.exports = [
-  require("./slides/00-placeholder"),
+  require("./slides/01-title"),
 ];
