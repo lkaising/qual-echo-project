@@ -3,18 +3,14 @@
 const GEO = {
   legendY: 1.5, legendH: 0.3, legendSize: 11.5,
   legendMarkGap: 0.1, legendInterGap: 0.35,
-
   gutterW: 2.8,
   groupHeaderY: 2.0, groupHeaderH: 0.3, groupHeaderSize: 12, groupHeaderSpacing: 1.5,
   colHeaderY: 2.3, colHeaderH: 0.6, colHeaderSize: 12, colHeaderLineSpacing: 1.04,
   headerRuleY: 2.92,
-
   row0Mid: 3.3, rowGap: 0.6,
   labelSize: 14.5, descSize: 11.5, labelBoxH: 0.54, labelLineSpacing: 1.05,
   markD: 0.22, markRingW: 1.4,
-
   dividerY1: 1.9, dividerY2: 5.92, dividerW: 1.25,
-
   citeY: 6.42, citeGap: 0.17, citeSize: 9, citeH: 0.22,
 };
 
@@ -50,13 +46,11 @@ module.exports = {
     const { PALETTE, FONTS, SLIDE } = theme;
     const mx = SLIDE.marginX;
     const cw = SLIDE.W - 2 * mx;
-
     const gridX = mx + GEO.gutterW;
     const gridW = cw - GEO.gutterW;
     const colW = gridW / 6;
-    const x = (i) => gridX + (i + 0.5) * colW; // cell center
-    const dividerX = gridX + 3 * colW; // boundary between ingredients and closure
-
+    const x = (i) => gridX + (i + 0.5) * colW;
+    const dividerX = gridX + 3 * colW;
     const c = {
       section: "Background & Significance",
       title: "The barrier is integration, not invention",
@@ -72,7 +66,6 @@ module.exports = {
         ["External", "diagnostic", "standard"],
         ["Maintenance", "under", "disturbance"],
       ],
-      // marks: full = demonstrated, half = partial/adjacent, open = not established
       rows: [
         {
           label: "Telerobotic echo", desc: "robot-mediated, human-controlled",
@@ -109,9 +102,6 @@ module.exports = {
     slide.background = { color: PALETTE.bg };
     h.addTitle(slide, c.title);
 
-    // Status mark: full disc (ink), half Harvey-ball (muted left semicircle +
-    // ring), or open ring. The half's filled left semicircle is what separates
-    // partial from open at projection scale.
     const statusMark = (cx, cy, state, d) => {
       const r = d / 2;
       if (state === "full") {
@@ -134,9 +124,6 @@ module.exports = {
       });
     };
 
-    // Legend: one grouped key, chained left to right with a uniform gap so it
-    // reads as a single object. Marks are identical to the matrix marks (same
-    // size, stroke, construction via statusMark at GEO.markD).
     const legMid = GEO.legendY + GEO.legendH / 2;
     let lx = mx;
     c.legend.forEach(({ state, text, w }) => {
@@ -148,7 +135,6 @@ module.exports = {
       lx += GEO.markD + GEO.legendMarkGap + w + GEO.legendInterGap;
     });
 
-    // Column-group headers + the cobalt divider that separates the two halves.
     c.groups.forEach((g, gi) => {
       h.text(slide, g.label.toUpperCase(), {
         x: gridX + gi * 3 * colW, y: GEO.groupHeaderY, w: 3 * colW, h: GEO.groupHeaderH,
@@ -160,7 +146,6 @@ module.exports = {
       color: PALETTE.accent, width: GEO.dividerW,
     });
 
-    // Column headers (two-line, stacked) + the hairline rule beneath them.
     c.cols.forEach((lines, i) => {
       const runs = lines.map((ln, k) => ({ text: ln, options: { breakLine: k < lines.length - 1 } }));
       h.text(slide, runs, {
@@ -173,7 +158,6 @@ module.exports = {
       color: PALETTE.hairline, width: 1,
     });
 
-    // Rows: a two-line class label in the gutter + six status marks.
     c.rows.forEach((r, ri) => {
       const rowMid = GEO.row0Mid + ri * GEO.rowGap;
       h.text(slide, [
