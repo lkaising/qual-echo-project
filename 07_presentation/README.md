@@ -16,11 +16,18 @@ src/
   theme.js             Palette, fonts, type scale, geometry, deck identity (LOCKED: E-Minimal).
   deck.js              Creates/configures the shared pptx instance.
   helpers.js           Reusable drawing helpers (addTitle, addFooter, addLine, icons).
-slides/                One file per slide. Tiny modules; the heavy lifting is shared.
+slides/                One folder per deck section (01_title_slide/, 02_outline.../, ...);
+                       each holds its slide modules as <nn>-<name>.js files. Tiny
+                       modules; the heavy lifting is shared.
   template/            Copy-paste layout archetypes (the qa:template deck).
 assets/                Images, figures, logos, icons, fonts.
 PROJECT_BRIEF.md       Purpose, audience, slide count, content, design notes.
 ```
+
+Section folders follow `<nn>_<section_name>` (lowercase, `&` → `and`, slashes and
+spaces → `_`), mirroring the deck sections in `PROJECT_BRIEF.md`. Empty sections
+hold a `.gitkeep` placeholder until their first real slide lands; remove the
+`.gitkeep` once a module is added.
 
 `dist/` (generated `.pptx`/`.pdf`) and `qa/` (rasterized JPEGs) are created by
 the build and gitignored, so they don't appear in the tracked tree.
@@ -60,7 +67,8 @@ npm run qa:one -- 1       # by position
 
 ## Adding a slide
 
-1. Create `slides/<nn>-<name>.js` exporting a slide module:
+1. Create `slides/<nn>_<section>/<nn>-<name>.js` inside the relevant section
+   folder, exporting a slide module:
 
    ```js
    module.exports = {
@@ -75,8 +83,11 @@ npm run qa:one -- 1       # by position
    };
    ```
 
-2. Register it in `src/registry.js` in the position you want. Ordering lives in the
-   registry, not in filenames — reorder by moving lines, not renaming files.
+   If the section folder still has a `.gitkeep` placeholder, delete it now that
+   it holds a real module.
+2. Register it in `src/registry.js` in the position you want, requiring its full
+   path (e.g. `require("../slides/01_title_slide/01-title")`). Ordering lives in
+   the registry, not in filenames — reorder by moving lines, not renaming files.
 3. `npm run qa:one -- intro` to preview just that slide; `npm run qa` for the
    full deck.
 
