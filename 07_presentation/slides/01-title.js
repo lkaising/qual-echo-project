@@ -1,12 +1,5 @@
-// Production title slide — E-Minimal title master.
-//
-// Muted cobalt kicker (the one accent on this slide) over a muted org line,
-// a large Optima headline, a muted subtitle inset from the right margin, and
-// a presenter/advisor byline anchored low. Deck identity (title, presenter)
-// comes from theme constants; no footer on the title slide.
-//
-// Geometry mirrors the tuned title template (slides/template/00-title.js); the
-// real content is the same headline and subtitle, so the layout carries over.
+// 01-title.js
+
 const GEO = {
   kickerY: 2.05, kickerSize: 13, kickerSpacing: 2.5,
   orgY: 2.39,
