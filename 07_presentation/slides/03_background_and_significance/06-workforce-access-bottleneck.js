@@ -7,7 +7,7 @@ const GEO = {
   barOriginX: 3.3, barMaxW: 2.3, barH: 0.17,
   row1Y: 3.45, rowGap: 0.78,
   valueGap: 0.14, valueW: 1.5, valueSize: 21,
-  dividerX: 7.4, dividerY1: 2.8, dividerY2: 4.5,
+  dividerX: 7.4, dividerY1: 2.8, dividerY2: 4.8,
   vacX: 7.75, vacW: 4.68,
   vacNumY: 3.0, vacNumH: 1.05, vacNumSize: 46,
   vacLabelY: 4.1, vacLabelH: 0.34, vacLabelSize: 15,
