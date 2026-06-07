@@ -1,23 +1,16 @@
 // 05-active-control-task.js
 
 const GEO = {
-  // Square illustration (032.svg), horizontally centered, used as-is.
   img: { s: 4.5, y: 1.72 },
   imgRes: 1600,
-
-  // Two gutter columns flanking the illustration carry the label groups.
   gutterW: 3.0,
-  leftTextX: 0.9,    // left group: right-aligned in [leftTextX, leftTextX + gutterW]
-  rightTextX: 9.43,  // right group: left-aligned in [rightTextX, rightTextX + gutterW]
-
+  leftTextX: 0.9,
+  rightTextX: 9.43,
   headerY: 2.62, headerSize: 12, headerSpacing: 2, headerH: 0.3,
-
   labelSize: 15, labelH: 0.4,
-  firstRowTop: 3.4, rowGap: 0.62, // three stacked rows per side
-
-  leaderW: 1, leadGap: 0.1,       // leader starts this far from the text edge
-  dot: 0.09,                      // marker diameter at the leader target
-
+  firstRowTop: 3.4, rowGap: 0.62,
+  leaderW: 1, leadGap: 0.1,
+  dot: 0.09,
   citeY: 6.42, citeGap: 0.2, citeSize: 9, citeH: 0.22,
 };
 
@@ -41,32 +34,28 @@ module.exports = {
     const { PALETTE, FONTS, SLIDE } = theme;
     const mx = SLIDE.marginX;
     const cw = SLIDE.W - 2 * mx;
-
     const S = GEO.img.s;
     const imgX = (SLIDE.W - S) / 2;
     const imgY = GEO.img.y;
-    const fxp = (fx) => imgX + fx * S; // illustration-fraction -> slide x
-    const fyp = (fy) => imgY + fy * S; // illustration-fraction -> slide y
-
+    const fxp = (fx) => imgX + fx * S;
+    const fyp = (fy) => imgY + fy * S;
     const c = {
       section: "Background & Significance",
       title: "Acquisition is a continuous control task",
-      // Operator-regulated variables cluster at the probe / hand / coupling patch.
       regulated: {
         header: "Operator regulates",
         items: [
-          { text: "Pose", fx: 0.567, fy: 0.478 },          // probe body / handle (orientation)
-          { text: "Contact force", fx: 0.56, fy: 0.52 },    // probe pressed against the chest
-          { text: "Acoustic coupling", fx: 0.522, fy: 0.538 }, // probe-skin interface, offset from contact
+          { text: "Pose", fx: 0.567, fy: 0.478 },
+          { text: "Contact force", fx: 0.56, fy: 0.52 },
+          { text: "Acoustic coupling", fx: 0.522, fy: 0.538 },
         ],
       },
-      // Anatomy and motion disturbances spread across the thoracic region.
       anatomy: {
         header: "Anatomy & motion",
         items: [
-          { text: "Rib shadowing", fx: 0.605, fy: 0.465 },    // upper chest near the acoustic window
-          { text: "Cardiac motion", fx: 0.59, fy: 0.505 },    // central thorax, beneath the probe
-          { text: "Respiratory motion", fx: 0.59, fy: 0.55 },  // outer / lower chest-wall contour
+          { text: "Rib shadowing", fx: 0.605, fy: 0.465 },
+          { text: "Cardiac motion", fx: 0.59, fy: 0.505 },
+          { text: "Respiratory motion", fx: 0.59, fy: 0.55 },
         ],
       },
       cite: [
@@ -78,7 +67,6 @@ module.exports = {
     slide.background = { color: PALETTE.bg };
     h.addTitle(slide, c.title);
 
-    // 032.svg has no currentColor, so rasterizeAsset embeds it unchanged (full color).
     const imgData = await h.rasterizeAsset(
       "03_background_and_significance/032.svg", PALETTE.ink, GEO.imgRes
     );
@@ -93,7 +81,6 @@ module.exports = {
         fill: { color }, line: { type: "none" },
       });
 
-    // Group headers, one over each gutter column.
     h.text(slide, c.regulated.header.toUpperCase(), {
       x: GEO.leftTextX, y: GEO.headerY, w: GEO.gutterW, h: GEO.headerH,
       align: "right", valign: "top", fontFace: FONTS.body, fontSize: GEO.headerSize,
@@ -105,7 +92,6 @@ module.exports = {
       bold: true, color: PALETTE.muted, charSpacing: GEO.headerSpacing,
     });
 
-    // Left group (regulated): cobalt leader + marker, ink text, right-aligned.
     const leftLeadX = GEO.leftTextX + GEO.gutterW + GEO.leadGap;
     c.regulated.items.forEach((it, i) => {
       const tgx = fxp(it.fx), tgy = fyp(it.fy);
@@ -117,7 +103,6 @@ module.exports = {
       });
     });
 
-    // Right group (anatomy): muted leader + marker, muted text, left-aligned.
     const rightLeadX = GEO.rightTextX - GEO.leadGap;
     c.anatomy.items.forEach((it, i) => {
       const tgx = fxp(it.fx), tgy = fyp(it.fy);
@@ -129,7 +114,6 @@ module.exports = {
       });
     });
 
-    // Proposal citation + illustration attribution (muted source note).
     c.cite.forEach((line, i) => {
       h.text(slide, line, {
         x: mx, y: GEO.citeY + i * GEO.citeGap, w: cw, h: GEO.citeH,
