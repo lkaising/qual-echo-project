@@ -22,4 +22,5 @@ module.exports = [
   require("../slides/template/04-two-column-right"),
   require("../slides/template/05-two-column-left"),
   require("../slides/template/06-text-bullets"),
+  require("../slides/template/07-icon-row"),
 ];
