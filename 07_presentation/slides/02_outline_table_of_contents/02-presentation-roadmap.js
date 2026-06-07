@@ -5,13 +5,15 @@
 // Aim band (light panel fill). One shared 3-column grid; the framing items and
 // the three Aim blocks align to the same column centers, then converge into a
 // single full-width impact bar under a hairline. Reading direction is clarified
-// by small muted lucide outline chevrons (down between acts, right between
-// aims) sized to sit within the transition space, not to create it. No cobalt,
-// no boxes, no cards: neutral tone, spacing, and a single rule carry the
-// hierarchy so the slide stays a roadmap, not a system diagram.
+// by small muted lucide chevron-down outlines between acts, sized to sit within
+// the transition space, not to create it. Within the Aim band the left-to-right
+// order is self-evident, so no between-column connectors are drawn. Entries are
+// unweighted: hierarchy comes from the rounded panel, scale, spacing, and the
+// act labels, not from bolding. No cobalt, no cards, so the slide stays a
+// roadmap, not a system diagram.
 //
 // render() is async because rasterizeIcon is async; build.js awaits it, so the
-// two chevrons are resolved up front and then placed.
+// chevron is resolved up front and then placed.
 
 const GEO = {
   colGap: 0.45,                 // gutter in the shared 3-column grid
@@ -25,20 +27,19 @@ const GEO = {
 
   // Aim band (panel fill) — dominant, ~15% shorter than before, contents
   // vertically centered; label hugs the tag/title units.
-  panelY: 2.96, panelH: 2.08,
+  panelY: 2.96, panelH: 2.08, panelRadius: 0.12,
   aimActY: 3.38,                            // "TEST THE HYPOTHESIS"
   aimTagY: 3.80, aimTagSize: 12, aimTagSpacing: 2.5,
-  aimTitleY: 4.08, aimTitleH: 0.62, aimTitleSize: 18, aimTitleSpacing: 1.08,
+  aimTitleY: 4.08, aimTitleH: 0.62, aimTitleSize: 15, aimTitleSpacing: 1.08,
 
   // Impact band — full-width hairline, then label + resolution drawn close.
   impactHairY: 5.48,
   impactActY: 5.60,
-  impactTextY: 5.88, impactTextH: 0.42, impactSize: 18,
+  impactTextY: 5.88, impactTextH: 0.42, impactSize: 15,
 
   // Navigation chevrons (muted lucide outlines, subordinate).
   navSize: 0.3,
   chevDown1CY: 2.74,            // frame -> aims
-  chevRightCY: 4.34,           // centered on the two-line aim titles
   chevDown2CY: 5.26,           // aims -> impact
 };
 
@@ -65,13 +66,9 @@ module.exports = {
     const cw = SLIDE.W - 2 * mx;
     const cxMid = SLIDE.W / 2;
 
-    // Shared 3-column grid: column x-starts and the two gap centers.
+    // Shared 3-column grid: column x-starts.
     const colW = (cw - 2 * GEO.colGap) / 3;
     const colX = [0, 1, 2].map((i) => mx + i * (colW + GEO.colGap));
-    const gapC = [
-      (colX[0] + colW + colX[1]) / 2,
-      (colX[1] + colW + colX[2]) / 2,
-    ];
 
     const c = {
       title: "Presentation Roadmap",
@@ -95,11 +92,8 @@ module.exports = {
         color: PALETTE.muted, charSpacing: GEO.actSpacing,
       });
 
-    // Resolve the two nav chevrons up front (muted, structural), then reuse.
-    const [chevDown, chevRight] = await Promise.all([
-      h.rasterizeIcon("chevron-down", PALETTE.muted),
-      h.rasterizeIcon("chevron-right", PALETTE.muted),
-    ]);
+    // Resolve the down chevron up front (muted, structural), then reuse.
+    const chevDown = await h.rasterizeIcon("chevron-down", PALETTE.muted);
     const placeIcon = (data, cx, cy) =>
       slide.addImage({ data, x: cx - GEO.navSize / 2, y: cy - GEO.navSize / 2, w: GEO.navSize, h: GEO.navSize });
 
@@ -118,8 +112,8 @@ module.exports = {
 
     placeIcon(chevDown, cxMid, GEO.chevDown1CY);
 
-    // --- Band 2: test the hypothesis (dominant, panel fill) ----------------
-    h.rect(slide, mx, GEO.panelY, cw, GEO.panelH, { fill: PALETTE.panel });
+    // --- Band 2: test the hypothesis (dominant, rounded panel fill) --------
+    h.rect(slide, mx, GEO.panelY, cw, GEO.panelH, { fill: PALETTE.panel, round: true, radius: GEO.panelRadius });
     actLabel(c.aimAct, GEO.aimActY);
     c.aims.forEach((a, i) => {
       h.text(slide, a.tag.toUpperCase(), {
@@ -130,20 +124,19 @@ module.exports = {
       h.text(slide, a.title, {
         x: colX[i], y: GEO.aimTitleY, w: colW, h: GEO.aimTitleH,
         align: "center", valign: "top", fontFace: FONTS.body,
-        fontSize: GEO.aimTitleSize, bold: true, color: PALETTE.ink, lineSpacingMultiple: GEO.aimTitleSpacing,
+        fontSize: GEO.aimTitleSize, color: PALETTE.ink, lineSpacingMultiple: GEO.aimTitleSpacing,
       });
     });
-    gapC.forEach((cx) => placeIcon(chevRight, cx, GEO.chevRightCY));
 
     placeIcon(chevDown, cxMid, GEO.chevDown2CY);
 
     // --- Band 3: interpret the contribution (full-width resolution) --------
-    h.addLine(slide, mx, GEO.impactHairY, mx + cw, GEO.impactHairY, { color: PALETTE.hairline, width: 0.75 });
+    // h.addLine(slide, mx, GEO.impactHairY, mx + cw, GEO.impactHairY, { color: PALETTE.hairline, width: 0.75 });
     actLabel(c.impactAct, GEO.impactActY);
     h.text(slide, c.impact, {
       x: mx, y: GEO.impactTextY, w: cw, h: GEO.impactTextH,
       align: "center", valign: "top", fontFace: FONTS.body,
-      fontSize: GEO.impactSize, bold: true, color: PALETTE.ink,
+      fontSize: GEO.impactSize, color: PALETTE.ink,
     });
 
     h.addFooter(slide, { right: ctx.slideNumber });
