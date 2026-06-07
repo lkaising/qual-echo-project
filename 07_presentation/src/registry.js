@@ -16,5 +16,6 @@
 module.exports = [
   require("../slides/01_title_slide/01-title"),
   require("../slides/02_outline_table_of_contents/02-presentation-roadmap"),
-  require("../slides/03_background_and_significance/03-clinical-premise"),
+  require("../slides/03_background_and_significance/03-background-and-significance-divider"),
+  require("../slides/03_background_and_significance/04-clinical-premise"),
 ];
