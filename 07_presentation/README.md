@@ -19,7 +19,7 @@ src/
 slides/                One folder per deck section (01_title_slide/, 02_outline.../, ...);
                        each holds its slide modules as <nn>-<name>.js files. Tiny
                        modules; the heavy lifting is shared.
-  template/            Copy-paste layout archetypes (the qa:template deck).
+  00_template/         Copy-paste layout archetypes (the qa:template deck).
 assets/                Images, figures, logos, icons, fonts.
 PROJECT_BRIEF.md       Purpose, audience, slide count, content, design notes.
 ```
