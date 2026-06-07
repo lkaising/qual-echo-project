@@ -11,8 +11,8 @@ const GEO = {
   kickerY: 2.05, kickerSize: 13, kickerSpacing: 2.5,
   orgY: 2.39,
   titleY: 3.05, titleH: 1.5,
-  subtitleY: 4.55, subtitleInset: 1.5, subtitleH: 0.9,
-  bylineY: 6.45, bylineSize: 14,
+  subtitleY: 4.55, subtitleInset: 0.2, subtitleH: 0.9,
+  bylineY: 6.15, bylineSize: 14,
 };
 
 module.exports = {
@@ -26,7 +26,7 @@ module.exports = {
 
     const c = {
       kicker: "PHD QUALIFYING EXAMINATION",
-      org: "Rutgers Biomedical Engineering  ·  June 10th, 2026",
+      org: "Rutgers Biomedical Engineering  ·  June 10, 2026",
       title: DECK_TITLE,
       subtitle: "A control-ready image-quality signal for adaptive force-pose acquisition of transthoracic views",
       presenter: PRESENTER,
