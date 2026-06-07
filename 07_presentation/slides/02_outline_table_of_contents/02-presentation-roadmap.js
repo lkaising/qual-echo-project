@@ -1,22 +1,44 @@
 // 02-presentation-roadmap.js
 //
-// Light content slide. Roadmap as a grouped numbered list: three act-labels
-// (Establish -> Test -> Interpret) over their sections. No boxes, no arrows,
-// no accent: the three aims are lifted only by the center grouping and a bold
-// "Aim N" label, keeping cobalt reserved for its semantic uses elsewhere.
+// Light content slide. Full-width three-band roadmap: a restrained project-
+// framing band and a concluding impact destination bracket a tonally dominant
+// Aim band (light panel fill). One shared 3-column grid; the framing items and
+// the three Aim blocks align to the same column centers, then converge into a
+// single full-width impact bar. Progression reads down the page (a thin muted
+// arrow between acts) and across the Aim band (small muted chevrons between
+// aims). No cobalt, no boxes, no cards: neutral tone and spacing carry the
+// hierarchy so the slide stays a roadmap, not a system diagram.
 
 const GEO = {
-  colX: 1.0,          // left edge: group labels and numerals share this column
-  textIndent: 0.5,    // numeral -> item text gutter
-  numW: 0.5,
-  topGap: 0.18,       // title bottom -> first group label
-  labelH: 0.32,       // group-label line height
-  labelGap: 0.06,     // group label -> first item
-  itemStep: 0.44,     // vertical pitch between items
-  groupGap: 0.32,     // extra space, last item -> next group label
-  labelSize: 13, labelSpacing: 2,
-  numSize: 14, itemSize: 18,
-  numNudge: 0.02,     // drop the smaller numeral onto the item's optical top
+  colGap: 0.45,        // gutter in the shared 3-column grid
+
+  // Shared act-label (kicker) style.
+  actSize: 12, actSpacing: 2.5, actH: 0.3,
+
+  // Framing band (no fill) — restrained.
+  frameActY: 1.42,
+  frameItemY: 1.86, frameItemH: 0.66, frameItemSize: 15,
+
+  // Down arrow: framing -> aims.
+  arrow1: [2.58, 2.84],
+
+  // Aim band (panel fill). Heights are a starting point, tuned by eye.
+  panelY: 2.90, panelH: 2.46,
+  aimActY: 3.35,                         // "TEST THE HYPOTHESIS"
+  aimTagY: 3.93, aimTagSize: 12, aimTagSpacing: 2.5,
+  aimTitleY: 4.28, aimTitleH: 0.9, aimTitleSize: 20,
+  chevCY: 4.40,                          // vertical center of the right chevrons
+
+  // Down arrow: aims -> impact.
+  arrow2: [5.46, 5.72],
+
+  // Impact destination band (full width).
+  impactActY: 5.84,
+  impactTextY: 6.24, impactTextH: 0.5, impactSize: 18,
+
+  // Progression-cue geometry (thin, muted, subordinate).
+  arrowW: 1.25,
+  chevDX: 0.07, chevDY: 0.11, chevW: 1.5,
 };
 
 module.exports = {
@@ -39,66 +61,85 @@ module.exports = {
     const { theme, h } = ctx;
     const { PALETTE, FONTS, SLIDE } = theme;
     const mx = SLIDE.marginX;
-    const textX = GEO.colX + GEO.textIndent;
-    const textW = SLIDE.W - mx - textX;
+    const cw = SLIDE.W - 2 * mx;
+    const cxMid = SLIDE.W / 2;
+
+    // Shared 3-column grid: column x-starts, centers, and the two gap centers.
+    const colW = (cw - 2 * GEO.colGap) / 3;
+    const colX = [0, 1, 2].map((i) => mx + i * (colW + GEO.colGap));
+    const gapC = [
+      (colX[0] + colW + colX[1]) / 2,
+      (colX[1] + colW + colX[2]) / 2,
+    ];
 
     const c = {
       title: "Presentation Roadmap",
-      groups: [
-        {
-          label: "Establish the problem",
-          items: [
-            { n: 1, text: "Background & Significance" },
-            { n: 2, text: "Innovation" },
-            { n: 3, text: "Central Hypothesis & Specific Aims" },
-          ],
-        },
-        {
-          label: "Test the hypothesis",
-          items: [
-            { n: 4, aim: "Aim 1", rest: " – Qualify the runtime signal" },
-            { n: 5, aim: "Aim 2", rest: " – Diagnostic-view attainment" },
-            { n: 6, aim: "Aim 3", rest: " – Maintenance & recovery" },
-          ],
-        },
-        {
-          label: "Interpret the contribution",
-          items: [{ n: 7, text: "Overall Impact & Future Directions" }],
-        },
+      frameAct: "Frame the project",
+      frame: ["Background & Significance", "Innovation", "Central Hypothesis & Specific Aims"],
+      aimAct: "Test the hypothesis",
+      aims: [
+        { tag: "Aim 1", title: "Qualify the runtime signal" },
+        { tag: "Aim 2", title: "Diagnostic-view attainment" },
+        { tag: "Aim 3", title: "Maintenance & recovery" },
       ],
+      impactAct: "Interpret the contribution",
+      impact: "Overall Impact & Future Directions",
+    };
+
+    // Centered muted act label spanning the full content width.
+    const actLabel = (str, y) =>
+      h.text(slide, str.toUpperCase(), {
+        x: mx, y, w: cw, h: GEO.actH, align: "center", valign: "top",
+        fontFace: FONTS.body, fontSize: GEO.actSize, bold: true,
+        color: PALETTE.muted, charSpacing: GEO.actSpacing,
+      });
+
+    // Small right-pointing chevron ">" centered on (cx, cy): two thin lines.
+    const chevron = (cx, cy) => {
+      h.addLine(slide, cx - GEO.chevDX, cy - GEO.chevDY, cx + GEO.chevDX, cy, { color: PALETTE.muted, width: GEO.chevW });
+      h.addLine(slide, cx + GEO.chevDX, cy, cx - GEO.chevDX, cy + GEO.chevDY, { color: PALETTE.muted, width: GEO.chevW });
     };
 
     slide.background = { color: PALETTE.bg };
-    const top = h.addTitle(slide, c.title); // no kicker per spec
+    h.addTitle(slide, c.title); // no kicker per spec
 
-    let y = top + GEO.topGap;
-    c.groups.forEach((g, gi) => {
-      h.text(slide, g.label.toUpperCase(), {
-        x: GEO.colX, y, w: SLIDE.W - mx - GEO.colX, h: GEO.labelH,
-        fontFace: FONTS.body, fontSize: GEO.labelSize, bold: true,
-        color: PALETTE.muted, charSpacing: GEO.labelSpacing, valign: "top",
+    // --- Band 1: frame the project (restrained, no fill) -------------------
+    actLabel(c.frameAct, GEO.frameActY);
+    c.frame.forEach((item, i) => {
+      h.text(slide, item, {
+        x: colX[i], y: GEO.frameItemY, w: colW, h: GEO.frameItemH,
+        align: "center", valign: "top", fontFace: FONTS.body,
+        fontSize: GEO.frameItemSize, color: PALETTE.ink,
       });
-      y += GEO.labelH + GEO.labelGap;
+    });
 
-      g.items.forEach((it) => {
-        h.text(slide, String(it.n), {
-          x: GEO.colX, y: y + GEO.numNudge, w: GEO.numW, h: GEO.itemStep,
-          fontFace: FONTS.mono, fontSize: GEO.numSize, color: PALETTE.muted, valign: "top",
-        });
-        const content = it.aim
-          ? [
-              { text: it.aim, options: { fontFace: FONTS.body, bold: true, color: PALETTE.ink } },
-              { text: it.rest, options: { fontFace: FONTS.body, color: PALETTE.ink } },
-            ]
-          : it.text;
-        h.text(slide, content, {
-          x: textX, y, w: textW, h: GEO.itemStep,
-          fontFace: FONTS.body, fontSize: GEO.itemSize, color: PALETTE.ink, valign: "top",
-        });
-        y += GEO.itemStep;
+    h.vArrow(slide, cxMid, GEO.arrow1[0], GEO.arrow1[1], { color: PALETTE.muted, width: GEO.arrowW });
+
+    // --- Band 2: test the hypothesis (dominant, panel fill) ----------------
+    h.rect(slide, mx, GEO.panelY, cw, GEO.panelH, { fill: PALETTE.panel });
+    actLabel(c.aimAct, GEO.aimActY);
+    c.aims.forEach((a, i) => {
+      h.text(slide, a.tag.toUpperCase(), {
+        x: colX[i], y: GEO.aimTagY, w: colW, h: GEO.actH,
+        align: "center", valign: "top", fontFace: FONTS.body,
+        fontSize: GEO.aimTagSize, bold: true, color: PALETTE.muted, charSpacing: GEO.aimTagSpacing,
       });
+      h.text(slide, a.title, {
+        x: colX[i], y: GEO.aimTitleY, w: colW, h: GEO.aimTitleH,
+        align: "center", valign: "top", fontFace: FONTS.body,
+        fontSize: GEO.aimTitleSize, bold: true, color: PALETTE.ink, lineSpacingMultiple: 1.1,
+      });
+    });
+    gapC.forEach((cx) => chevron(cx, GEO.chevCY));
 
-      if (gi < c.groups.length - 1) y += GEO.groupGap;
+    h.vArrow(slide, cxMid, GEO.arrow2[0], GEO.arrow2[1], { color: PALETTE.muted, width: GEO.arrowW });
+
+    // --- Band 3: interpret the contribution (full-width destination) -------
+    actLabel(c.impactAct, GEO.impactActY);
+    h.text(slide, c.impact, {
+      x: mx, y: GEO.impactTextY, w: cw, h: GEO.impactTextH,
+      align: "center", valign: "top", fontFace: FONTS.body,
+      fontSize: GEO.impactSize, bold: true, color: PALETTE.ink,
     });
 
     h.addFooter(slide, { right: ctx.slideNumber });
