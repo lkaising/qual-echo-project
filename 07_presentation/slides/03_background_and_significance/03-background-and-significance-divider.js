@@ -10,7 +10,7 @@
 const GEO = {
   labelY: 2.85, labelW: 8, labelSize: 13, labelSpacing: 2.5,
   titleY: 3.3, titleW: 10.5, titleH: 1.3,
-  orientY: 4.85, orientW: 8.8, orientH: 1.0, orientSize: 17,
+  orientY: 4.85, orientW: 10.0, orientH: 1.0, orientSize: 17,
 };
 
 module.exports = {
@@ -24,7 +24,7 @@ module.exports = {
     const c = {
       label: "BACKGROUND & SIGNIFICANCE",
       title: "Background & Significance",
-      orient: "Why diagnostic value depends first on acquisition quality",
+      orient: "The bottleneck is acquisition, not interpretation; the barrier is integration, not invention",
     };
 
     slide.background = { color: DARK.bg };
