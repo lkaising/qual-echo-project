@@ -55,23 +55,23 @@ module.exports = {
       regulated: {
         header: "Operator regulates",
         items: [
-          { text: "Pose", fx: 0.57, fy: 0.45 },
-          { text: "Contact force", fx: 0.53, fy: 0.5 },
-          { text: "Acoustic coupling", fx: 0.57, fy: 0.54 },
+          { text: "Pose", fx: 0.567, fy: 0.478 },          // probe body / handle (orientation)
+          { text: "Contact force", fx: 0.56, fy: 0.52 },    // probe pressed against the chest
+          { text: "Acoustic coupling", fx: 0.522, fy: 0.538 }, // probe-skin interface, offset from contact
         ],
       },
       // Anatomy and motion disturbances spread across the thoracic region.
       anatomy: {
         header: "Anatomy & motion",
         items: [
-          { text: "Rib shadowing", fx: 0.66, fy: 0.485 },
-          { text: "Cardiac motion", fx: 0.63, fy: 0.575 },
-          { text: "Respiratory motion", fx: 0.73, fy: 0.62 },
+          { text: "Rib shadowing", fx: 0.605, fy: 0.465 },    // upper chest near the acoustic window
+          { text: "Cardiac motion", fx: 0.59, fy: 0.505 },    // central thorax, beneath the probe
+          { text: "Respiratory motion", fx: 0.59, fy: 0.55 },  // outer / lower chest-wall contour
         ],
       },
       cite: [
         "Acquisition characteristics: M. T. H. Lowry & P. H. Gibson, “Echocardiography,” Medicine, 2022 [1].",
-        "Illustration: DataBase Center for Life Science, “Transthoracic echocardiography examination,” TogoTV, Jan. 1, 2023. doi:10.7875/togopic.2023.008",
+        "Illustration: DataBase Center for Life Science, “Transthoracic echocardiography examination,” TogoTV, 2023 [2].",
       ],
     };
 
