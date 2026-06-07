@@ -61,7 +61,7 @@ module.exports = {
         { anchor: "Robustness", gap: "view reached, then stopped", give: ["disturbance-tested", "maintenance & recovery"] },
       ],
       takeaway: [
-        ["Not a missing component—", 0],
+        ["Not a missing component; ", 0],
         ["three precise, testable requirements.", 1],
       ],
     };
