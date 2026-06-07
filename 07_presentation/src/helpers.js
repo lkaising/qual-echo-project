@@ -170,12 +170,13 @@ function makeHelpers(pptx) {
    * Subtle footer: name + dept (left), optional section label (center), optional
    * slide number (right). Muted, no rule. The center slot carries the deck-wide
    * section label (e.g. "Background & Significance") so the section the slide
-   * belongs to reads without spending a title kicker. Geometry defaults come
-   * from COMPONENTS.footer.
+   * belongs to reads without spending a title kicker; it is rendered uppercased
+   * and letter-spaced, matching the deck's other all-caps labels (kicker,
+   * divider eyebrow). Geometry defaults come from COMPONENTS.footer.
    *
    * @param {object} [opts]
    * @param {string|null} [opts.left] - left text; omit for FOOTER_LEFT, pass null/"" to suppress.
-   * @param {string} [opts.center] - centered section label; omit to suppress.
+   * @param {string} [opts.center] - section label; uppercased here. Omit to suppress.
    * @param {string|number} [opts.right] - right text (e.g. slide number); omit to suppress.
    * @param {number} [opts.leftW] - left text-box width.
    * @param {number} [opts.numW] - right (slide-number) column width.
@@ -198,8 +199,9 @@ function makeHelpers(pptx) {
       slide.addText(left, { ...base, x: SLIDE.marginX, w: leftW, align: "left" });
     }
     if (center) {
-      slide.addText(center, {
+      slide.addText(center.toUpperCase(), {
         ...base, x: SLIDE.marginX, w: SLIDE.W - 2 * SLIDE.marginX, align: "center",
+        charSpacing: F.centerSpacing,
       });
     }
     if (right != null) {
