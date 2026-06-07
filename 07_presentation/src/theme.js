@@ -28,14 +28,18 @@ const PALETTE = {
   poseOnly:   "99A3B0", // comparator data series (neutral)
 };
 
-// Dark surface — title slide and aim dividers (flat, no backdrop).
+// Dark surface — title slide and section dividers (flat, no backdrop).
+// Three-step text hierarchy on dark: ink (primary) > secondary (supporting) >
+// muted (footer / tertiary). secondary stays clearly below near-white ink so
+// supporting lines read when projected without competing with the headline.
 const DARK = {
   bg:         "0F141A",
   panel:      "1A222B",
-  ink:        "EEF2F6",
-  muted:      "A2ABB5", // footer / secondary on dark
+  ink:        "EEF2F6", // primary: headline, presenter, section title
+  secondary:  "C3CBD4", // supporting: org/date, subtitle, advisor, orienting phrase
+  muted:      "A2ABB5", // tertiary: footer / slide number on dividers
   hairline:   "2A3340",
-  accent:     "4F93D6", // lighter cobalt for contrast on dark
+  accent:     "4F93D6", // lighter cobalt for contrast on dark — SEMANTIC only
   accentSoft: "1E2A38",
 };
 

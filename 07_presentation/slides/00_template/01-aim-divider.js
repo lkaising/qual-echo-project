@@ -1,5 +1,7 @@
+// Section label matches the title slide's kicker treatment (size 13, spacing
+// 2.5) so the title and divider slides read as one dark system.
 const GEO = {
-  labelY: 2.85, labelW: 6, labelSize: 16, labelSpacing: 3,
+  labelY: 2.85, labelW: 6, labelSize: 13, labelSpacing: 2.5,
   titleY: 3.3, titleW: 9.6, titleH: 1.3,
   questionY: 4.85, questionW: 8.8, questionH: 1.0, questionSize: 17,
 };
@@ -31,7 +33,7 @@ module.exports = {
     if (c.question) {
       h.text(slide, c.question, {
         x: mx, y: GEO.questionY, w: GEO.questionW, h: GEO.questionH, fontFace: FONTS.body,
-        fontSize: GEO.questionSize, italic: true, color: DARK.muted, valign: "top",
+        fontSize: GEO.questionSize, italic: true, color: DARK.secondary, valign: "top",
       });
     }
     h.addFooter(slide, { right: ctx.slideNumber, color: DARK.muted });

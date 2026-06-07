@@ -33,7 +33,7 @@ module.exports = {
     });
     h.text(slide, c.org, {
       x: mx, y: GEO.orgY, w: cw, h: 0.3,
-      fontFace: FONTS.body, fontSize: TYPE.kicker, color: DARK.muted,
+      fontFace: FONTS.body, fontSize: TYPE.kicker, color: DARK.secondary,
     });
     h.text(slide, c.title, {
       x: mx, y: GEO.titleY, w: cw, h: GEO.titleH, fontFace: FONTS.header,
@@ -41,11 +41,11 @@ module.exports = {
     });
     h.text(slide, c.subtitle, {
       x: mx, y: GEO.subtitleY, w: cw - GEO.subtitleInset, h: GEO.subtitleH,
-      fontFace: FONTS.body, fontSize: TYPE.subtitle, color: DARK.muted, valign: "top",
+      fontFace: FONTS.body, fontSize: TYPE.subtitle, color: DARK.secondary, valign: "top",
     });
     h.text(slide, [
       { text: c.presenter + "    ", options: { color: DARK.ink, bold: true } },
-      { text: c.advisor, options: { color: DARK.muted } },
+      { text: c.advisor, options: { color: DARK.secondary } },
     ], { x: mx, y: GEO.bylineY, w: cw, h: 0.4, fontFace: FONTS.body, fontSize: GEO.bylineSize });
   },
 };
