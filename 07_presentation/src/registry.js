@@ -22,4 +22,5 @@ module.exports = [
   require("../slides/03_background_and_significance/06-workforce-access-bottleneck"),
   require("../slides/03_background_and_significance/07-prior-work-capability-matrix"),
   require("../slides/03_background_and_significance/08-the-unresolved-gap"),
+  require("../slides/04_innovation/09-innovation-divider"),
 ];
