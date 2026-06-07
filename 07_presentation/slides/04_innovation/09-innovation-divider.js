@@ -16,7 +16,7 @@ module.exports = {
     const c = {
       section: "Innovation",
       title: "Innovation",
-      orient: "Integration is the vehicle, not the contribution: the qualified signal, the external standard, the disturbance-tested claim",
+      orient: "Image quality becomes a characterized control sensor, and the loop is judged by a standard it cannot set for itself",
     };
 
     slide.background = { color: DARK.bg };
