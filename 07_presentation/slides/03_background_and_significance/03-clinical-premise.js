@@ -14,13 +14,18 @@ const GEO = {
   // Four-node strip. cellW is fixed; the inter-cell gap is derived from the
   // content width so the strip always spans the page evenly. Enlarged and
   // raised relative to the first pass to make the workflow the dominant visual.
-  cellW: 2.45,
+  cellW: 2.55,
   stripTop: 2.7, // icon-row top
   iconSize: 0.92, iconGap: 0.2,
   arrowInset: 0.62, arrowWidth: 1.5,
   nameSize: 16, descSize: 13, textH: 0.74, textLineSpacing: 1.16,
   // lucide stroke-width that matches the bespoke assets' lighter weight.
   lucideStroke: 1.4,
+  // Dependency bracket: spans the acquisition node across the downstream stages,
+  // caps pointing up to the nodes, label below. Reads as a causal annotation
+  // (what downstream yields is bounded by acquisition quality), not a grouping.
+  bracketY: 4.9, bracketCap: 0.1, bracketWidth: 1,
+  bracketLabelY: 5.02, bracketLabelSize: 12, bracketLabelH: 0.3,
   takeawayY: 6.0, // bottom-anchored, preserving the original composition
 };
 
@@ -52,10 +57,10 @@ module.exports = {
     // marks acquisition with the slide's single restrained accent: a cobalt
     // icon. Labels stay uniform so the right side does not read text-heavy.
     const nodes = [
-      { svg: "0311", name: "Patient",           desc: "at bedside" },
-      { svg: "0312", name: "Probe acquisition", desc: "pose + contact", accent: true },
-      { svg: "0313", name: "Diagnostic image",  desc: "view quality" },
-      { lucide: "scan-eye", name: "Clinical interpretation", desc: "decision-making" },
+      { svg: "0311", name: "Patient",                 desc: "bedside TTE" },
+      { svg: "0312", name: "Image acquisition",       desc: "pose · force · coupling", accent: true },
+      { svg: "0313", name: "Diagnostic-quality view", desc: "clinically interpretable" },
+      { lucide: "scan-eye", name: "Clinical interpretation", desc: "care decision" },
     ];
 
     const n = nodes.length;
@@ -112,8 +117,20 @@ module.exports = {
       });
     }
 
-    // Slide thesis carries the dependency message (no separate bracket). The
-    // cobalt accent on "Acquisition quality" ties back to the cobalt node.
+    // Dependency bracket from the acquisition node across the downstream stages:
+    // what those stages can yield is bounded by the quality of the acquired view.
+    const bL = cx(1);
+    const bR = cx(3);
+    h.addLine(slide, bL, GEO.bracketY, bR, GEO.bracketY, { color: PALETTE.muted, width: GEO.bracketWidth });
+    h.addLine(slide, bL, GEO.bracketY, bL, GEO.bracketY - GEO.bracketCap, { color: PALETTE.muted, width: GEO.bracketWidth });
+    h.addLine(slide, bR, GEO.bracketY, bR, GEO.bracketY - GEO.bracketCap, { color: PALETTE.muted, width: GEO.bracketWidth });
+    h.text(slide, "downstream interpretation depends on acquisition quality", {
+      x: bL, y: GEO.bracketLabelY, w: bR - bL, h: GEO.bracketLabelH,
+      fontFace: FONTS.body, fontSize: GEO.bracketLabelSize, color: PALETTE.muted, align: "center", valign: "top",
+    });
+
+    // Slide thesis, the one cobalt accent on the slide. The accent on
+    // "Acquisition quality" ties back to the cobalt acquisition node.
     h.takeaway(slide, mx, GEO.takeawayY, cw, [
       ["Acquisition quality", 1],
       [" constrains every downstream interpretation.", 0],
