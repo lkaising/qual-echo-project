@@ -1,44 +1,45 @@
 // 02-presentation-roadmap.js
 //
 // Light content slide. Full-width three-band roadmap: a restrained project-
-// framing band and a concluding impact destination bracket a tonally dominant
+// framing band and a concluding impact resolution bracket a tonally dominant
 // Aim band (light panel fill). One shared 3-column grid; the framing items and
 // the three Aim blocks align to the same column centers, then converge into a
-// single full-width impact bar. Progression reads down the page (a thin muted
-// arrow between acts) and across the Aim band (small muted chevrons between
-// aims). No cobalt, no boxes, no cards: neutral tone and spacing carry the
+// single full-width impact bar under a hairline. Reading direction is clarified
+// by small muted lucide outline chevrons (down between acts, right between
+// aims) sized to sit within the transition space, not to create it. No cobalt,
+// no boxes, no cards: neutral tone, spacing, and a single rule carry the
 // hierarchy so the slide stays a roadmap, not a system diagram.
+//
+// render() is async because rasterizeIcon is async; build.js awaits it, so the
+// two chevrons are resolved up front and then placed.
 
 const GEO = {
-  colGap: 0.45,        // gutter in the shared 3-column grid
+  colGap: 0.45,                 // gutter in the shared 3-column grid
 
   // Shared act-label (kicker) style.
   actSize: 12, actSpacing: 2.5, actH: 0.3,
 
-  // Framing band (no fill) — restrained.
-  frameActY: 1.42,
-  frameItemY: 1.86, frameItemH: 0.66, frameItemSize: 15,
+  // Frame band (no fill) — restrained; label hugs its items.
+  frameActY: 1.86,
+  frameItemY: 2.22, frameItemH: 0.4, frameItemSize: 15,
 
-  // Down arrow: framing -> aims.
-  arrow1: [2.58, 2.84],
+  // Aim band (panel fill) — dominant, ~15% shorter than before, contents
+  // vertically centered; label hugs the tag/title units.
+  panelY: 2.96, panelH: 2.08,
+  aimActY: 3.38,                            // "TEST THE HYPOTHESIS"
+  aimTagY: 3.80, aimTagSize: 12, aimTagSpacing: 2.5,
+  aimTitleY: 4.08, aimTitleH: 0.62, aimTitleSize: 18, aimTitleSpacing: 1.08,
 
-  // Aim band (panel fill). Heights are a starting point, tuned by eye.
-  panelY: 2.90, panelH: 2.46,
-  aimActY: 3.35,                         // "TEST THE HYPOTHESIS"
-  aimTagY: 3.93, aimTagSize: 12, aimTagSpacing: 2.5,
-  aimTitleY: 4.28, aimTitleH: 0.9, aimTitleSize: 20,
-  chevCY: 4.40,                          // vertical center of the right chevrons
+  // Impact band — full-width hairline, then label + resolution drawn close.
+  impactHairY: 5.48,
+  impactActY: 5.60,
+  impactTextY: 5.88, impactTextH: 0.42, impactSize: 18,
 
-  // Down arrow: aims -> impact.
-  arrow2: [5.46, 5.72],
-
-  // Impact destination band (full width).
-  impactActY: 5.84,
-  impactTextY: 6.24, impactTextH: 0.5, impactSize: 18,
-
-  // Progression-cue geometry (thin, muted, subordinate).
-  arrowW: 1.25,
-  chevDX: 0.07, chevDY: 0.11, chevW: 1.5,
+  // Navigation chevrons (muted lucide outlines, subordinate).
+  navSize: 0.3,
+  chevDown1CY: 2.74,            // frame -> aims
+  chevRightCY: 4.34,           // centered on the two-line aim titles
+  chevDown2CY: 5.26,           // aims -> impact
 };
 
 module.exports = {
@@ -57,14 +58,14 @@ module.exports = {
     "Transition: \"I'll begin with why acquiring a diagnostic-quality " +
     "transthoracic echocardiographic view is fundamentally an active " +
     "perception-and-control problem.\"",
-  render(slide, ctx) {
+  async render(slide, ctx) {
     const { theme, h } = ctx;
     const { PALETTE, FONTS, SLIDE } = theme;
     const mx = SLIDE.marginX;
     const cw = SLIDE.W - 2 * mx;
     const cxMid = SLIDE.W / 2;
 
-    // Shared 3-column grid: column x-starts, centers, and the two gap centers.
+    // Shared 3-column grid: column x-starts and the two gap centers.
     const colW = (cw - 2 * GEO.colGap) / 3;
     const colX = [0, 1, 2].map((i) => mx + i * (colW + GEO.colGap));
     const gapC = [
@@ -78,9 +79,9 @@ module.exports = {
       frame: ["Background & Significance", "Innovation", "Central Hypothesis & Specific Aims"],
       aimAct: "Test the hypothesis",
       aims: [
-        { tag: "Aim 1", title: "Qualify the runtime signal" },
-        { tag: "Aim 2", title: "Diagnostic-view attainment" },
-        { tag: "Aim 3", title: "Maintenance & recovery" },
+        { tag: "Aim 1", title: "Qualify the\nruntime signal" },
+        { tag: "Aim 2", title: "Diagnostic-view\nattainment" },
+        { tag: "Aim 3", title: "Maintenance &\nrecovery" },
       ],
       impactAct: "Interpret the contribution",
       impact: "Overall Impact & Future Directions",
@@ -94,11 +95,13 @@ module.exports = {
         color: PALETTE.muted, charSpacing: GEO.actSpacing,
       });
 
-    // Small right-pointing chevron ">" centered on (cx, cy): two thin lines.
-    const chevron = (cx, cy) => {
-      h.addLine(slide, cx - GEO.chevDX, cy - GEO.chevDY, cx + GEO.chevDX, cy, { color: PALETTE.muted, width: GEO.chevW });
-      h.addLine(slide, cx + GEO.chevDX, cy, cx - GEO.chevDX, cy + GEO.chevDY, { color: PALETTE.muted, width: GEO.chevW });
-    };
+    // Resolve the two nav chevrons up front (muted, structural), then reuse.
+    const [chevDown, chevRight] = await Promise.all([
+      h.rasterizeIcon("chevron-down", PALETTE.muted),
+      h.rasterizeIcon("chevron-right", PALETTE.muted),
+    ]);
+    const placeIcon = (data, cx, cy) =>
+      slide.addImage({ data, x: cx - GEO.navSize / 2, y: cy - GEO.navSize / 2, w: GEO.navSize, h: GEO.navSize });
 
     slide.background = { color: PALETTE.bg };
     h.addTitle(slide, c.title); // no kicker per spec
@@ -113,7 +116,7 @@ module.exports = {
       });
     });
 
-    h.vArrow(slide, cxMid, GEO.arrow1[0], GEO.arrow1[1], { color: PALETTE.muted, width: GEO.arrowW });
+    placeIcon(chevDown, cxMid, GEO.chevDown1CY);
 
     // --- Band 2: test the hypothesis (dominant, panel fill) ----------------
     h.rect(slide, mx, GEO.panelY, cw, GEO.panelH, { fill: PALETTE.panel });
@@ -127,14 +130,15 @@ module.exports = {
       h.text(slide, a.title, {
         x: colX[i], y: GEO.aimTitleY, w: colW, h: GEO.aimTitleH,
         align: "center", valign: "top", fontFace: FONTS.body,
-        fontSize: GEO.aimTitleSize, bold: true, color: PALETTE.ink, lineSpacingMultiple: 1.1,
+        fontSize: GEO.aimTitleSize, bold: true, color: PALETTE.ink, lineSpacingMultiple: GEO.aimTitleSpacing,
       });
     });
-    gapC.forEach((cx) => chevron(cx, GEO.chevCY));
+    gapC.forEach((cx) => placeIcon(chevRight, cx, GEO.chevRightCY));
 
-    h.vArrow(slide, cxMid, GEO.arrow2[0], GEO.arrow2[1], { color: PALETTE.muted, width: GEO.arrowW });
+    placeIcon(chevDown, cxMid, GEO.chevDown2CY);
 
-    // --- Band 3: interpret the contribution (full-width destination) -------
+    // --- Band 3: interpret the contribution (full-width resolution) --------
+    h.addLine(slide, mx, GEO.impactHairY, mx + cw, GEO.impactHairY, { color: PALETTE.hairline, width: 0.75 });
     actLabel(c.impactAct, GEO.impactActY);
     h.text(slide, c.impact, {
       x: mx, y: GEO.impactTextY, w: cw, h: GEO.impactTextH,
