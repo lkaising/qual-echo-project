@@ -69,8 +69,6 @@ module.exports = {
     slide.background = { color: PALETTE.bg };
     h.addTitle(slide, c.title);
 
-    // Marks: a muted open ring (the gap, carried from the matrix's open right
-    // half) above a solid cobalt dot (what this project places under test).
     const mark = (cx, cy, kind) => {
       const r = GEO.markD / 2;
       slide.addShape(pptx.ShapeType.ellipse, {
@@ -80,7 +78,6 @@ module.exports = {
       });
     };
 
-    // Register labels in the left gutter, right-aligned toward the grid.
     const regW = GEO.gutterW - GEO.regGap;
     const regBase = {
       x: mx, w: regW, align: "right", valign: "middle",
@@ -90,8 +87,6 @@ module.exports = {
     h.text(slide, c.registers.top, { ...regBase, y: GEO.regTopY, h: GEO.regTopH, color: PALETTE.muted });
     h.text(slide, c.registers.bottom, { ...regBase, y: GEO.regBotY, h: GEO.regBotH, color: PALETTE.accent });
 
-    // Horizontal accent divider between the two registers (the matrix's vertical
-    // accent divider, rotated).
     h.addLine(slide, gridX, GEO.dividerY, gridRight, GEO.dividerY, {
       color: PALETTE.accent, width: GEO.dividerW,
     });
@@ -100,14 +95,12 @@ module.exports = {
       const colX = gridX + i * colW;
       const cx = x(i);
 
-      // Face anchor (muted scaffolding label).
       h.text(slide, col.anchor.toUpperCase(), {
         x: colX, y: GEO.anchorY, w: colW, h: GEO.anchorH,
         align: "center", valign: "top", fontFace: FONTS.body, fontSize: GEO.anchorSize,
         bold: true, color: PALETTE.muted, charSpacing: GEO.anchorSpacing,
       });
 
-      // Gap: open ring + muted phrase.
       mark(cx, GEO.gapMarkY, "open");
       h.text(slide, col.gap, {
         x: colX, y: GEO.gapTextY, w: colW, h: GEO.gapTextH,
@@ -115,10 +108,8 @@ module.exports = {
         color: PALETTE.muted, lineSpacingMultiple: GEO.gapLineSpacing,
       });
 
-      // Subtle vertical transition cue (gap flows down into what is tested).
       h.vArrow(slide, cx, GEO.cueY1, GEO.cueY2, { color: PALETTE.muted, width: GEO.cueW });
 
-      // Contribution: solid cobalt dot + accent phrase (explicit line breaks).
       mark(cx, GEO.contribMarkY, "filled");
       const giveRuns = col.give.map((ln, k) => ({
         text: ln, options: { breakLine: k < col.give.length - 1 },
