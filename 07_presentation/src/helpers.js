@@ -102,6 +102,23 @@ function makeHelpers(pptx) {
     return `data:image/png;base64,${png.toString("base64")}`;
   }
 
+  // Recolor and rasterize a project SVG asset (not a lucide icon). Project art
+  // carries its drawing in fill="currentColor" or stroke="currentColor"; both
+  // are swapped to colorHex, so the same glyph can render at ink or muted weight
+  // for a grayscale emphasis story. `assetPath` is relative to the deck's
+  // assets/ directory (an absolute path is used as-is). Returns a data: URI.
+  async function rasterizeAsset(assetPath, colorHex = PALETTE.ink, sizePx = COMPONENTS.icon.sizePx) {
+    const file = path.isAbsolute(assetPath) ? assetPath : path.join(__dirname, "..", "assets", assetPath);
+    const raw = await fs.readFile(file, "utf8");
+    const colored = raw.replace(/(stroke|fill)="currentColor"/g, `$1="#${colorHex}"`);
+    const png = await sharp(Buffer.from(colored), { density: COMPONENTS.icon.density })
+      // contain preserves aspect for non-square art; the letterbox stays transparent.
+      .resize(sizePx, sizePx, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png()
+      .toBuffer();
+    return `data:image/png;base64,${png.toString("base64")}`;
+  }
+
   /**
    * Content-slide header in the locked E-Minimal style: a muted kicker over an
    * Optima title, no accent underline. Geometry defaults come from
@@ -247,7 +264,7 @@ function makeHelpers(pptx) {
   }
 
   return {
-    addLine, hArrow, vArrow, rasterizeIcon, addTitle, addFooter,
+    addLine, hArrow, vArrow, rasterizeIcon, rasterizeAsset, addTitle, addFooter,
     runs, text, rect, bullets, takeaway, framedImage,
   };
 }
