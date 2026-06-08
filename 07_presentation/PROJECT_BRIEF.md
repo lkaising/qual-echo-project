@@ -293,18 +293,18 @@ The main hypothesis slide should answer one question directly: "What is the cent
 
 Use one clean, recitable sentence that preserves the written proposal's two linked mechanisms:
 
-1. Validated or characterized image-quality feedback guides bounded pose refinement for view attainment.
-2. Adaptive force-pose regulation improves maintenance and recovery under disturbance.
+1. A characterized image-quality signal guides bounded pose refinement to attain the selected views.
+2. Adaptive force-pose regulation improves view maintenance and recovery under disturbance, relative to pose-only image feedback.
 
-Recommended main-slide wording:
+Main-slide wording (shipped on Slide 13):
 
-> Selected diagnostic-quality TTE views can be attained and maintained from controlled near-view starts by a closed-loop robotic architecture in which validated image-quality feedback guides bounded pose refinement and adaptive force-pose regulation improves maintenance under disturbance.
+> Within a closed-loop robotic architecture, a characterized image-quality signal can guide bounded pose refinement to attain selected diagnostic-quality TTE views from controlled near-view starts, while adaptive force-pose regulation improves view maintenance and recovery under disturbance relative to pose-only image feedback.
 
-"Controlled near-view starts" may remain in the sentence as honest scope, but the capture-basin defense should not be explained here.
+This refines the earlier draft wording on two faithful points: "characterized" (not "validated"), matching the written proposal's own central hypothesis, the preceding slides, and the Slide 12 divider's "qualify the signal," and avoiding any implication that Aim 1's result is already established; and the restored "maintenance and recovery … relative to pose-only image feedback," since recovery and the comparator are both in the written central hypothesis and the divider already promises "hold and recover." The advisor's "validated" four-sub-hypothesis framing stays in the backup slide. "Controlled near-view starts" remains in the sentence as honest scope, but the capture-basin defense is not explained here.
 
 **Presentation format (confirmed)**
 
-Present the central hypothesis as one sentence with two lightly emphasized mechanism clauses. Keep the advisor's alternate framing, a single central statement plus four sub-hypotheses mapped one-to-one to the three aims, as spoken elaboration and as a backup slide, since the committee is expected to probe the scientific-hypothesis framing directly. See the decisions log in `ADVISOR_FEEDBACK.md` and Feedback 2 Q14.
+Present the central hypothesis as one sentence with light cobalt emphasis on exactly the two coupled control variables, "characterized image-quality signal" and "adaptive force-pose regulation"; everything else, including the "controlled near-view starts" scope, stays in neutral ink. Keep the advisor's alternate framing, a single central statement plus four sub-hypotheses mapped one-to-one to the three aims, as spoken elaboration and as a backup slide, since the committee is expected to probe the scientific-hypothesis framing directly. See the decisions log in `ADVISOR_FEEDBACK.md` and Feedback 2 Q14.
 
 Do not include a standalone objective block, central contribution banner, view rationale, detailed capture-basin defense, full sub-hypothesis list, or formal signal notation on the main hypothesis slide.
 
@@ -326,7 +326,7 @@ The committee should leave Section 05 with the scientific spine of the proposal:
 
 **Likely visual direction**
 
-Use mostly text with restrained structure. Slide 13 should be text-forward: one large hypothesis sentence with two lightly emphasized mechanism clauses. Slide 14 should use a clean three-column or horizontal reading structure for Aim 1 -> Aim 2 -> Aim 3 as tests. Do not redraw the closed-loop concept figure or add view anatomy graphics here.
+Use mostly text with restrained structure. Slide 13 is text-forward: one large hypothesis sentence, hand-broken into lines that expose the two mechanisms, with cobalt on just the two control-variable phrases. Slide 14 should use a clean three-column or horizontal reading structure for Aim 1 -> Aim 2 -> Aim 3 as tests. Do not redraw the closed-loop concept figure or add view anatomy graphics here.
 
 **Proposal source**
 

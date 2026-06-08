@@ -26,4 +26,5 @@ module.exports = [
   require("../slides/04_innovation/10-concept-loop"),
   require("../slides/04_innovation/11-innovation-commitments"),
   require("../slides/05_central_hypothesis_and_specific_aims/12-central-hypothesis-and-specific-aims-divider"),
+  require("../slides/05_central_hypothesis_and_specific_aims/13-central-hypothesis"),
 ];
