@@ -1,11 +1,5 @@
 // 13-central-hypothesis.js
 
-// Render-tested starting points, not locked values. The box runs the full
-// content measure (left edge aligned with the title) so the longest manual
-// lines fit without an auto-wrap; top-anchored (valign:"top") at boxY so the
-// gap to the title is set directly rather than floating with text height.
-// splitBefore adds a subtle paragraph gap ahead of the second mechanism to
-// expose the two-part claim without bullets. Tune against the QA raster.
 const GEO = {
   boxX: 0.9, boxY: 2.6, boxW: 11.73, boxH: 2.8,
   size: 19, lineSpacing: 1.3, splitBefore: 10,
@@ -52,11 +46,6 @@ module.exports = {
       text, options: { fontFace: FONTS.body, color: PALETTE.accent, bold: true, ...opts },
     });
 
-    // One grammatical sentence, broken by hand to expose the two mechanisms.
-    // Only the two control-variable phrases carry cobalt. A subtle
-    // paraSpaceBefore on the "while" line opens the two-part claim without
-    // turning it into bullets; "maintenance and recovery under disturbance"
-    // stays whole on one line, with the comparator trailing.
     const sentence = [
       ink("Within a closed-loop robotic architecture,", { breakLine: true }),
       ink("a "),
