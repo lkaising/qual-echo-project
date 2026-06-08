@@ -24,4 +24,5 @@ module.exports = [
   require("../slides/03_background_and_significance/08-the-unresolved-gap"),
   require("../slides/04_innovation/09-innovation-divider"),
   require("../slides/04_innovation/10-concept-loop"),
+  require("../slides/04_innovation/11-innovation-commitments"),
 ];
