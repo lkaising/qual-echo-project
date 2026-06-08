@@ -7,10 +7,10 @@ const PX = (inch) => inch * 144;
 
 const GEO = {
   echo: { cx: 960, cy: 322 },
-  score: { cx: 1390, cy: 510 },
-  ctrl: { cx: 960, cy: 700 },
-  robot: { cx: 530, cy: 510 },
-  monitor: 1.333, monitorTopY: 1.34, gifInset: 0.05,
+  score: { cx: 1390, cy: 538.8 },
+  ctrl: { cx: 960, cy: 728.8 },
+  robot: { cx: 530, cy: 538.8 },
+  monitor: 1.333, monitorTopY: 1.54, gifInset: 0.05,
   echoLabelGap: 0.09, echoSubGap: 0.25, echoCtxGap: 0.46,
   echoLabelW: 1.9, echoCtxW: 2.7,
   scoreW: 2.12, scoreH: 1.3, scoreGlyph: 0.44, scoreRadius: 0.14,
@@ -21,7 +21,7 @@ const GEO = {
   arcBow: 50, arcGap: 9, labelOff: 92,
   neutralStroke: 3.6, heroStroke: 7,
   alW: 1.9, alSize: 11,
-  takeawayY: 5.78, takeawaySize: 16,
+  takeawayY: 5.98, takeawaySize: 16,
   citeY: 6.52, citeSize: 9.5, citeH: 0.24,
 };
 
