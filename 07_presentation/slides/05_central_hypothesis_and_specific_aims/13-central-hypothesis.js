@@ -1,13 +1,14 @@
 // 13-central-hypothesis.js
 
-// Render-tested starting points, not locked values. The box runs near the full
-// content measure so the longest manual line ("...near-view starts,") fits
-// without an auto-wrap; valign:"middle" self-centers the sentence in the open
-// band below the title and above the footer. Tune size/breaks against the QA
-// raster, not by guesswork.
+// Render-tested starting points, not locked values. The box runs the full
+// content measure (left edge aligned with the title) so the longest manual
+// lines fit without an auto-wrap; top-anchored (valign:"top") at boxY so the
+// gap to the title is set directly rather than floating with text height.
+// splitBefore adds a subtle paragraph gap ahead of the second mechanism to
+// expose the two-part claim without bullets. Tune against the QA raster.
 const GEO = {
-  boxX: 0.9, boxY: 2.45, boxW: 11.53, boxH: 3.4,
-  size: 22, lineSpacing: 1.3,
+  boxX: 0.9, boxY: 2.6, boxW: 11.73, boxH: 2.8,
+  size: 19, lineSpacing: 1.3, splitBefore: 10,
 };
 
 module.exports = {
@@ -52,17 +53,20 @@ module.exports = {
     });
 
     // One grammatical sentence, broken by hand to expose the two mechanisms.
-    // Only the two control-variable phrases carry cobalt.
+    // Only the two control-variable phrases carry cobalt. A subtle
+    // paraSpaceBefore on the "while" line opens the two-part claim without
+    // turning it into bullets; "maintenance and recovery under disturbance"
+    // stays whole on one line, with the comparator trailing.
     const sentence = [
       ink("Within a closed-loop robotic architecture,", { breakLine: true }),
       ink("a "),
       accent("characterized image-quality signal"),
       ink(" can guide bounded pose refinement", { breakLine: true }),
       ink("to attain selected diagnostic-quality TTE views from controlled near-view starts,", { breakLine: true }),
-      ink("while "),
+      ink("while ", { paraSpaceBefore: GEO.splitBefore }),
       accent("adaptive force-pose regulation"),
-      ink(" improves view maintenance and recovery", { breakLine: true }),
-      ink("under disturbance relative to pose-only image feedback."),
+      ink(" improves maintenance and recovery under disturbance", { breakLine: true }),
+      ink("relative to pose-only image feedback."),
     ];
 
     slide.background = { color: PALETTE.bg };
@@ -70,7 +74,7 @@ module.exports = {
 
     h.text(slide, sentence, {
       x: GEO.boxX, y: GEO.boxY, w: GEO.boxW, h: GEO.boxH,
-      align: "left", valign: "middle", fontFace: FONTS.body,
+      align: "left", valign: "top", fontFace: FONTS.body,
       fontSize: GEO.size, color: PALETTE.ink, lineSpacingMultiple: GEO.lineSpacing,
     });
 

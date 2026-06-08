@@ -294,11 +294,11 @@ The main hypothesis slide should answer one question directly: "What is the cent
 Use one clean, recitable sentence that preserves the written proposal's two linked mechanisms:
 
 1. A characterized image-quality signal guides bounded pose refinement to attain the selected views.
-2. Adaptive force-pose regulation improves view maintenance and recovery under disturbance, relative to pose-only image feedback.
+2. Adaptive force-pose regulation improves maintenance and recovery under disturbance, relative to pose-only image feedback.
 
 Main-slide wording (shipped on Slide 13):
 
-> Within a closed-loop robotic architecture, a characterized image-quality signal can guide bounded pose refinement to attain selected diagnostic-quality TTE views from controlled near-view starts, while adaptive force-pose regulation improves view maintenance and recovery under disturbance relative to pose-only image feedback.
+> Within a closed-loop robotic architecture, a characterized image-quality signal can guide bounded pose refinement to attain selected diagnostic-quality TTE views from controlled near-view starts, while adaptive force-pose regulation improves maintenance and recovery under disturbance relative to pose-only image feedback.
 
 This refines the earlier draft wording on two faithful points: "characterized" (not "validated"), matching the written proposal's own central hypothesis, the preceding slides, and the Slide 12 divider's "qualify the signal," and avoiding any implication that Aim 1's result is already established; and the restored "maintenance and recovery … relative to pose-only image feedback," since recovery and the comparator are both in the written central hypothesis and the divider already promises "hold and recover." The advisor's "validated" four-sub-hypothesis framing stays in the backup slide. "Controlled near-view starts" remains in the sentence as honest scope, but the capture-basin defense is not explained here.
 
