@@ -53,7 +53,7 @@ module.exports = {
     const right = SLIDE.W - mx;
     const c = {
       section: "Innovation",
-      title: "Three commitments make the acquisition loop testable",
+      title: "Three commitments make the acquisition claim testable",
       rows: [
         {
           icon: "activity",
