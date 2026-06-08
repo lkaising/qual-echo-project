@@ -1,19 +1,13 @@
 // 11-innovation-commitments.js
 
 const GEO = {
-  // Three commitment bands (commitment -> contribution), stacked and co-equal,
-  // centered in the canvas between title and footer (no subtitle, no takeaway).
   bandTop: [1.80, 3.37, 4.94], bandH: 1.45,
   hairlineY: [3.31, 4.88], hairlineW: 1,
-  // Left: one restrained semantic glyph (no badge, no number).
   glyphX: 1.10, glyphSize: 0.46, glyphStroke: 1.6,
-  // Center: commitment heading + a two-line explanatory statement.
   textX: 1.95, textW: 5.95,
   headDY: 0.33, headH: 0.30, headSize: 16.5,
   explDY: 0.69, explH: 0.50, explSize: 13, explLine: 1.1,
-  // Quiet connector binding each commitment to its payoff ("yields", not flow).
   connX1: 8.10, connX2: 8.65, connW: 1.25,
-  // Right: contribution payoff in a lightly accented chip, one line each.
   chipX: 8.85, chipW: 3.58, chipH: 0.5, chipRadius: 0.09, chipSize: 14,
 };
 
@@ -57,7 +51,6 @@ module.exports = {
     const { PALETTE, FONTS, SLIDE } = theme;
     const mx = SLIDE.marginX;
     const right = SLIDE.W - mx;
-
     const c = {
       section: "Innovation",
       title: "Three commitments make the acquisition loop testable",
@@ -92,22 +85,10 @@ module.exports = {
     slide.background = { color: PALETTE.bg };
     h.addTitle(slide, c.title);
 
-    // Custom row-3 mark: steady line, a perturbation trough, then a curved
-    // return arrow recovering above the baseline. Authored in a 24-unit box at
-    // the same 1.6 stroke as the thinned lucide glyphs so all three match.
-    // const recoverSvg =
-    //   `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24" ` +
-    //   `fill="none" stroke="#${PALETTE.muted}" stroke-width="${GEO.glyphStroke}" ` +
-    //   `stroke-linecap="round" stroke-linejoin="round">` +
-    //   `<path d="M2.5 9 H6 C8.5 9 9 17 11.5 17 C14 17 14.5 6 17 6"/>` +
-    //   `<path d="M14.5 8.5 L17 6 L19.5 8.5"/>` +
-    //   `</svg>`;
-
     const icons = await Promise.all(
       c.rows.map((r) => h.rasterizeIcon(r.icon, PALETTE.muted, undefined, GEO.glyphStroke))
     );
 
-    // Thin dividers keep the rows parallel and co-equal (no sequence cue).
     GEO.hairlineY.forEach((y) => h.addLine(slide, mx, y, right, y, { color: PALETTE.hairline, width: GEO.hairlineW }));
 
     c.rows.forEach((r, i) => {
@@ -130,7 +111,6 @@ module.exports = {
         color: PALETTE.muted, lineSpacingMultiple: GEO.explLine,
       });
 
-      // Quiet "yields" connector: identical across rows, never between rows.
       h.hArrow(slide, GEO.connX1, GEO.connX2, mid, { color: PALETTE.muted, width: GEO.connW });
 
       h.rect(slide, GEO.chipX, mid - GEO.chipH / 2, GEO.chipW, GEO.chipH, {
