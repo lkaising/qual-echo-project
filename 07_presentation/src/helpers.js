@@ -105,6 +105,17 @@ function makeHelpers(pptx) {
     return `data:image/png;base64,${png.toString("base64")}`;
   }
 
+  // Rasterize a raw inline SVG string to a PNG data URI at its authored size
+  // (no recolor, no square letterbox — unlike rasterizeAsset). For vector
+  // overlays composed inline, e.g. curved loop connectors the straight
+  // hArrow/vArrow helpers can't draw. Author the SVG with explicit width/height
+  // attrs; `density` sets the supersample factor (144 = 2x of the deck's
+  // 72pt-per-inch grid, for crisp lines). Returns a data: URI for addImage.
+  async function rasterizeSvgString(svg, density = 144) {
+    const png = await sharp(Buffer.from(svg), { density }).png().toBuffer();
+    return `data:image/png;base64,${png.toString("base64")}`;
+  }
+
   // Recolor and rasterize a project SVG asset (not a lucide icon). Project art
   // carries its drawing in fill="currentColor" or stroke="currentColor"; both
   // are swapped to colorHex, so the same glyph can render at ink or muted weight
@@ -219,6 +230,8 @@ function makeHelpers(pptx) {
 
   // Low-level rectangle primitive (content-agnostic). opts: fill (hex), line
   // (hex) + lineW, round (bool) + radius. Omitted fill/line render as none.
+  // (No shadow option on purpose: pptxgenjs shape shadows abort LibreOffice's
+  // PDF export on dense slides; bake elevation into a raster overlay instead.)
   function rect(slide, x, y, w, h, opts = {}) {
     const R = COMPONENTS.rect;
     return slide.addShape(opts.round ? pptx.ShapeType.roundRect : pptx.ShapeType.rect, {
@@ -279,8 +292,8 @@ function makeHelpers(pptx) {
   }
 
   return {
-    addLine, hArrow, vArrow, rasterizeIcon, rasterizeAsset, addTitle, addFooter,
-    runs, text, rect, bullets, takeaway, framedImage,
+    addLine, hArrow, vArrow, rasterizeIcon, rasterizeAsset, rasterizeSvgString,
+    addTitle, addFooter, runs, text, rect, bullets, takeaway, framedImage,
   };
 }
 
