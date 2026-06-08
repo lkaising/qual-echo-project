@@ -43,7 +43,10 @@ const GEO = {
   // Shared neutral card (controller + robot): one component, icon-top. Metrics
   // tuned so the two-line "Force-pose controller" label plus its subtitle still
   // clears the bottom border, while the one-line "Robot + probe" stays balanced.
-  neutW: 1.95, neutH: 1.34, neutGlyph: 0.47,
+  // The robot node carries two icons (arm + probe) in one centered row; both
+  // sit in the same glyph band as the controller's single icon, so the
+  // icon-height -> label rhythm stays identical across the pair.
+  neutW: 1.95, neutH: 1.34, neutGlyph: 0.47, neutIconRowGap: 0.13,
   neutIconTop: 0.13, neutIconGap: 0.08, neutPad: 0.09, neutLineSpacing: 1.05,
 
   cardRadius: 0.11, hairlineW: 1, hairline: "D3DCE6",
@@ -174,25 +177,32 @@ module.exports = {
     h.addTitle(slide, c.title);
 
     // --- Icons (rasterized once) -------------------------------------------
-    // Robot node uses the full robot-arm-plus-probe glyph (the recolorable
-    // derivative of 04171), not the probe-dominant 04172.
-    const [gaugeIcon, ctrlIcon, robotIcon] = await Promise.all([
+    // Robot node pairs the full robot-arm glyph (the recolorable derivative of
+    // 04171) with the ultrasound-probe glyph (04172), so the card reads as the
+    // arm and the probe together.
+    const [gaugeIcon, ctrlIcon, robotArmIcon, probeIcon] = await Promise.all([
       h.rasterizeIcon("gauge", "FFFFFF", undefined, 1.6),
       h.rasterizeIcon("move-3d", PALETTE.ink, undefined, 1.6),
       h.rasterizeAsset("04_innovation/04171_robot_plus_probe_currentcolor.svg", PALETTE.ink),
+      h.rasterizeAsset("04_innovation/04172_robot_plus_probe.svg", PALETTE.ink),
     ]);
 
     // --- Shared neutral-card renderer (controller + robot) ------------------
-    // One component: icon centered on top, then a flowed label + subtitle block
-    // so the icon->label and label->subtitle spacing is identical on both cards.
-    const neutralCard = (b, icon, label, subtitle) => {
+    // One component: a centered icon row on top, then a flowed label + subtitle
+    // block so the icon->label and label->subtitle spacing is identical on both
+    // cards. `icons` may be one glyph or several; multiple glyphs lay out in a
+    // single centered row within the same height band as a lone icon.
+    const neutralCard = (b, icons, label, subtitle) => {
       h.rect(slide, b.x, b.y, b.w, b.h, {
         round: true, radius: GEO.cardRadius, fill: "FFFFFF", line: GEO.hairline, lineW: GEO.hairlineW,
       });
-      slide.addImage({
-        data: icon, x: b.x + b.w / 2 - GEO.neutGlyph / 2, y: b.y + GEO.neutIconTop,
-        w: GEO.neutGlyph, h: GEO.neutGlyph,
-      });
+      const list = Array.isArray(icons) ? icons : [icons];
+      const rowW = list.length * GEO.neutGlyph + (list.length - 1) * GEO.neutIconRowGap;
+      let ix = b.x + b.w / 2 - rowW / 2;
+      for (const ic of list) {
+        slide.addImage({ data: ic, x: ix, y: b.y + GEO.neutIconTop, w: GEO.neutGlyph, h: GEO.neutGlyph });
+        ix += GEO.neutGlyph + GEO.neutIconRowGap;
+      }
       const ty = b.y + GEO.neutIconTop + GEO.neutGlyph + GEO.neutIconGap;
       h.text(slide, [
         { text: label, options: { fontFace: FONTS.body, fontSize: GEO.nameSize, bold: true, color: PALETTE.ink, breakLine: true } },
@@ -262,7 +272,7 @@ module.exports = {
     neutralCard(ctrlBox, ctrlIcon, "Force-pose controller", "computes next action");
 
     // --- Node 4: robot + probe (neutral, left) ------------------------------
-    neutralCard(robotBox, robotIcon, "Robot + probe", "executes adjustment");
+    neutralCard(robotBox, [robotArmIcon, probeIcon], "Robot + probe", "executes adjustment");
 
     // --- Arc labels --------------------------------------------------------
     // Seat each label off its arc apex along the outward normal. labelOff is the
@@ -284,13 +294,13 @@ module.exports = {
     };
     alabel(aFrame, "updates score", { color: PALETTE.muted, du: -8 });
     alabel(aFeed, "feedback signal", { color: accent, bold: true, du: 18 });
-    alabel(aCtrl, "Δpose + Δforce", { color: PALETTE.muted, mono: true, du: -6 });
+    alabel(aCtrl, "Δpose + Δforce", { color: PALETTE.muted, mono: true, du: -20, dt: -20 });
     alabel(aBack, "new frame", { color: PALETTE.muted, italic: true, du: -8 });
 
     // --- Takeaway + echo-view credit ---------------------------------------
     h.takeaway(slide, mx, GEO.takeawayY, cw, c.takeaway, { size: GEO.takeawaySize });
     h.text(slide, [
-      { text: "Echo view reference:  ", options: { fontFace: FONTS.body, fontSize: GEO.citeSize, bold: true, color: PALETTE.muted } },
+      { text: "Echo view reference:  ", options: { fontFace: FONTS.body, fontSize: GEO.citeSize, bold: false, color: PALETTE.muted } },
       { text: c.cite, options: { fontFace: FONTS.body, fontSize: GEO.citeSize, color: PALETTE.muted } },
     ], { x: mx, y: GEO.citeY, w: cw, h: GEO.citeH, align: "right", valign: "top" });
 
