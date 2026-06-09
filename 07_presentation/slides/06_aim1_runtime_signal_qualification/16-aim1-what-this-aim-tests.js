@@ -1,28 +1,17 @@
 // 16-aim1-what-this-aim-tests.js
 
 const GEO = {
-  // Header: subtitle pulled up tight under the title so they read as one block.
   subtitleY: 1.24, subtitleH: 0.34, subtitleSize: 14,
-
-  // Section labels (FORMAL AIM / OBJECT UNDER TEST / CLAIM BOUNDARY).
   labelH: 0.3, labelSize: 12, labelSpacing: 1.5,
-
-  // Full-width formal-aim panel. Aim text is vertically centered (valign middle)
-  // inside the card, so 1- or 2-line wrap stays balanced.
   aimLabelY: 1.9,
   panelY: 2.24, panelH: 1.0, panelRadius: 0.09,
   aimPadX: 0.42, aimSize: 18, aimLine: 1.22,
-
-  // Lower two-column block: object under test (left, narrower) | claim boundary
-  // (right, wider). Divider sits in the gap, weighted toward the heavier right.
   bodyLabelY: 4.0,
   bodyTextY: 4.48,
   leftW: 4.0,
   dividerX: 5.3, dividerY1: 4.05, dividerY2: 6.1,
   rightX: 5.7,
   objSize: 15, objH: 1.7, objLine: 1.3,
-  // Claim-boundary rows: fixed term column so every arrow and gloss aligns in
-  // a clean vertical column (term | -> gloss), regardless of term width.
   boundStep: 0.7, boundSize: 14, boundH: 0.42, boundLine: 1.12,
   boundTermW: 2.45, boundGlossDX: 2.55,
 };
@@ -97,7 +86,6 @@ module.exports = {
       color: PALETTE.muted, valign: "top",
     });
 
-    // Muted, letter-spaced section label in the deck's all-caps eyebrow style.
     const label = (txt, x, y, w) =>
       h.text(slide, txt, {
         x, y, w, h: GEO.labelH,
@@ -105,7 +93,6 @@ module.exports = {
         color: PALETTE.muted, charSpacing: GEO.labelSpacing, valign: "top",
       });
 
-    // --- Formal aim: full-width panel, text vertically centered ---
     label("FORMAL AIM", mx, GEO.aimLabelY, cw);
     h.rect(slide, mx, GEO.panelY, cw, GEO.panelH, {
       round: true, radius: GEO.panelRadius, fill: PALETTE.panel, line: PALETTE.hairline, lineW: 1,
@@ -116,7 +103,6 @@ module.exports = {
       lineSpacingMultiple: GEO.aimLine,
     });
 
-    // --- Object under test (left, narrower) | Claim boundary (right, wider) ---
     const rightW = SLIDE.W - mx - GEO.rightX;
 
     label("OBJECT UNDER TEST", mx, GEO.bodyLabelY, GEO.leftW);
