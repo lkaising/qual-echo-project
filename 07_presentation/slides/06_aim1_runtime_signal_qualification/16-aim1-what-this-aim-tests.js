@@ -1,24 +1,30 @@
 // 16-aim1-what-this-aim-tests.js
 
 const GEO = {
+  // Header: subtitle pulled up tight under the title so they read as one block.
+  subtitleY: 1.24, subtitleH: 0.34, subtitleSize: 14,
+
   // Section labels (FORMAL AIM / OBJECT UNDER TEST / CLAIM BOUNDARY).
   labelH: 0.3, labelSize: 12, labelSpacing: 1.5,
 
-  // Full-width formal-aim panel.
-  aimLabelY: 2.18,
-  panelY: 2.52, panelH: 1.18, panelRadius: 0.09,
-  aimPadX: 0.42, aimTextY: 2.78, aimTextH: 0.7, aimSize: 18, aimLine: 1.22,
+  // Full-width formal-aim panel. Aim text is vertically centered (valign middle)
+  // inside the card, so 1- or 2-line wrap stays balanced.
+  aimLabelY: 1.9,
+  panelY: 2.24, panelH: 1.0, panelRadius: 0.09,
+  aimPadX: 0.42, aimSize: 18, aimLine: 1.22,
 
-  // Two compact body columns: object under test (left) | claim boundary (right).
-  bodyLabelY: 3.98,
-  bodyTextY: 4.34,
-  leftW: 4.7,
-  dividerX: 6.0, dividerY1: 4.02, dividerY2: 5.92,
-  rightX: 6.42,
-  objSize: 15, objH: 1.5, objLine: 1.3,
-  boundStep: 0.62, boundSize: 14, boundH: 0.58, boundLine: 1.12,
-
-  takeawayY: 6.46, takeawaySize: 16,
+  // Lower two-column block: object under test (left, narrower) | claim boundary
+  // (right, wider). Divider sits in the gap, weighted toward the heavier right.
+  bodyLabelY: 4.0,
+  bodyTextY: 4.48,
+  leftW: 4.0,
+  dividerX: 5.3, dividerY1: 4.05, dividerY2: 6.1,
+  rightX: 5.7,
+  objSize: 15, objH: 1.7, objLine: 1.3,
+  // Claim-boundary rows: fixed term column so every arrow and gloss aligns in
+  // a clean vertical column (term | -> gloss), regardless of term width.
+  boundStep: 0.7, boundSize: 14, boundH: 0.42, boundLine: 1.12,
+  boundTermW: 2.45, boundGlossDX: 2.55,
 };
 
 module.exports = {
@@ -49,8 +55,8 @@ module.exports = {
     "is phrased as positive handoffs, not a defensive series of 'not' statements, " +
     "and avoids the autonomy/replacement disclaimer (stated once on bg-workforce, " +
     "F1 #9). The score equation (target identity x adequacy) is reserved for " +
-    "Slide 18. Cobalt reserved for the two aim deliverables and the takeaway " +
-    "accent.",
+    "Slide 18. No takeaway bar by design; the title plus the aim card carry the " +
+    "point. Cobalt reserved for the two aim deliverables.",
   render(slide, ctx) {
     const { theme, h } = ctx;
     const { PALETTE, FONTS, SLIDE } = theme;
@@ -77,41 +83,43 @@ module.exports = {
         },
       ],
       bounds: [
-        ["Diagnostic adequacy", "judged independently by blinded readers"],
+        ["Diagnostic adequacy", "judged by blinded readers"],
         ["Global chest navigation", "outside the present search scope"],
         ["Controller performance", "tested in Aims 2 and 3"],
-      ],
-      takeaway: [
-        ["Aim 1 establishes ", false],
-        ["whether, and where, the score is eligible for downstream control", true],
-        [".", false],
       ],
     };
 
     slide.background = { color: PALETTE.bg };
-    h.addTitle(slide, c.title, { caption: c.subtitle });
+    h.addTitle(slide, c.title);
+    h.text(slide, c.subtitle, {
+      x: mx, y: GEO.subtitleY, w: cw, h: GEO.subtitleH,
+      fontFace: FONTS.body, fontSize: GEO.subtitleSize, italic: true,
+      color: PALETTE.muted, valign: "top",
+    });
 
     // Muted, letter-spaced section label in the deck's all-caps eyebrow style.
-    const label = (txt, y) =>
+    const label = (txt, x, y, w) =>
       h.text(slide, txt, {
-        x: mx, y, w: cw, h: GEO.labelH,
+        x, y, w, h: GEO.labelH,
         fontFace: FONTS.body, fontSize: GEO.labelSize, bold: true,
         color: PALETTE.muted, charSpacing: GEO.labelSpacing, valign: "top",
       });
 
-    // --- Formal aim: full-width panel ---
-    label("FORMAL AIM", GEO.aimLabelY);
+    // --- Formal aim: full-width panel, text vertically centered ---
+    label("FORMAL AIM", mx, GEO.aimLabelY, cw);
     h.rect(slide, mx, GEO.panelY, cw, GEO.panelH, {
       round: true, radius: GEO.panelRadius, fill: PALETTE.panel, line: PALETTE.hairline, lineW: 1,
     });
     h.text(slide, h.runs(c.aim), {
-      x: mx + GEO.aimPadX, y: GEO.aimTextY, w: cw - 2 * GEO.aimPadX, h: GEO.aimTextH,
-      align: "left", valign: "top", fontFace: FONTS.body, fontSize: GEO.aimSize,
+      x: mx + GEO.aimPadX, y: GEO.panelY, w: cw - 2 * GEO.aimPadX, h: GEO.panelH,
+      align: "left", valign: "middle", fontFace: FONTS.body, fontSize: GEO.aimSize,
       lineSpacingMultiple: GEO.aimLine,
     });
 
-    // --- Object under test (left) | Claim boundary (right) ---
-    label("OBJECT UNDER TEST", GEO.bodyLabelY);
+    // --- Object under test (left, narrower) | Claim boundary (right, wider) ---
+    const rightW = SLIDE.W - mx - GEO.rightX;
+
+    label("OBJECT UNDER TEST", mx, GEO.bodyLabelY, GEO.leftW);
     h.text(slide, c.object, {
       x: mx, y: GEO.bodyTextY, w: GEO.leftW, h: GEO.objH,
       align: "left", valign: "top", fontFace: FONTS.body, fontSize: GEO.objSize,
@@ -122,26 +130,25 @@ module.exports = {
       color: PALETTE.hairline, width: 1,
     });
 
-    const rightW = SLIDE.W - mx - GEO.rightX;
-    // Claim-boundary label sits above the right column (not full-width).
-    h.text(slide, "CLAIM BOUNDARY", {
-      x: GEO.rightX, y: GEO.bodyLabelY, w: rightW, h: GEO.labelH,
-      fontFace: FONTS.body, fontSize: GEO.labelSize, bold: true,
-      color: PALETTE.muted, charSpacing: GEO.labelSpacing, valign: "top",
-    });
+    label("CLAIM BOUNDARY", GEO.rightX, GEO.bodyLabelY, rightW);
+    const glossX = GEO.rightX + GEO.boundGlossDX;
+    const glossW = SLIDE.W - mx - glossX;
     c.bounds.forEach(([term, handoff], i) => {
+      const y = GEO.bodyTextY + i * GEO.boundStep;
+      h.text(slide, term, {
+        x: GEO.rightX, y, w: GEO.boundTermW, h: GEO.boundH,
+        align: "left", valign: "top", fontFace: FONTS.body, fontSize: GEO.boundSize,
+        bold: true, color: PALETTE.ink,
+      });
       h.text(slide, [
-        { text: term, options: { fontFace: FONTS.body, color: PALETTE.ink, bold: true } },
-        { text: "   →   ", options: { fontFace: FONTS.body, color: PALETTE.muted } },
-        { text: handoff, options: { fontFace: FONTS.body, color: PALETTE.muted } },
+        { text: "→", options: { fontFace: FONTS.body, color: PALETTE.muted } },
+        { text: "   " + handoff, options: { fontFace: FONTS.body, color: PALETTE.muted } },
       ], {
-        x: GEO.rightX, y: GEO.bodyTextY + i * GEO.boundStep, w: rightW, h: GEO.boundH,
+        x: glossX, y, w: glossW, h: GEO.boundH,
         align: "left", valign: "top", fontFace: FONTS.body, fontSize: GEO.boundSize,
         lineSpacingMultiple: GEO.boundLine,
       });
     });
-
-    h.takeaway(slide, mx, GEO.takeawayY, cw, c.takeaway, { size: GEO.takeawaySize });
 
     h.addFooter(slide, { center: c.section, right: ctx.slideNumber });
   },
