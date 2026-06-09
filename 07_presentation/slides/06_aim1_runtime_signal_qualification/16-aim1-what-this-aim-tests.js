@@ -75,15 +75,15 @@ module.exports = {
         [" for runtime TTE acquisition.", false],
       ],
       object: [
-        { text: "The image-derived score as a ", options: { color: PALETTE.ink } },
+        { text: "The image-derived score is qualified as a ", options: { color: PALETTE.ink } },
         { text: "candidate runtime feedback signal", options: { color: PALETTE.ink, bold: true } },
         {
-          text: ", characterized before any downstream controller depends on it.",
+          text: " before it is used in downstream controller experiments.",
           options: { color: PALETTE.ink },
         },
       ],
       bounds: [
-        ["Diagnostic adequacy", "judged by blinded readers"],
+        ["Diagnostic adequacy", "independent blinded review"],
         ["Global chest navigation", "outside the present search scope"],
         ["Controller performance", "tested in Aims 2 and 3"],
       ],
