@@ -596,7 +596,7 @@ Aim 3 in Specific Aims; full Aim 3 Approach section.
 
 **Approximate speaking time**
 
-Approximately 2–3 minutes, subject to rehearsal.
+Approximately 1 minutes, subject to rehearsal.
 
 #### Expected contribution
 
