@@ -9,6 +9,12 @@ This document is a planning guide, not a scientific source. For claims, endpoint
 - `07_presentation/ADVISOR_FEEDBACK.md`
 - `07_presentation/outlines/06_outline.md`
 
+## Citation Governance
+
+When drafting Aim 2 or Aim 3 outlines and slides, any claim, phrase, or factual framing that depends on a cited claim in `04_proposal_development/outlines/final_proposal_reviewer_citations.md` must carry the existing proposal reference number(s) to the slide where that claim appears. Use the proposal citation numbers exactly as given; do not invent new references or silently generalize citation-bearing proposal claims into uncited slide text.
+
+If the citation-bearing version is too detailed for a clean main-slide citation, either simplify the visible slide language to framing already established by prior slides, or flag the detailed cited version for speaker notes, backup, or a later Aim slide.
+
 ## Binding Architecture Decision
 
 Aim 1, Aim 2, and Aim 3 should all use the same six main slide titles in the same order. The main titles are fixed. Differentiation comes from subtitles, slide thesis, visuals, and content.

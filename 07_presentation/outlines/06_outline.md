@@ -23,6 +23,12 @@ Narrative rhythm:
 
 Aim 1 should read as a qualification experiment, not a methods dump. The committee should see that the image-quality signal is treated as a sensor to be proven before any controller consumes it.
 
+## Citation Governance
+
+Any slide claim, phrase, or factual framing that depends on a cited claim in `04_proposal_development/outlines/final_proposal_reviewer_citations.md` must carry the existing proposal reference number(s) onto the corresponding slide. Use the proposal citation numbers exactly as written; do not invent new references or turn citation-bearing proposal claims into uncited slide language.
+
+If a cited claim is too detailed to cite cleanly on the main slide, simplify the slide language to uncited framing already established earlier in the deck, or move the citation-bearing version into speaker notes, backup, or a later Aim slide.
+
 **Visual Strategy**
 
 Use **2 visual-heavy slides** and **4 lighter structured slides**.
