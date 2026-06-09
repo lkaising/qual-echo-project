@@ -1,37 +1,27 @@
 // 17-aim1-why-this-test-is-necessary.js
 
-const U = 144; // SVG user units per inch (matches the deck's 2x supersample grid)
+const U = 144;
 
 const GEO = {
   subtitleY: 1.24, subtitleH: 0.34, subtitleSize: 14,
-
-  // Centered comparison module: two stacked bands sharing one center spine.
   centerX: 6.665,
   modX: 1.7, modRight: 11.63,
-
-  // Top band — paired text comparison.
   headY: 1.95, headH: 0.26, headSize: 13, headSpacing: 1.3,
   bulletsY: 2.34, bulletSize: 13, bulletStep: 0.42,
   leftX: 1.7, leftW: 4.55,
   rightX: 7.08, rightW: 4.55,
   topDivY1: 2.0, topDivY2: 3.5,
-
-  // Divider between the two bands.
   ruleY: 3.66,
-
-  // Bottom band — paired visual comparison.
   plotHeadY: 3.82, plotHeadH: 0.26, plotHeadSize: 13,
   hero: { x: 2.7, y: 4.14, w: 7.93, h: 0.86 },
   subY: 5.04, subH: 0.24, subSize: 11.5,
   botDivY1: 3.92, botDivY2: 5.18,
-
   takeawayY: 6.02, takeawaySize: 15,
 };
 
-// Local-inch plot geometry inside the hero region (origin at hero.x/hero.y).
 const P = {
-  baseY: 0.78, topY: 0.06, // x-axis baseline; y-axis top
-  lowY: 0.66, highY: 0.14, // score: low / high
+  baseY: 0.78, topY: 0.06,
+  lowY: 0.66, highY: 0.14,
   A: { axisX: 0.3, right: 3.5, dom0: 0.5, dom1: 3.3 },
   B: { axisX: 4.43, right: 7.63, flat0: 4.6, jump: 6.3, top1: 7.45 },
 };
@@ -114,7 +104,6 @@ module.exports = {
       color: PALETTE.muted, valign: "top",
     });
 
-    // --- Top band: paired text comparison ---
     const heading = (txt, x, w, color) =>
       h.text(slide, txt, {
         x, y: GEO.headY, w, h: GEO.headH,
@@ -135,12 +124,10 @@ module.exports = {
       color: PALETTE.hairline, width: 1,
     });
 
-    // --- Band divider ---
     h.addLine(slide, GEO.modX, GEO.ruleY, GEO.modRight, GEO.ruleY, {
       color: PALETTE.hairline, width: 1,
     });
 
-    // --- Bottom band: paired good/bad sketches as one inline SVG ---
     const ux = (x) => (x * U).toFixed(1);
     const poly = (pts) =>
       pts.map(([x, y], i) => `${i ? "L" : "M"}${ux(x)} ${ux(y)}`).join(" ");
@@ -206,7 +193,6 @@ module.exports = {
       color: PALETTE.hairline, width: 1,
     });
 
-    // --- Declarative takeaway (subordinate to the comparison) ---
     h.takeaway(slide, mx, GEO.takeawayY, cw, [
       ["Correct labeling does not prove the score can ", 0],
       ["guide control", 1],
