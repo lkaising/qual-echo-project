@@ -330,7 +330,7 @@ Use mostly text with restrained structure. Slide 13 is text-forward: one large h
 
 **Proposal source**
 
-Specific Aims objective, central hypothesis, rationale, aim summaries, and central-contribution paragraph; advisor scientific-hypothesis framing in `ADVISOR_FEEDBACK.md` Q14/Q15; updated Section 05 planning in `99_archive/raw_dumps/6-8/05_outline.md`.
+Specific Aims objective, central hypothesis, rationale, aim summaries, and central-contribution paragraph; advisor scientific-hypothesis framing in `ADVISOR_FEEDBACK.md` Q14/Q15; updated Section 05 planning in `07_presentation/outlines/05_outline.md`.
 
 ---
 

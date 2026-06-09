@@ -7,7 +7,7 @@ This document is a planning guide, not a scientific source. For claims, endpoint
 - `04_proposal_development/outlines/final_proposal_reviewer_citations.md`
 - `07_presentation/PROJECT_BRIEF.md`
 - `07_presentation/ADVISOR_FEEDBACK.md`
-- The locked or current outline for Section 06
+- `07_presentation/outlines/06_outline.md`
 
 ## Binding Architecture Decision
 
