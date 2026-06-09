@@ -30,4 +30,5 @@ module.exports = [
   require("../slides/05_central_hypothesis_and_specific_aims/14-specific-aims-as-sequenced-tests"),
   require("../slides/06_aim1_runtime_signal_qualification/15-aim1-divider"),
   require("../slides/06_aim1_runtime_signal_qualification/16-aim1-what-this-aim-tests"),
+  require("../slides/06_aim1_runtime_signal_qualification/17-aim1-why-this-test-is-necessary"),
 ];
