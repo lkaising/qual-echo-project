@@ -1,12 +1,18 @@
 // 14-specific-aims-as-sequenced-tests.js
 
+// Column 3 ("why it comes here") sits at a mid-tone between ink and muted:
+// clearly secondary to the column-2 questions, but dark enough to read as an
+// integral part of each aim's logic rather than a lightly styled side note.
+const WHY_INK = "3A4453";
+
 const GEO = {
-  // Column zones (x, width). The test column is the wide one; it carries the
-  // scientific questions and gets the most room.
+  // Column zones (x, width). The test column stays the widest; it carries the
+  // scientific questions. Column 2 is trimmed slightly and column 3 pulled left
+  // so the question and its sequencing rationale read as one connected row.
   spineX: 1.15,
   aimX: 1.5, aimW: 2.0,
-  testX: 3.7, testW: 5.1,
-  whyX: 8.95, whyW: 3.48,
+  testX: 3.7, testW: 4.75,
+  whyX: 8.6, whyW: 3.5,
 
   // Column-header row.
   headerY: 2.0, headerH: 0.3, headerSize: 12, headerSpacing: 1.5,
@@ -14,9 +20,9 @@ const GEO = {
 
   // Three bands (one per aim), positioned by their mid-lines.
   bandMid: [3.18, 4.38, 5.58],
-  aimSize: 16, stageSize: 13, aimBoxH: 0.72, aimLine: 1.16,
+  aimSize: 16, stageSize: 13, aimBoxH: 0.72, aimLine: 1.08,
   testSize: 15, testBoxH: 0.92, testLine: 1.13,
-  whySize: 13, whyBoxH: 0.72, whyLine: 1.13,
+  whySize: 14, whyBoxH: 0.72, whyLine: 1.13,
 
   // Continuity spine + nodes (no arrowheads, by design).
   nodeD: 0.12, spineW: 1,
@@ -156,7 +162,7 @@ module.exports = {
       h.text(slide, r.why, {
         x: GEO.whyX, y: mid - GEO.whyBoxH / 2, w: GEO.whyW, h: GEO.whyBoxH,
         align: "left", valign: "middle", fontFace: FONTS.body, fontSize: GEO.whySize,
-        color: PALETTE.muted, lineSpacingMultiple: GEO.whyLine,
+        color: WHY_INK, lineSpacingMultiple: GEO.whyLine,
       });
     });
 
