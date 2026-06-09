@@ -5,26 +5,35 @@ const U = 144; // SVG user units per inch (matches the deck's 2x supersample gri
 const GEO = {
   subtitleY: 1.24, subtitleH: 0.34, subtitleSize: 14,
 
-  // Plain-language two-column contrast (text only, no cards).
-  headY: 1.96, headH: 0.26, headSize: 13, headSpacing: 1.2,
-  bulletsY: 2.36, bulletSize: 13, bulletStep: 0.4,
-  leftX: 0.95, leftW: 5.1,
-  rightX: 7.0, rightW: 5.45,
+  // Centered comparison module: two stacked bands sharing one center spine.
+  centerX: 6.665,
+  modX: 1.7, modRight: 11.63,
 
-  // Good-vs-bad visual (the one graphic).
-  plotHeadY: 3.78, plotHeadH: 0.26, plotHeadSize: 13.5,
-  hero: { x: 1.6, y: 4.06, w: 10.13, h: 0.96 },
-  subY: 5.06, subH: 0.24, subSize: 11.5,
+  // Top band — paired text comparison.
+  headY: 1.95, headH: 0.26, headSize: 13, headSpacing: 1.3,
+  bulletsY: 2.34, bulletSize: 13, bulletStep: 0.42,
+  leftX: 1.7, leftW: 4.55,
+  rightX: 7.08, rightW: 4.55,
+  topDivY1: 2.0, topDivY2: 3.5,
 
-  takeawayY: 5.96, takeawaySize: 16,
+  // Divider between the two bands.
+  ruleY: 3.66,
+
+  // Bottom band — paired visual comparison.
+  plotHeadY: 3.82, plotHeadH: 0.26, plotHeadSize: 13,
+  hero: { x: 2.7, y: 4.14, w: 7.93, h: 0.86 },
+  subY: 5.04, subH: 0.24, subSize: 11.5,
+  botDivY1: 3.92, botDivY2: 5.18,
+
+  takeawayY: 6.02, takeawaySize: 15,
 };
 
 // Local-inch plot geometry inside the hero region (origin at hero.x/hero.y).
 const P = {
-  baseY: 0.86, topY: 0.08, // x-axis baseline; y-axis top
-  lowY: 0.74, highY: 0.16, // score: low / high
-  A: { axisX: 0.5, right: 4.55, dom0: 0.72, dom1: 4.3 },
-  B: { axisX: 5.7, right: 9.75, flat0: 5.92, jump: 7.85, top1: 9.55 },
+  baseY: 0.78, topY: 0.06, // x-axis baseline; y-axis top
+  lowY: 0.66, highY: 0.14, // score: low / high
+  A: { axisX: 0.3, right: 3.5, dom0: 0.5, dom1: 3.3 },
+  B: { axisX: 4.43, right: 7.63, flat0: 4.6, jump: 6.3, top1: 7.45 },
 };
 
 module.exports = {
@@ -52,22 +61,24 @@ module.exports = {
     "Transition out (to Slide 18): \"So the next question is what signal we are " +
     "actually qualifying, and how the offline and benchtop systems expose these " +
     "behaviors.\"\n\n" +
-    "Note: rebuilt as a plain-language clarification slide (not a terminology " +
-    "slide). One main point, made fast: correct labeling does not prove control " +
-    "usefulness (Theme B, signal not assumed to work; Theme C, each aim is a " +
-    "test). The four control-readiness properties (latency, stability, graded " +
-    "coupling response, local pose structure; named on Slides 11/14/15, " +
-    "operationalized on Slide 20) are motivated here in plain words via the " +
-    "'Needed for control' column and the bad-signal sketch (too slow / too noisy " +
-    "/ too abrupt / too flat), not as a jargon list. Avoids 'gradient', 'capture " +
-    "basin', local-ordering jargon, and any claim the scalar prescribes a motion " +
-    "direction. Citations [4, 13] (offline/real-time view-adequacy maturity) and " +
-    "[12] (DRL robotic echo reaching cardiac views) are spoken only, kept off the " +
-    "visible slide. Cobalt reserved for the good-signal curve and its header, and " +
-    "the takeaway accent. Deliberately omits the s = P(view) x adequacy formula " +
-    "(Slide 18), thresholds / statistics / operating-envelope rules (Slide 20), " +
-    "comparators (Slide 19), pass/narrow/stop fallback logic (Slide 21), the " +
-    "Slide 10 loop redraw, active force control, and the autonomy disclaimer.",
+    "Note: a plain-language clarification slide (not a terminology slide), built " +
+    "as two stacked comparison bands on one center spine: top, what a score does " +
+    "for labeling vs what control needs; bottom, what a usable vs unusable " +
+    "control signal looks like, split by a horizontal rule. One main point, made " +
+    "fast: correct labeling does not prove control usefulness (Theme B, signal " +
+    "not assumed to work; Theme C, each aim is a test). The four control-readiness " +
+    "properties (latency, stability, graded coupling response, local pose " +
+    "structure; named on Slides 11/14/15, operationalized on Slide 20) are " +
+    "motivated here in plain words via the 'Needed for control' column and the " +
+    "bad-signal sketch, not as a jargon list. Avoids 'gradient', 'capture basin', " +
+    "and any claim the scalar prescribes a motion direction. Citations [4, 13] " +
+    "(offline/real-time view-adequacy maturity) and [12] (DRL robotic echo " +
+    "reaching cardiac views) are spoken only, kept off the visible slide. Cobalt " +
+    "reserved for the good-signal curve and header, and the takeaway accent. " +
+    "Deliberately omits the s = P(view) x adequacy formula (Slide 18), thresholds " +
+    "/ statistics / operating-envelope rules (Slide 20), comparators (Slide 19), " +
+    "pass/narrow/stop fallback logic (Slide 21), the Slide 10 loop redraw, active " +
+    "force control, and the autonomy disclaimer.",
   async render(slide, ctx) {
     const { theme, h } = ctx;
     const { PALETTE, FONTS, SLIDE } = theme;
@@ -80,19 +91,19 @@ module.exports = {
       subtitle: "A correct offline label may still be unusable for control.",
       leftHead: "WORKS FOR LABELING",
       leftItems: [
-        "Tells us whether an image looks like the target view",
-        "Can score good frames over poor ones",
+        "Tells whether an image is the target view",
+        "Rates good frames above poor ones",
       ],
       rightHead: "NEEDED FOR CONTROL",
       rightItems: [
-        "Must respond quickly as the probe moves",
-        "Must change smoothly as the probe is adjusted",
-        "Must tell better from worse nearby positions",
+        "Responds quickly as the probe moves",
+        "Changes smoothly as the probe is adjusted",
+        "Distinguishes better from worse nearby positions",
       ],
       goodHead: "GOOD FOR CONTROL",
       goodSub: "Score changes as the probe is adjusted",
       badHead: "BAD FOR CONTROL",
-      badSub: "Nearby positions look the same, then jump",
+      badSub: "Score stays flat, then jumps",
     };
 
     slide.background = { color: PALETTE.bg };
@@ -103,7 +114,7 @@ module.exports = {
       color: PALETTE.muted, valign: "top",
     });
 
-    // --- Plain-language contrast ---
+    // --- Top band: paired text comparison ---
     const heading = (txt, x, w, color) =>
       h.text(slide, txt, {
         x, y: GEO.headY, w, h: GEO.headH,
@@ -120,7 +131,16 @@ module.exports = {
       size: GEO.bulletSize, step: GEO.bulletStep,
     });
 
-    // --- Good-vs-bad visual: two response sketches as one inline SVG ---
+    h.addLine(slide, GEO.centerX, GEO.topDivY1, GEO.centerX, GEO.topDivY2, {
+      color: PALETTE.hairline, width: 1,
+    });
+
+    // --- Band divider ---
+    h.addLine(slide, GEO.modX, GEO.ruleY, GEO.modRight, GEO.ruleY, {
+      color: PALETTE.hairline, width: 1,
+    });
+
+    // --- Bottom band: paired good/bad sketches as one inline SVG ---
     const ux = (x) => (x * U).toFixed(1);
     const poly = (pts) =>
       pts.map(([x, y], i) => `${i ? "L" : "M"}${ux(x)} ${ux(y)}`).join(" ");
@@ -135,7 +155,7 @@ module.exports = {
     }
     const bPts = [
       [P.B.flat0, P.lowY], [P.B.jump, P.lowY],
-      [P.B.jump + 0.13, P.highY], [P.B.top1, P.highY],
+      [P.B.jump + 0.12, P.highY], [P.B.top1, P.highY],
     ];
 
     const axisStroke = "C3CBD4";
@@ -163,16 +183,15 @@ module.exports = {
     const heroImg = await h.rasterizeSvgString(svg);
     slide.addImage({ data: heroImg, x: GEO.hero.x, y: GEO.hero.y, w: GEO.hero.w, h: GEO.hero.h });
 
-    // Plot headers + plain sublabels (the only graphic labels).
     const aMid = GEO.hero.x + (P.A.axisX + P.A.right) / 2;
     const bMid = GEO.hero.x + (P.B.axisX + P.B.right) / 2;
-    const labelW = 4.6;
+    const labelW = 3.7;
 
     const plotText = (head, sub, mid, headColor) => {
       h.text(slide, head, {
         x: mid - labelW / 2, y: GEO.plotHeadY, w: labelW, h: GEO.plotHeadH,
         align: "center", valign: "top", fontFace: FONTS.body, fontSize: GEO.plotHeadSize,
-        bold: true, color: headColor,
+        bold: true, color: headColor, charSpacing: GEO.headSpacing,
       });
       h.text(slide, sub, {
         x: mid - labelW / 2, y: GEO.subY, w: labelW, h: GEO.subH,
@@ -183,7 +202,11 @@ module.exports = {
     plotText(c.goodHead, c.goodSub, aMid, PALETTE.accent);
     plotText(c.badHead, c.badSub, bMid, PALETTE.muted);
 
-    // --- Declarative takeaway ---
+    h.addLine(slide, GEO.centerX, GEO.botDivY1, GEO.centerX, GEO.botDivY2, {
+      color: PALETTE.hairline, width: 1,
+    });
+
+    // --- Declarative takeaway (subordinate to the comparison) ---
     h.takeaway(slide, mx, GEO.takeawayY, cw, [
       ["Correct labeling does not prove the score can ", 0],
       ["guide control", 1],
