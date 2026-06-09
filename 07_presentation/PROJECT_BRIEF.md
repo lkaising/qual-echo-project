@@ -277,44 +277,60 @@ Innovation section; central-contribution language from Specific Aims.
 
 Approximately 2–3 minutes, subject to rehearsal.
 
-**Objective**
+**Section role**
 
-Determine whether closed-loop coupling of runtime image-derived feedback with adaptive force-pose control can attain and maintain a selected subset of diagnostic-quality TTE views.
+Keep this section as a tight hinge between Innovation and the per-aim deep dives:
+
+1. Section divider
+2. Central hypothesis
+3. Specific aims as sequenced tests
+
+The section should convert the Innovation section into a formal scientific argument: the loop is now a hypothesis, and the aims are the sequence of tests. It should not expand the proposal, defend the view set, preview detailed methods, or introduce backup-style contingency logic.
 
 **Central hypothesis**
 
-The hypothesis contains two linked parts:
+The main hypothesis slide should answer one question directly: "What is the central hypothesis?"
 
-1. A characterized runtime image signal can guide bounded local pose refinement to attain selected views from controlled near-view starts while preserving independently judged diagnostic quality.
-2. Coupling that refinement with adaptive contact-force regulation will improve maintenance duration, recovery behavior, and robustness under disturbance relative to pose-only image feedback.
+Use one clean, recitable sentence that preserves the written proposal's two linked mechanisms:
+
+1. A characterized image-quality signal guides bounded pose refinement to attain the selected views.
+2. Adaptive force-pose regulation improves maintenance and recovery under disturbance, relative to pose-only image feedback.
+
+Main-slide wording (shipped on Slide 13):
+
+> Within a closed-loop robotic architecture, a characterized image-quality signal can guide bounded pose refinement to attain selected diagnostic-quality TTE views from controlled near-view starts, while adaptive force-pose regulation improves maintenance and recovery under disturbance relative to pose-only image feedback.
+
+This refines the earlier draft wording on two faithful points: "characterized" (not "validated"), matching the written proposal's own central hypothesis, the preceding slides, and the Slide 12 divider's "qualify the signal," and avoiding any implication that Aim 1's result is already established; and the restored "maintenance and recovery … relative to pose-only image feedback," since recovery and the comparator are both in the written central hypothesis and the divider already promises "hold and recover." The advisor's "validated" four-sub-hypothesis framing stays in the backup slide. "Controlled near-view starts" remains in the sentence as honest scope, but the capture-basin defense is not explained here.
 
 **Presentation format (confirmed)**
 
-Present this two-part central hypothesis on the main hypothesis slide; it fits the 2–3 minute slot. Keep the advisor's alternate framing, a single central statement plus four sub-hypotheses mapped one-to-one to the three aims, as spoken elaboration and as a backup slide, since the committee is expected to probe the scientific-hypothesis framing directly. See the decisions log in `ADVISOR_FEEDBACK.md` and Feedback 2 Q14.
+Present the central hypothesis as one sentence with light cobalt emphasis on exactly the two coupled control variables, "characterized image-quality signal" and "adaptive force-pose regulation"; everything else, including the "controlled near-view starts" scope, stays in neutral ink. Keep the advisor's alternate framing, a single central statement plus four sub-hypotheses mapped one-to-one to the three aims, as spoken elaboration and as a backup slide, since the committee is expected to probe the scientific-hypothesis framing directly. See the decisions log in `ADVISOR_FEEDBACK.md` and Feedback 2 Q14.
+
+Do not include a standalone objective block, central contribution banner, view rationale, detailed capture-basin defense, full sub-hypothesis list, or formal signal notation on the main hypothesis slide.
 
 **Aim sequence**
 
-**Aim 1: Qualify the signal**
+Treat the aims as tests of the hypothesis, not just as build phases:
 
-↓
+- **Aim 1 tests:** whether the image-quality signal is timely, stable, graded, and locally pose-informative enough for runtime control.
+- **Aim 2 tests:** whether that signal supports bounded diagnostic-view attainment and whether adaptive force improves static attainment over pose-only feedback.
+- **Aim 3 tests:** whether integrated force-pose control improves maintenance and recovery under disturbance over pose-only feedback.
 
-**Aim 2: Test attainment**
+Use "Aim tests" language rather than "Aim hypotheses" on the main slide, so the slide does not look like a second hypothesis framework.
 
-↓
-
-**Aim 3: Test maintenance and recovery**
+Include only one high-level negative-result line if needed: each aim narrows where the claim holds.
 
 **Audience takeaway**
 
-Aim 1 establishes whether the control input is valid, Aim 2 tests the first closed-loop acquisition consequence, and Aim 3 tests the main integration and robustness claim.
+The committee should leave Section 05 with the scientific spine of the proposal: one central hypothesis, then three ordered tests that determine where that hypothesis holds.
 
 **Likely visual direction**
 
-A single system-level aims diagram showing the output or decision gate from each aim feeding the next.
+Use mostly text with restrained structure. Slide 13 is text-forward: one large hypothesis sentence, hand-broken into lines that expose the two mechanisms, with cobalt on just the two control-variable phrases. Slide 14 should use a clean three-column or horizontal reading structure for Aim 1 -> Aim 2 -> Aim 3 as tests. Do not redraw the closed-loop concept figure or add view anatomy graphics here.
 
 **Proposal source**
 
-Specific Aims objective, central hypothesis, rationale, aim summaries, and central-contribution paragraph.
+Specific Aims objective, central hypothesis, rationale, aim summaries, and central-contribution paragraph; advisor scientific-hypothesis framing in `ADVISOR_FEEDBACK.md` Q14/Q15; updated Section 05 planning in `99_archive/raw_dumps/6-8/05_outline.md`.
 
 ---
 
