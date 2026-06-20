@@ -114,8 +114,9 @@ envelope for runtime TTE acquisition." Consider a plainer subtitle gloss for the
 ### D2. The model: multi-head CNN with target conditioning
 
 **Write to cover:**
-- **Backbone:** ResNet-50-class residual CNN, ImageNet-pretrained, single shared feature
-  extractor; one forward pass feeds all heads. 2048-dim embedding is a fixed architectural
+- **Backbone:** ResNet-50, ImageNet-pretrained, single shared feature
+  extractor; one forward pass feeds all heads. It is the reference instantiation, swappable for
+  a comparable residual CNN if validation favors it. 2048-dim embedding is a fixed architectural
   constant. Rationale: B-mode echo is a small-data, texture-and-shape regime where ImageNet
   convolutional features transfer well, and convolutional locality matches the local cue behind
   a direction score. `[pull: B] [cmte: CNN]`
@@ -156,8 +157,9 @@ your own schematic. `[cmte: FIG]`
   - TMED-2: multi-view labels for the view head, a large unlabeled pool, and the "other" class;
   - EchoNet-Dynamic: large-scale A4C breadth;
   - Unity Imaging: PLAX coverage and quality grades.
-  - PSAX is thinnest in public data; this is the stated reason for the pre-specified two-view
-    fallback (PLAX + A4C). `[pull: C]`
+  - Target is all three views (PLAX, PSAX, A4C). PSAX is thinnest in public data, so it is
+    conditional on a dual gate, data sufficiency plus inter-rater agreement; the subset narrows
+    to PLAX + A4C only if that gate fails. `[pull: C]`
 - Keep visible-view label and requested-target conditioning strictly separate; they never share
   a label tensor. `[pull: C] [cmte: CNN]`
 - **Patient-level, leakage-free splits:** atomic unit is the patient (or recording/study where
@@ -232,7 +234,8 @@ your own schematic. `[cmte: FIG]`
 
 **Write to cover the behaviors characterized (now five), each against a control-eligible boundary:**
 - latency; stability; graded coupling/degradation response; **direction-head / local
-  pose-response**; uncertainty calibration. `[cur: design] [pull: H, I]`
+  pose-response**; uncertainty calibration (measures whether the D6 ensemble's disagreement is
+  informative). `[cur: design] [pull: H, I]`
 - The pose-response endpoint is now **characterization of the direction head**: whether
   direction scores give usable, locally monotone structure over probe pose within a bounded
   envelope, plus a capture basin where improving vs worsening moves separate above the stability
@@ -295,7 +298,7 @@ claimed TTE force range; the actuator/control-execution latency leg is measured 
   runtime-control justification fails only if a baseline matches on every downstream-relevant
   property; a single-property match narrows the claim. `[cur: problems]`
 - Scope-narrowing rules (narrow scope without changing endpoints): `[cur: problems] [pull: C]`
-  - two-view fallback (PLAX + A4C) if expert-agreement falls below the reference band;
+  - narrow to PLAX + A4C if the PSAX dual gate fails (data sufficiency, or expert-agreement below the reference band);
   - bounded scripted local sweep with image-quality stopping if pose-response is only coarse;
   - withdraw the runtime-control claim if no usable pose-response range exists (Aim 1 stands as
     a defensible benchtop + offline negative characterization).
@@ -356,8 +359,5 @@ skeleton is filled:
 
 ## Open decisions to confirm before drafting prose
 
-1. Three-view target (PLAX, PSAX, A4C) kept with the two-view fallback as written, or is the
-   PSAX-thin-data fallback now pre-committed? Affects D3 and the scope-narrowing rules.
-2. Reference instantiation: commit to a specific ResNet-50 variant in text, or keep "ResNet-50-class"?
-3. Which real dataset frames and bench photos you can use for the four figures.
-4. Whether D6 (ensemble) reads as its own subsection or folds into D7 (characterization).
+- Figures: the one open call is Figure 3 (pose-response / capture basin). Does the TTE benchtop
+  rig exist for a real photo, or do we plan a labeled CAD render / schematic?
