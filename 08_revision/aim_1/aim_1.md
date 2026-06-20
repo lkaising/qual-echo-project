@@ -1,0 +1,3 @@
+### Aim 1. Establish a control-relevant image-quality feedback signal and pose-response envelope for runtime TTE acquisition.
+
+Aim 1 qualifies the image-quality signal before any controller uses it, through offline analysis of recorded echocardiography clips and benchtop characterization, not closed-loop control. A deep-learning model emits a structured per-frame packet rather than a single number. The qualified value is the view-quality index Q = p_target × A, where p_target is the probability the operator-selected view is present and A scores how adequately it is captured. In Aims 2 and 3, the packet's direction scores guide probe motion, while Q gates step size and sets the attainment and stopping logic; blinded expert review, not Q, judges diagnostic adequacy.
