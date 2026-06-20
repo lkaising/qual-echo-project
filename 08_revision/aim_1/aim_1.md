@@ -6,4 +6,9 @@ Its main runtime summary is the view-quality index, Q = p_target × A: the selec
 In Aims 2 and 3, direction scores guide probe motion, while Q gates step size and contributes to attainment and stopping logic.
 Diagnostic adequacy is evaluated separately by blinded expert review.
 
-Deep-learning echo quality scoring is well developed for offline assessment and real-time operator guidance [4, 13], but its output is not established as control-ready. Even reaching a target view on a phantom [12] does not prove the signal has the properties a controller needs. The signal must keep latency bounded, stay stable under held conditions, respond in a graded way as acoustic coupling degrades, and provide usable local structure as probe pose, meaning position and angle, changes. These scores can be nonlinear and jump between frames, so Aim 1 measures predictability rather than assuming it. The main risk is a flat-then-cliff response: nearly flat across pose, then falling sharply, so the local image evidence may not distinguish improving from worsening moves. Aim 1 therefore treats the packet as a sensor to qualify, not as a classifier to trust on accuracy alone.
+**Rationale.** Deep-learning echo quality scoring is well developed for offline assessment and real-time operator guidance [4, 13], but its output is not established as control-ready.
+Even reaching a target view on a phantom [12] does not prove the signal has the properties a controller needs.
+The signal must keep latency bounded, stay stable under held conditions, respond in a graded way as acoustic coupling degrades, and provide usable local structure as probe pose, meaning position and angle, changes.
+These scores can be nonlinear and jump between frames, so Aim 1 measures predictability rather than assuming it.
+The main risk is a flat-then-cliff response: nearly flat across pose, then falling sharply, so the local image evidence may not distinguish improving from worsening moves.
+Aim 1 therefore treats the packet as a sensor to qualify, not as a classifier to trust on accuracy alone.
