@@ -14,7 +14,8 @@ The main risk is a flat-then-cliff response: nearly flat across small probe adju
 Aim 1 therefore treats the packet as a sensor to qualify, not as a classifier to trust on accuracy alone.
 
 **Design and methods.** At each model update, the packet reports view probabilities (PLAX, PSAX, A4C, other), adequacy components, degradation indicators (coupling, shadowing, penetration), ten direction scores (five opposed plus/minus pairs over five image-guided probe degrees of freedom), and four uncertainty values.
-For the view-quality index, p_target comes from the view probabilities, and A comes from the adequacy components: anatomic visibility, correct plane and level (including mid-papillary level for PSAX), and correct proportions without foreshortening.
+The direction scores suggest how to nudge the probe.
+For the view-quality index, p_target comes from the view probabilities, and A comes from the adequacy components: anatomic visibility, correct plane and level, and correct proportions without foreshortening.
 A is the geometric mean of these components, each clipped to a small floor.
-This makes A a soft-AND: high only when all three components are high, so a correctly classified but distorted view scores low.
-Q is therefore the model's runtime adequacy proxy for the selected view; the direction scores suggest how to nudge the probe.
+This makes A a soft-AND: high only when all three components are high, so a correctly classified but distorted receives a low score.
+Q is therefore the model's runtime adequacy proxy for the selected view.
