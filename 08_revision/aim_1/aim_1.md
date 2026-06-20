@@ -41,4 +41,6 @@ The test set is used only for final evaluation.
 The same preprocessing runs in training and at runtime (Figure 2): it removes scanner text and graphics, puts anatomy on a common pixel scale, and normalizes image brightness.
 This reduces the chance the model learns scanner appearance instead of cardiac anatomy.
 
+![Figure 2. Preprocessing standardizes frames across devices](figures/figure2.png)
+
 **Figure 2.** Raw frames from two different scanners are masked, rescaled, and normalized into comparable network inputs.
