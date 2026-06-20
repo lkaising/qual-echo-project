@@ -22,8 +22,7 @@ Q is therefore the model's runtime adequacy proxy for the selected view.
 
 The model uses a multi-head convolutional neural network (CNN).
 An ImageNet-pretrained ResNet-50 serves as the shared feature extractor, chosen because B-mode echocardiography has limited data and depends on local texture and shape.
-The network reads either one frame or a short window of frames.
-Each grayscale frame is expanded to three channels and encoded separately.
+At each update, the network reads either one grayscale frame or a short frame window; each frame is copied into three channels for ResNet-50.
 For a window, their features are averaged, reducing speckle and single-frame jumps.
 The shared features feed four heads.
 The view and degradation heads are image-only; the adequacy and direction heads are target-relative.
