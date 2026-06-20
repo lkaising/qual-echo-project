@@ -37,8 +37,8 @@ Aim 1 tests this firewall by holding the image fixed, changing only the target, 
 No single public dataset contains all needed views and labels, so four are combined: CAMUS provides expert quality grades for adequacy scoring, TMED-2 supplies view labels and examples outside the target views, EchoNet-Dynamic adds many A4C clips, and Unity Imaging adds graded PLAX clips.
 PSAX is included only if enough reliable examples are available.
 Each patient, or each study when patient identity is unavailable, goes into one training, validation, or test set, so its frames are never split across sets.
-The test set is saved for final evaluation, not for choosing model settings.
-The same preprocessing runs in training and at runtime (Figure 2): it removes scanner text and graphics, puts anatomy on a common pixel scale, and normalizes image brightness.
+The test set is used only for final evaluation.
+The same preprocessing runs in training and at runtime (Figure 2): it removes scanner text and graphics, rescales anatomy to a common size, and normalizes image brightness.
 This reduces the chance the model learns scanner appearance instead of cardiac anatomy.
 
 **Figure 2.** Raw frames from two different scanners are masked, rescaled, and normalized into comparable network inputs.
