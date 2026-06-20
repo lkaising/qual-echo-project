@@ -19,3 +19,16 @@ For the view-quality index, p_target comes from the view probabilities, and A co
 A is the geometric mean of these components, each clipped to a small floor.
 This makes A a soft-AND: high only when all three components are high, so a correctly classified but distorted receives a low score.
 Q is therefore the model's runtime adequacy proxy for the selected view.
+
+The model architecture is a multi-head convolutional neural network (CNN).
+An ImageNet-pretrained ResNet-50 is the shared feature extractor, chosen because B-mode echo has limited data and relies on local texture and shape.
+The network reads either one frame or a short window of frames. Each grayscale frame is expanded to three channels and encoded separately.
+For a window, their features are averaged, reducing speckle and single-frame jumps.
+The shared features feed four heads.
+The view and degradation heads are image-only; the adequacy and direction heads are target-relative.
+They are conditioned on the operator's target view through feature-wise linear modulation (FiLM): a small network maps that view to per-feature scale and shift values.
+By design, the target reaches only these two heads.
+The view head is also trained on the visible view, not the requested target.
+Aim 1 tests it by fixing the image, changing only the target, and confirming the view output is unchanged.
+
+Figure 1. The shared CNN separates image-only view/degradation outputs from target-conditioned adequacy/direction outputs, so Q combines p_target and A without letting the target bias the view estimate.
