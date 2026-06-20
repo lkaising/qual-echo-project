@@ -30,4 +30,6 @@ The adequacy and direction heads are conditioned on the operator-selected target
 By design, the target reaches only these two heads, and the view head is trained to report the visible view, not the requested one.
 Aim 1 tests this firewall by holding the image fixed, changing only the target, and requiring the view probabilities to stay the same.
 
-Figure 1. The shared CNN separates image-only view/degradation outputs from target-conditioned adequacy/direction outputs, so Q combines p_target and A without letting the target bias the view estimate.
+![Figure 1. Shared CNN packet architecture for Aim 1](figures/figure1.png)
+
+**Figure 1.** The shared CNN separates image-only view/degradation outputs from target-conditioned adequacy/direction outputs, so Q combines p_target and A without letting the target bias the view estimate.
