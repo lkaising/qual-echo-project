@@ -21,7 +21,7 @@ This makes A a soft-AND: high only when all three components are high, so a corr
 Q is therefore the model's runtime adequacy proxy for the selected view.
 
 The model uses a multi-head convolutional neural network (CNN).
-An ImageNet-pretrained ResNet-50 is the shared feature extractor, chosen because B-mode echo has limited data and relies on local texture and shape.
+An ImageNet-pretrained ResNet-50 serves as the shared feature extractor, chosen because B-mode echocardiography has limited data and depends on local texture and shape.
 The network reads either one frame or a short window of frames.
 Each grayscale frame is expanded to three channels and encoded separately.
 For a window, their features are averaged, reducing speckle and single-frame jumps.
