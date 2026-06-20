@@ -109,8 +109,6 @@ envelope for runtime TTE acquisition." Consider a plainer subtitle gloss for the
   blows up as a component approaches zero). Residual sensitivity near marginal adequacy is a
   named Aim 1 calibration item tied to predictability. `[pull: A] [cmte: PRED, METRIC]`
 
-**Figure:** signal-composition schematic (packet -> `p_target`, `A` -> `Q`). `[cmte: FIG]`
-
 ### D2. The model: multi-head CNN with target conditioning
 
 **Write to cover:**
@@ -329,11 +327,11 @@ claimed TTE force range; the actuator/control-execution latency leg is measured 
 ## Figures to add (committee asked for real pictures / own designs, not sterile AI icons)
 
 1. Multi-head CNN architecture (backbone -> embedding -> FiLM -> four heads). Own schematic. (D2)
-2. Cross-device preprocessing pipeline, with a real echo frame before/after sector masking. (D3)
-3. Pose-response sweep + capture-basin schematic, with a real benchtop photo of the rig. (D7)
-4. Optional: `Q = p_target x A` signal-composition schematic. (D1)
+2. Cross-device preprocessing pipeline, with a real CAMUS frame before/after sector masking. (D3)
 
-Use real frames from the public datasets (cite each) and real photos of your bench where possible.
+Two figures only. The `Q`-composition idea folds into Figure 1. The pose-response / capture-basin
+visual is dropped for Aim 1 and handled by plain-language definition; it can be revisited for a
+later aim once a measured basin exists. Use a real public-dataset frame for Figure 2 and cite it.
 
 ---
 
@@ -354,10 +352,3 @@ skeleton is filled:
 - the four-behavior characterization framing -> five behaviors (adds uncertainty calibration);
 - the `s*` threshold language in Aims 2/3 -> `Q` threshold from the Aim 1 operating curve
   (cross-aim, flag for the editing pass, do not change here).
-
----
-
-## Open decisions to confirm before drafting prose
-
-- Figures: the one open call is Figure 3 (pose-response / capture basin). Does the TTE benchtop
-  rig exist for a real photo, or do we plan a labeled CAD render / schematic?
