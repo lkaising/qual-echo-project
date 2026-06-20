@@ -22,7 +22,8 @@ Q is therefore the model's runtime adequacy proxy for the selected view.
 
 The model architecture is a multi-head convolutional neural network (CNN).
 An ImageNet-pretrained ResNet-50 is the shared feature extractor, chosen because B-mode echo has limited data and relies on local texture and shape.
-The network reads either one frame or a short window of frames. Each grayscale frame is expanded to three channels and encoded separately.
+The network reads either one frame or a short window of frames.
+Each grayscale frame is expanded to three channels and encoded separately.
 For a window, their features are averaged, reducing speckle and single-frame jumps.
 The shared features feed four heads.
 The view and degradation heads are image-only; the adequacy and direction heads are target-relative.
