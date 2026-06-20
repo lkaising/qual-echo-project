@@ -12,3 +12,9 @@ The signal must update with a short, predictable delay, stay stable under held c
 These scores can also be nonlinear and jump between frames.
 The main risk is a flat-then-cliff response: nearly flat across small probe adjustments, then falling sharply, so the local image evidence may not distinguish improving from worsening moves.
 Aim 1 therefore treats the packet as a sensor to qualify, not as a classifier to trust on accuracy alone.
+
+**Design and methods.** For each frame the packet reports view probabilities (PLAX, PSAX, A4C, and other), three adequacy components, three degradation indicators, ten direction scores (five opposed plus/minus pairs over the five image-guided probe degrees of freedom), and four uncertainty values.
+The view-quality index takes p_target from the view probabilities and A from the three adequacy components: anatomic visibility, correct plane and level (including mid-papillary level for PSAX), and correct proportions without foreshortening.
+A is their geometric mean, each component clipped to a small floor.
+This acts as a soft-AND: A is high only when all three are high, so a correctly classified but distorted view cannot produce a high adequacy score.
+Q serves as the runtime adequacy proxy; the direction scores indicate how to nudge the probe.
