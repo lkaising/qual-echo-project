@@ -20,7 +20,7 @@ A is the geometric mean of these components, each clipped to a small floor.
 This makes A a soft-AND: high only when all three components are high, so a correctly classified but distorted receives a low score.
 Q is therefore the model's runtime adequacy proxy for the selected view.
 
-The model architecture is a multi-head convolutional neural network (CNN).
+The model uses a multi-head convolutional neural network (CNN).
 An ImageNet-pretrained ResNet-50 is the shared feature extractor, chosen because B-mode echo has limited data and relies on local texture and shape.
 The network reads either one frame or a short window of frames.
 Each grayscale frame is expanded to three channels and encoded separately.
