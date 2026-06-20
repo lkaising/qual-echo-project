@@ -17,7 +17,7 @@ Aim 1 therefore treats the packet as a sensor to qualify, not as a classifier to
 The direction scores suggest how to nudge the probe.
 For the view-quality index, p_target comes from the view probabilities, and A comes from the adequacy components: anatomic visibility, correct plane and level, and correct proportions without foreshortening.
 A is the geometric mean of these components, each clipped to a small floor.
-This makes A a soft-AND: high only when all three components are high, so a correctly classified but distorted receives a low score.
+This makes A a soft-AND: high only when all three components are high, so a correctly classified but distorted view receives a low score.
 Q is therefore the model's runtime adequacy proxy for the selected view.
 
 The model is a multi-head convolutional neural network (CNN).
