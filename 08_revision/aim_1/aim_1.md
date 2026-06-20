@@ -27,7 +27,7 @@ For a window, their features are averaged, reducing speckle and single-frame jum
 The shared features feed four heads.
 The view and degradation heads are image-only.
 The adequacy and direction heads use the operator-selected target view through feature-wise linear modulation (FiLM), which maps the target to per-feature scale and shift values.
-By design, the target reaches only these two heads, and the view head is trained to report the view actually present, not the one requested.
-Aim 1 tests this: with the image held fixed and only the target changed, the view probabilities must stay the same.
+By design, the target reaches only these two heads, and the view head is trained to report the visible view, not the requested one.
+Aim 1 tests this firewall by holding the image fixed, changing only the target, and requiring the view probabilities to stay the same.
 
 Figure 1. The shared CNN separates image-only view/degradation outputs from target-conditioned adequacy/direction outputs, so Q combines p_target and A without letting the target bias the view estimate.
