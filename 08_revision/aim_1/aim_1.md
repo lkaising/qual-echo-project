@@ -20,13 +20,13 @@ A is the geometric mean of these components, each clipped to a small floor.
 This makes A a soft-AND: high only when all three components are high, so a correctly classified but distorted receives a low score.
 Q is therefore the model's runtime adequacy proxy for the selected view.
 
-The model uses a multi-head convolutional neural network (CNN).
+The model is a multi-head convolutional neural network (CNN).
 An ImageNet-pretrained ResNet-50 serves as the shared feature extractor, chosen because B-mode echocardiography has limited data and depends on local texture and shape.
 At each update, the network reads either one grayscale frame or a short frame window; each frame is copied into three channels for ResNet-50.
 For a window, their features are averaged, reducing speckle and single-frame jumps.
 The shared features feed four heads.
 The view and degradation heads are image-only.
-The adequacy and direction heads use the operator-selected target view through feature-wise linear modulation (FiLM), which maps the target to per-feature scale and shift values.
+The adequacy and direction heads are conditioned on the operator-selected target view through feature-wise linear modulation (FiLM), which maps the target to per-feature scale and shift values.
 By design, the target reaches only these two heads, and the view head is trained to report the visible view, not the requested one.
 Aim 1 tests this firewall by holding the image fixed, changing only the target, and requiring the view probabilities to stay the same.
 
