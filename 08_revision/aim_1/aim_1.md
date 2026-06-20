@@ -25,8 +25,8 @@ An ImageNet-pretrained ResNet-50 serves as the shared feature extractor, chosen 
 At each update, the network reads either one grayscale frame or a short frame window; each frame is copied into three channels for ResNet-50.
 For a window, their features are averaged, reducing speckle and single-frame jumps.
 The shared features feed four heads.
-The view and degradation heads are image-only; the adequacy and direction heads also use the operator-selected target view.
-They are conditioned on the operator's target view through feature-wise linear modulation (FiLM): a small network maps that view to per-feature scale and shift values.
+The view and degradation heads are image-only.
+The adequacy and direction heads use the operator-selected target view through feature-wise linear modulation (FiLM), which maps the target to per-feature scale and shift values.
 By design, the target reaches only these two heads.
 The view head is also trained on the visible view, not the requested target.
 Aim 1 tests it by fixing the image, changing only the target, and confirming the view output is unchanged.
