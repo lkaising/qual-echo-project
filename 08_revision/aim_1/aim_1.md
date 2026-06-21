@@ -52,8 +52,8 @@ Transfer learning runs in two stages.
 Stage 1 trains the output heads and FiLM conditioning while the shared ResNet feature extractor is frozen, protecting pretrained filters from unstable early gradients.
 Stage 2 unfreezes the feature extractor with smaller updates in early layers than later layers, adapting the model to echocardiography and packet outputs.
 
-Where a dataset lacks adequacy grades, blinded echocardiography readers supply them, scoring clips against the same three criteria the adequacy head predicts, so the labels match the structure the model must learn.
+When a dataset lacks adequacy grades, blinded echocardiography readers supply them by scoring the same three adequacy components predicted by the adequacy head, so the labels match the structure the model must learn.
 Benchtop pose-response tests supply the direction labels: a small, known probe move that improves the image identifies the corrective direction for the starting frame.
-The model learns this from before-and-after image pairs and never receives probe pose at runtime.
-During training, each head learns only from clips that actually carry its label.
+The model learns this relationship from before-and-after image pairs and does not receive probe pose at runtime.
+During training, each head learns only from clips that carry its label.
 A missing label is ignored for that head, not filled with zero, because zero is a real negative label, not a placeholder for an unknown value.
