@@ -45,8 +45,9 @@ This reduces the chance the model learns scanner appearance instead of cardiac a
 
 **Figure 2.** Raw frames from two different scanners are masked, rescaled, and normalized into comparable network inputs.
 
-During training, each frame is augmented to imitate scanner and operator differences, using gain shifts, speckle, blur, and small position or scale changes, lowering the model's sensitivity to scanner settings and operator framing.
-Augmentations are used only if they preserve the view, adequacy, and direction labels; left-right flips, which reverse anatomy and direction-label signs, are excluded.
+During training, frames are augmented with gain shifts, speckle, blur, and small position or scale changes that imitate scanner settings and operator framing.
+These changes help the model rely less on scanner appearance and exact probe placement.
+An augmentation is used only if it preserves the view, adequacy, and direction labels; left-right flips, which reverse anatomy and direction-label signs, are excluded.
 Transfer learning runs in two stages.
-In Stage 1, the newly added output heads and FiLM conditioning are trained while the ResNet feature extractor is frozen, so unstable early gradients cannot damage its pretrained filters.
-In Stage 2, the feature extractor is unfrozen gradually, early layers less than later ones, so the model adapts to echocardiography and packet outputs.
+Stage 1 trains the added output heads and FiLM conditioning while the shared ResNet feature extractor stays frozen, protecting pretrained filters from unstable early gradients.
+Stage 2 unfreezes the feature extractor, with early layers updated less than later layers, so the model adapts to echocardiography and packet outputs.
