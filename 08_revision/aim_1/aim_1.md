@@ -57,3 +57,10 @@ Benchtop pose-response tests supply the direction labels: a small, known probe m
 The model learns this relationship from before-and-after image pairs and never receives probe pose at runtime.
 During training, each head learns only from clips that carry its label.
 A missing label is ignored for that head, not filled with zero, because zero is a real negative label, not a placeholder for an unknown value.
+
+Uncertainty is not produced by a separate output head.
+Instead, the model is run as an ensemble: several networks with the same architecture, trained separately, so their outputs can differ on the same input.
+For each value in the packet, the reported number is the average across the networks, and its uncertainty is the spread across them.
+Each output group reports its largest component uncertainty, so one unstable component is not hidden by stable ones.
+A small spread means the networks largely agree; a large spread means weaker agreement, so later stages place less confidence in that output.
+Agreement among the networks, however, does not prove the output is correct, the image diagnostically adequate, or a probe motion safe.
