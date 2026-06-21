@@ -54,6 +54,6 @@ Stage 2 unfreezes the feature extractor with smaller updates in early layers tha
 
 When a dataset lacks adequacy grades, blinded echocardiography readers supply them by scoring the same three adequacy components predicted by the adequacy head, so the labels match the structure the model must learn.
 Benchtop pose-response tests supply the direction labels: a small, known probe move that improves the image identifies the corrective direction for the starting frame.
-The model learns this relationship from before-and-after image pairs and does not receive probe pose at runtime.
+The model learns this relationship from before-and-after image pairs and never receives probe pose at runtime.
 During training, each head learns only from clips that carry its label.
 A missing label is ignored for that head, not filled with zero, because zero is a real negative label, not a placeholder for an unknown value.
