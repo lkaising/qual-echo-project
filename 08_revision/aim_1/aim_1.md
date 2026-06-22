@@ -83,3 +83,10 @@ Offline replay adds patient and device diversity to test the model at scale and 
 From these, Aim 1 measures rather than assumes the values later control needs: when uncertainty blocks action, when Q counts as attained, the smallest meaningful Q change, and how large each local step may be.
 Inside the resulting envelope, Q serves as a bounded image-quality input for Aims 2 and 3; outside it, the signal does not drive motion.
 Aim 1 predicts the packet meets control-eligible targets, the firewall holds, and off-target views are rejected.
+
+**Potential problems and alternatives.** Aim 1 could fail to produce a control-ready signal in four ways: the packet updates too slowly, Q is too unstable when the probe is held still, ensemble disagreement does not flag unreliable predictions, or the capture basin is too small or absent to guide refinement.
+One specific instability is a sharp Q jump when one adequacy component drops toward zero; an adequacy floor keeps that component above zero and bounds the jump.
+The alternatives are set before testing, so the aim's endpoints do not change.
+If PSAX lacks enough data or reliable reader agreement, the target set narrows to PLAX and A4C.
+If the direction scores do not reliably point toward improvement, a bounded scripted probe sweep with image-quality stopping replaces direction-guided refinement.
+If no usable operating envelope emerges, the signal is not passed forward, and Aim 1 instead reports a negative offline and benchtop characterization.
