@@ -24,7 +24,7 @@ CNN. This is what expands "Design and methods" from one block into seven subsect
 | Predictability of jump-prone ML signal (perception-side share) | Rationale, D1 (Q + conjunctive A), D2 (temporal pooling, FiLM firewall), D6 (ensemble + calibration) |
 | Cross-device / cross-operator non-uniformity | D3 (sector masking, common pixel spacing, intensity norm, multi-corpus) |
 | Quality-label procedure missing from databases | D5 (expert rubric, masked branch-specific loss, benchtop direction labels) |
-| Target metrics driven by use + literature, with ranges | D7 (metric table + operating curves), Expected outcomes |
+| Target metrics driven by use + literature, with ranges | D7 (metric table); Expected outcomes (operating curves + downstream values). |
 | Dense, jargon-heavy language; define specialized terms | "Terms to define" list at end; flagged inline with [cmte: LANG] |
 | Use real figures / own designs | "Figures to add" list at end |
 
@@ -330,20 +330,16 @@ Expected Outcomes. `[pull: I]`
 ## 6. Rigor
 
 **Write to cover:**
-- Pre-specified analysis plan; primary contrast is the runtime signal vs the strongest
-  non-integrated baseline; effect sizes and confidence intervals alongside p-values; trend
-  estimator (Spearman / ordinal / mixed-effects slope) fixed in advance by decision rule. `[cur: rigor]`
-- Independent units per property: session (latency), windowed segment (stability),
-  coupling-level-by-traversal cell (graded response), pose-offset-by-session cell (pose
-  response); within-session repeats modeled as nested. `[cur: rigor]`
-- Conditioning-invariance audit as a hard acceptance gate. `[pull: B] [cmte: PRED]`
-- Patient-level leakage-free splits restated as a rigor commitment; test touched once. `[pull: C]`
-- Expert agreement reported as Cohen's kappa under a pre-specified blinded two-reader rubric;
-  off-target rejection as target-vs-off-target discrimination on view-labeled clips. `[cur: rigor]`
-- Handoff: the signal carries into Aim 2 only if it satisfies the operating-envelope criteria
-  and is re-confirmed at the Aim 1 -> Aim 2 handoff, where a single operating point on the
-  latency-stability-pose-response curve is selected to drive the controller within the capture
-  basin. `[cur: rigor]`
+- The fallback and scope-narrowing rules are fixed before any results are seen, so they cannot
+  be invented or reshaped to fit the data. `[cur: rigor]`
+- Independent units matched to each property: session (latency), windowed segment (stability),
+  pose-offset-by-session cell (capture basin); within-session repeats modeled as nested. `[cur: rigor]`
+- Every characterized quantity is reported with its uncertainty (a confidence interval or
+  equivalent) rather than a bare point estimate, so each operating value carries how tightly it
+  is pinned. `[cur: rigor]`
+- Close (kept modest): the operating envelope is a measured result, produced under pre-specified
+  rules, reported with its uncertainty, and with what counts as adequate set by blinded expert
+  review, rather than a tuned artifact. `[cur: rigor]`
 
 ---
 
@@ -372,6 +368,5 @@ Per the pull-list, deletion of old-`s` wording is a separate pass. Spots to revi
 skeleton is filled:
 - the single-scalar `s = P(target view) x adequacy` definition and every later reference to `s`;
 - "the runtime control scalar is their product" framing -> structured packet + `Q`;
-- the four-behavior characterization framing -> five behaviors (adds uncertainty calibration);
 - the `s*` threshold language in Aims 2/3 -> `Q` threshold from the Aim 1 operating curve
   (cross-aim, flag for the editing pass, do not change here).
