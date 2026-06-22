@@ -295,17 +295,16 @@ Expected Outcomes. `[pull: I]`
 ## 4. Expected outcomes
 
 **Write to cover:**
-- Deliverables: latency-stability operating curve; graded coupling/degradation curve; direction
-  head / pose-response map with capture basin; uncertainty-calibration curve. `[cur: outcomes] [pull: I]`
+- Deliverables: latency-stability operating curve; `Q`-to-blinded-two-reader-adequacy operating
+  curve (sets `Q*`); uncertainty-calibration curve; and the capture basin. `[cur: outcomes] [pull: I]`
 - The control-eligible operating envelope: inside it `Q` (and the packet) serve as the bounded
   image-quality input for Aims 2/3; outside it the signal is not used for closed-loop control. `[cur: outcomes]`
-- The set of downstream values Aim 1 fixes from its own curves + literature: frame-window `K`,
-  ensemble size `N`, clip floor `a_floor`, dwell the view must hold, hard uncertainty cutoff,
-  direction-score quiescence bound at the optimum, minimum meaningful change in `Q` at the
-  stability noise floor, per-DOF step caps, and the `Q` attainment threshold. `[pull: I] [cmte: METRIC]`
-- Primary prediction: the model meets all control-eligible criteria, retains secondary
-  agreement with expert-rated adequacy, correctly rejects off-target views, and passes the
-  conditioning-invariance audit. `[cur: outcomes] [pull: B]`
+- The downstream values Aim 1 fixes from those curves: frame-window `K`, ensemble
+  size `N`, clip floor `a_floor`, the dwell the view must hold, the hard uncertainty cutoff, the
+  minimum meaningful change in `Q` at the stability noise floor, the per-DOF step caps, and the
+  `Q` attainment threshold. `[pull: I] [cmte: METRIC]`
+- Primary prediction: the model meets all control-eligible criteria, passes the
+  conditioning-invariance audit (hard gate), and correctly rejects off-target views. `[cur: outcomes] [pull: B]`
 
 ---
 
