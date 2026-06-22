@@ -230,42 +230,65 @@ your own schematic. `[cmte: FIG]`
 
 ### D7. Characterization protocol: qualifying the signal as a sensor
 
-**Write to cover the behaviors characterized (now five), each against a control-eligible boundary:**
-- latency; stability; graded coupling/degradation response; **direction-head / local
-  pose-response**; uncertainty calibration (measures whether the D6 ensemble's disagreement is
-  informative). `[cur: design] [pull: H, I]`
-- The pose-response endpoint is now **characterization of the direction head**: whether
-  direction scores give usable, locally monotone structure over probe pose within a bounded
-  envelope, plus a capture basin where improving vs worsening moves separate above the stability
-  noise floor. Define "capture basin" and "pose-response envelope" plainly. `[pull: I] [cmte: METRIC, LANG]`
+**What D7 characterizes.** The individual heads (view, adequacy, degradation, direction)
+are validated as ordinary model evaluation: held-out accuracy against their labels, reported
+compactly, with no pre-committed numeric boundary. What Aim 1 *characterizes* are the
+properties of the formed signal that no single head outputs and that training does not
+guarantee: timing, stability, whether the uncertainty signal is informative at all, and the
+spatial region where the packet as a whole can be trusted to drive bounded refinement. These
+four are the sensor-qualification work; the heads are not re-litigated as control endpoints.
+`[cur: design] [pull: H, I] [cmte: METRIC, PRED]`
 
-**Two substrates (carry complementary properties):** `[cur: design]`
-- Benchtop (live, dual-host, timestamped end to end): full sensor-to-formed-signal latency;
-  clean stability noise floor; controlled coupling sweep (five degradation levels, full gel
-  contact to full decoupling); pose-response sweep (probe-frame offsets out to the committed
-  search bound). The sweeps also generate direction-head labels (link to D5). `[cur: design] [pull: G, I]`
-- Offline replay (archival clips): inference-and-aggregation latency leg only; physiological
-  stability variation (reported separately); secondary agreement with expert-rated adequacy;
-  off-target view rejection via TMED-2 labels; the conditioning-invariance audit. `[cur: design] [pull: B]`
+**Properties measured:**
+- **Latency:** full sensor-to-formed-signal time and update rate. A system property, not a
+  head output. Benchtop only. `[cur] [pull: I] [cmte: METRIC]`
+- **Stability:** median absolute deviation of `Q` under held-constant conditions; this is the
+  noise floor the capture-basin criterion references. Clean floor from benchtop; physiological
+  variation from offline replay, reported separately. `[cur] [pull: I] [cmte: METRIC]`
+- **Uncertainty informativeness:** whether ensemble disagreement separates reliable from
+  unreliable predictions at all. Treated as pass/fail, not a catalog of what raises
+  disagreement; the operational cutoff is a downstream value set from the calibration curve,
+  not characterized here. `[pull: H] [cmte: PRED, METRIC]`
+- **Capture basin (operating envelope):** the pose region around a known-good window where the
+  packet as a whole (direction usable, `Q` rising, view stable, uncertainty low) is trustworthy
+  enough for bounded local refinement. This replaces the old per-scalar pose-response endpoint:
+  the controller no longer hill-climbs `Q`, so the question is not whether `Q` has a gradient
+  but whether the assembled packet gives reliable local guidance over a measurable region.
+  Emergent and measured, which is why it stays in D7. Define "capture basin" plainly.
+  `[cur: design] [pull: I] [cmte: METRIC, LANG]`
 
-**Metric table — update existing rows, add new rows.** `[cur: table] [pull: I] [cmte: METRIC]`
+**Two substrates (each carries what the other physically cannot):** `[cur: design]`
+- **Benchtop (live, dual-host, timestamped end to end):** the full sensor-to-formed-signal
+  latency; the clean stability noise floor; the pose sweep that maps the capture basin out to
+  the committed search bound. The pose sweep also generates the direction-head labels (link to
+  D5). Manipulations stay within a logged, bounded contact regime so they are representative
+  `[optional half-clause; cut if it reads as force-adjacent, force proper is Aim 2]`.
+  `[cur: design] [pull: G, I]`
+- **Offline replay (archival clips):** the inference-and-aggregation latency leg only;
+  physiological stability variation; and the model-facing checks that need scale and patient
+  diversity, namely secondary agreement of the adequacy head with blinded expert grades,
+  off-target view rejection via TMED-2, the conditioning-invariance audit (the hard gate
+  established in D2), uncertainty calibration, and the `Q`-to-blinded-two-reader-adequacy
+  operating curve that sets the downstream attainment threshold. `[cur: design] [pull: B, H, I]`
 
-| Property | Control-eligible boundary (literature/use-driven) |
+**Metric table (qualification thresholds only; scannable).** Downstream-set values (`Q`
+attainment threshold, per-DOF step caps, `K`, `N`, `a_floor`, dwell, uncertainty cutoff) are
+not here; they live in Expected Outcomes. `[cur: table] [pull: I] [cmte: METRIC]`
+
+| Property | Target (use-driven) |
 |---|---|
-| Latency | median <= 100 ms; 95th pct <= 150 ms; update rate >= 10 Hz. (30-50 ms within-cycle target noted as future, not committed.) `[cur]` |
-| Stability | median absolute deviation of `Q` <= 0.05 within held-constant windows; this is the noise floor the pose-response criterion references. `[cur]` |
-| Graded coupling/degradation response | significant monotone decline: negative rank correlation magnitude >= 0.7 (p<0.05) or significantly negative ordinal mixed-effects slope. `[cur]` |
-| Direction-head / pose-response | significant ordered decline as offset grows to the bound, plus a capture basin separating improving/worsening moves above the noise floor; coarse-only structure triggers the bounded-sweep fallback. `[cur+pull: I]` |
-| Uncertainty calibration | ensemble disagreement reliably separates correct from unreliable predictions (set the operational cutoff from the calibration curve). `[pull: H] new` |
-| `Q` attainment threshold | set from the Aim 1 `Q`-to-blinded-two-reader-adequacy operating curve, not asserted. `[pull: I] new` |
+| Latency | median <= 100 ms; 95th pct <= 150 ms; >= 10 Hz update |
+| Stability | median absolute deviation of `Q` <= 0.05 in held-constant windows |
+| Uncertainty | ensemble disagreement separates reliable from unreliable predictions |
 
-**Operating curves Aim 1 produces (these set downstream values):** latency-vs-stability
-(selects `K`, `N`); `Q`-to-diagnostic-adequacy (sets attainment threshold); pose-response
-envelope (sizes the per-DOF translation and rotation step caps). `[pull: I] [cmte: METRIC]`
+`[skeleton note: if the uncertainty row reads awkwardly beside the two numeric rows, drop it to
+one line of prose and keep a two-row numeric table. Column header "Target" can also be
+"Acceptance target." Decide once the surrounding prose is written.]`
 
-**Force note:** contact force is logged as a validity condition, not an Aim 1 endpoint;
-conservative bound from obstetric probe-force literature serves as a reference only, not a
-claimed TTE force range; the actuator/control-execution latency leg is measured in Aim 2. `[cur: design]`
+**Feeds (no standalone operating-curves block).** These measurements produce the operating
+curves and fix the downstream values enumerated in Expected Outcomes; D7 does not re-list them.
+The old "Operating curves Aim 1 produces" block is removed for this reason, folding into
+Expected Outcomes. `[pull: I]`
 
 ---
 
