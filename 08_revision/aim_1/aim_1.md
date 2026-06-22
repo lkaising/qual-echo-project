@@ -65,10 +65,10 @@ Each output group reports its largest component uncertainty, so one unstable com
 A small spread means the networks largely agree; a large spread means weaker agreement, so later stages place less confidence in that output.
 Agreement among the networks, however, does not prove the output is correct, the image diagnostically adequate, or a probe motion safe.
 
-Each model head is evaluated on held-out data against its own labels, but that does not settle the harder question: can the assembled packet and Q behave like a usable sensor before a controller acts on them?
+Each model head is evaluated on held-out data against its own labels, but that does not settle the harder question: can the assembled packet and view-quality index Q behave like a usable sensor before a controller acts on them?
 This characterization step therefore tests the signal-level properties that no single head reports and that training does not guarantee.
-It asks whether the signal updates quickly and often, stays steady when the scene holds still, reports higher uncertainty when its outputs are less reliable, and gives usable guidance over a local region near a known-good acoustic window.
-That region is the capture basin: the probe positions and orientations close to the window where the direction scores point toward better images and Q changes consistently with image quality.
+It asks whether the signal updates quickly and often, stays steady when the scene holds still, shows higher uncertainty when outputs are less reliable, and gives usable guidance over a local region near a known-good acoustic window.
+That region is the capture basin: the nearby probe positions and orientations where the direction scores point toward better images and Q changes consistently with image quality.
 Two settings supply these measurements.
 A live benchtop rig measures end-to-end latency and clean stability, then sweeps probe pose to map the capture basin's extent.
 Offline replay adds patient and device diversity to test the model at scale and to calibrate Q against blinded reader adequacy.
