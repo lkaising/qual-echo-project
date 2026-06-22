@@ -96,4 +96,4 @@ Repeated measurements from the same recording session are not counted as if they
 Each characterized quantity is reported with a confidence interval or equivalent, not a single number.
 A triggered fallback narrows the scope or produces a negative result without relaxing the success criteria.
 Diagnostic adequacy is judged by blinded echocardiography readers, not by the model's own output.
-Together, these rules establish an offline and benchtop operating envelope before any closed-loop performance claim is tested.
+Together, these rules establish an offline and benchtop operating envelope before any closed-loop performance is tested.
