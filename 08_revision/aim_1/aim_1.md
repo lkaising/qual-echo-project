@@ -80,6 +80,6 @@ Offline replay adds patient and device diversity to test the model at scale and 
 | Uncertainty informativeness | Ensemble disagreement vs. prediction reliability | Disagreement separates reliable from unreliable predictions |
 
 **Expected outcomes.** Aim 1 produces three operating curves, relating latency to stability, Q to blinded-reader adequacy, and ensemble disagreement to reliability, plus a mapped capture basin.
-From these, Aim 1 measures rather than assumes its operating values: frame-window length, ensemble size, adequacy floor, view-hold dwell, uncertainty cutoff, per-degree-of-freedom step caps, smallest resolvable Q change, and the attainment threshold.
-Inside the basin, Q and the packet serve as a bounded image-quality input for Aims 2 and 3; outside it, the signal does not drive motion.
-Aim 1 predicts the packet meets every target, the firewall holds, and off-target views are rejected.
+From these, Aim 1 measures rather than assumes the values later control needs: when uncertainty blocks action, when Q counts as attained, the smallest meaningful Q change, and how large each local step may be.
+Inside the resulting envelope, Q serves as a bounded image-quality input for Aims 2 and 3; outside it, the signal does not drive motion.
+Aim 1 predicts the packet meets control-eligible targets, the firewall holds, and off-target views are rejected.
