@@ -90,3 +90,10 @@ The alternatives are set before testing, so the aim's endpoints do not change.
 If PSAX lacks enough data or reliable reader agreement, the target set narrows to PLAX and A4C.
 If the direction scores do not reliably point toward improvement, a bounded scripted probe sweep with image-quality stopping replaces direction-guided refinement.
 If no usable operating envelope emerges, the signal is not passed forward, and Aim 1 instead reports a negative offline and benchtop characterization.
+
+**Rigor** Aim 1's operating envelope is measured fairly because its analysis rules are fixed before any results are seen, not adjusted afterward to fit them.
+Repeated measurements from the same recording session are not counted as if they came from fully separate tests, so the evidence is not overstated.
+Each characterized quantity is reported with a confidence interval or equivalent, not a single number.
+A triggered fallback narrows the scope or produces a negative result without relaxing the success criteria.
+Diagnostic adequacy is judged by blinded echocardiography readers, not by the model's own output.
+Together these support offline and benchtop characterization only, not closed-loop performance.
