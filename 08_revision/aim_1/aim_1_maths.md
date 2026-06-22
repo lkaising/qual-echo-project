@@ -1,0 +1,99 @@
+### Aim 1. Establish a control-relevant image-quality feedback signal and pose-response envelope for runtime TTE acquisition.
+
+Aim 1 qualifies the image-quality signal before any controller uses it. The work uses recorded echocardiography clips and benchtop tests, not closed-loop control.
+A deep-learning model emits a structured per-frame packet rather than one score.
+Its main runtime summary is the view-quality index, $Q = p_{\mathrm{target}} \times A$: the selected view’s probability times its adequacy score.
+In Aims 2 and 3, direction scores guide probe motion, while $Q$ gates step size and contributes to attainment and stopping logic.
+Diagnostic adequacy is evaluated separately by blinded expert review.
+
+**Rationale.** Deep-learning echo quality scoring is well developed for offline assessment and real-time operator guidance [4, 13], but its output is not established as control-ready.
+Even reaching a target view on a phantom [12] does not prove the signal has the properties a controller needs.
+The signal must update with a short, predictable delay, stay stable under held conditions, respond in a graded way as acoustic coupling degrades, and provide usable local structure as the probe’s position and angle change.
+These scores can also be nonlinear and jump between frames.
+The main risk is a flat-then-cliff response: nearly flat across small probe adjustments, then falling sharply, so the local image evidence may not distinguish improving from worsening moves.
+Aim 1 therefore treats the packet as a sensor to qualify, not as a classifier to trust on accuracy alone.
+
+**Design and methods.** At each model update, the packet reports view probabilities (PLAX, PSAX, A4C, other), adequacy components, degradation indicators (coupling, shadowing, penetration), ten direction scores (five opposed plus/minus pairs over five image-guided probe degrees of freedom), and four uncertainty values.
+The direction scores suggest how to nudge the probe.
+For the view-quality index, $p_{\mathrm{target}}$ comes from the view probabilities, and $A$ comes from the adequacy components: anatomic visibility, correct plane and level, and correct proportions without foreshortening.
+$A$ is the geometric mean of these components, each clipped to a small floor.
+This makes $A$ a soft-AND: high only when all three components are high, so a correctly classified but distorted view receives a low score.
+$Q$ is therefore the model's runtime adequacy proxy for the selected view.
+
+The model is a multi-head convolutional neural network (CNN).
+An ImageNet-pretrained ResNet-50 serves as the shared feature extractor, chosen because B-mode echocardiography has limited data and depends on local texture and shape.
+At each update, the network reads either one grayscale frame or a short frame window; each frame is copied into three channels for ResNet-50.
+For a window, their features are averaged, reducing speckle and single-frame jumps.
+The shared features feed four heads (Figure 1).
+The view and degradation heads are image-only.
+The adequacy and direction heads are conditioned on the operator-selected target view through feature-wise linear modulation (FiLM), which maps the target to per-feature scale and shift values.
+By design, the target reaches only these two heads, and the view head is trained to report the visible view, not the requested one.
+Aim 1 tests this firewall by holding the image fixed, changing only the target, and requiring the view probabilities to stay the same.
+
+![Figure 1. Shared CNN packet architecture for Aim 1](figures/figure1.png)
+
+**Figure 1.** The shared CNN separates image-only view/degradation outputs from target-conditioned adequacy/direction outputs, so $Q$ combines $p_{\mathrm{target}}$ and $A$ without letting the target bias the view estimate.
+
+No single public dataset contains all needed views and labels, so four are combined: CAMUS provides expert quality grades for adequacy scoring, TMED-2 supplies view labels and examples outside the target views, EchoNet-Dynamic adds many A4C clips, and Unity Imaging adds graded PLAX clips.
+PSAX is included only if enough reliable examples are available.
+Each patient, or each study when patient identity is unavailable, goes into one training, validation, or test set, so its frames are never split across sets.
+The test set is used only for final evaluation.
+The same preprocessing runs in training and at runtime (Figure 2): it removes scanner text and graphics, puts anatomy on a common pixel scale, and normalizes image brightness.
+This reduces the chance the model learns scanner appearance instead of cardiac anatomy.
+
+![Figure 2. Preprocessing standardizes frames across devices](figures/figure2.png)
+
+**Figure 2.** Raw frames from two different scanners are masked, rescaled, and normalized into comparable network inputs.
+
+During training, frames are augmented with gain shifts, speckle, blur, and small shifts or scale changes that imitate scanner settings and operator framing.
+This reduces reliance on scanner appearance and exact probe placement.
+An augmentation is used only if it preserves the view, adequacy, and direction labels; left-right flips are excluded because they reverse anatomy and direction-label signs.
+Transfer learning runs in two stages.
+Stage 1 trains the output heads and FiLM conditioning while the shared ResNet feature extractor is frozen, protecting pretrained filters from unstable early gradients.
+Stage 2 unfreezes the feature extractor with smaller updates in early layers than later layers, adapting the model to echocardiography and packet outputs.
+
+When a dataset lacks adequacy grades, blinded echocardiography readers supply them by scoring the same three adequacy components predicted by the adequacy head, so the labels match the structure the model must learn.
+Benchtop pose-response tests supply the direction labels: a small, known probe move that improves the image identifies the corrective direction for the starting frame.
+The model learns this relationship from before-and-after image pairs and never receives probe pose at runtime.
+During training, each head learns only from clips that carry its label.
+A missing label is ignored for that head, not filled with zero, because zero is a real negative label, not a placeholder for an unknown value.
+
+Uncertainty is not produced by a separate uncertainty head in the model.
+Instead, the model is run as an ensemble: several networks with the same architecture, trained separately, so their outputs can differ on the same input.
+For each value in the packet, the reported number is the average across the networks, and its uncertainty is the spread across them.
+Each output group reports its largest component uncertainty, so one unstable component is not hidden by stable ones.
+A small spread means the networks largely agree; a large spread means weaker agreement, so later stages place less confidence in that output.
+Agreement among the networks, however, does not prove the output is correct, the image diagnostically adequate, or a probe motion safe.
+
+Each model head is evaluated on reserved test data against its own labels, but that does not settle the central question: can the assembled packet and view-quality index $Q$ behave like a usable sensor before a controller acts on them?
+This characterization step therefore tests the signal-level properties that no single head reports and that training does not guarantee.
+It asks whether the signal updates quickly and often, stays steady when the scene holds still, shows higher uncertainty when outputs are less reliable, and gives usable guidance over a local region near a known-good acoustic window.
+That region is the capture basin: the nearby probe positions and orientations where the direction scores point toward better images and $Q$ changes consistently with image quality.
+Two settings supply these measurements.
+A live benchtop rig measures end-to-end latency and clean stability, then sweeps probe pose to map the capture basin's extent.
+Offline replay adds patient and device diversity to test the model at scale and to calibrate $Q$ against blinded reader adequacy.
+
+| Property | Metric | Acceptance target |
+|---|---|---|
+| Latency | Image-to-packet delay and update rate | Median $\leq 100$ ms; $95^{\mathrm{th}}$ percentile $\leq 150$ ms; $\geq 10$ Hz |
+| Stability | Median absolute deviation of $Q$ ($0$ to $1$ scale), static probe and phantom | $\leq 0.05$ |
+| Uncertainty informativeness | Ensemble disagreement vs. prediction reliability | Disagreement separates reliable from unreliable predictions |
+
+**Expected outcomes.** Aim 1 produces three operating curves, relating latency to stability, $Q$ to blinded-reader adequacy, and ensemble disagreement to reliability, plus a mapped capture basin.
+From these, Aim 1 measures rather than assumes the values later control needs: when uncertainty blocks action, when $Q$ counts as attained, the smallest meaningful $Q$ change, and how large each local step may be.
+Inside the resulting envelope, $Q$ serves as a bounded image-quality input for Aims 2 and 3; outside it, the signal does not drive motion.
+Aim 1 predicts the packet meets control-eligible targets, the firewall holds, and off-target views are rejected.
+
+**Potential problems and alternatives.** Aim 1 could fail to produce a control-ready signal in four ways: the packet updates too slowly, $Q$ is too unstable when the probe is held still, ensemble disagreement does not flag unreliable predictions, or the capture basin is too small or absent to guide refinement.
+One specific instability is a sharp $Q$ jump when one adequacy component drops toward zero; an adequacy floor keeps the value used in $Q$ above zero and bounds the jump.
+The alternatives are set before testing, so the aim's endpoints do not change.
+If PSAX lacks enough data or reliable reader agreement, the target set narrows to PLAX and A4C.
+If the direction scores do not reliably point toward improvement, a bounded scripted probe sweep with image-quality stopping replaces direction-guided refinement.
+If no usable operating envelope emerges, the signal is not passed forward, and Aim 1 instead reports a negative offline and benchtop characterization.
+
+**Rigor** Aim 1's operating envelope is measured fairly because its analysis rules are fixed before any results are seen, not adjusted afterward to fit them.
+Repeated measurements from the same recording session are not counted as if they came from fully separate tests, so the evidence is not overstated.
+Each characterized quantity is reported with a confidence interval or equivalent, not a single number.
+A triggered fallback narrows the scope or produces a negative result without relaxing the success criteria.
+Diagnostic adequacy is judged by blinded echocardiography readers, not by the model's own output.
+Together, these rules establish an offline and benchtop operating envelope before any closed-loop performance is tested.
