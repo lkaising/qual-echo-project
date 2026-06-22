@@ -311,18 +311,20 @@ Expected Outcomes. `[pull: I]`
 ## 5. Potential problems and alternatives
 
 **Write to cover:**
-- Failure modes: signal too slow, too unstable, binary-not-graded under coupling loss, or flat
-  across pose. Subtler: no more control-relevant than a simpler non-integrated signal. `[cur: problems]`
-- Baselines for the "is it actually better" test: binary contact gate; offline-classifier-only
-  output (same model on archived clips); feature-engineered image-entropy scalar. The
-  runtime-control justification fails only if a baseline matches on every downstream-relevant
-  property; a single-property match narrows the claim. `[cur: problems]`
-- Scope-narrowing rules (narrow scope without changing endpoints): `[cur: problems] [pull: C]`
-  - narrow to PLAX + A4C if the PSAX dual gate fails (data sufficiency, or expert-agreement below the reference band);
-  - bounded scripted local sweep with image-quality stopping if pose-response is only coarse;
-  - withdraw the runtime-control claim if no usable pose-response range exists (Aim 1 stands as
-    a defensible benchtop + offline negative characterization).
-- `Q`-sensitivity near marginal adequacy named as a calibration item, mitigated by `a_floor`. `[pull: A] [cmte: PRED]`
+- Failure modes: signal too slow (latency); too unstable (stability); the uncertainty signal
+  uninformative, so ensemble disagreement cannot flag unreliable predictions (uncertainty); and
+  the operating envelope too small or absent, leaving no usable region to drive refinement
+  (basin). `[cur: problems] [pull: H, I] [cmte: PRED]`
+- Scope-narrowing rules (narrow scope without changing endpoints): `[cur: problems] [pull: C, I]`
+  - narrow to PLAX + A4C if the PSAX dual gate fails (data sufficiency, or inter-rater agreement
+    below the reference band);
+  - bounded scripted local sweep with image-quality stopping if the capture basin is only coarse;
+  - withdraw the runtime-control claim if no usable operating envelope exists (Aim 1 stands as a
+    defensible benchtop + offline negative characterization).
+- `Q`-sensitivity from the geometric mean: any one adequacy component dropping near zero makes
+  `Q` swing sharply, the built-in jumpiness the predictability concern is about. `a_floor` keeps
+  each component off zero so the swing stays bounded, and Aim 1 measures how much sensitivity
+  remains. `[pull: A] [cmte: PRED]`
 
 ---
 
