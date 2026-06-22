@@ -78,3 +78,8 @@ Offline replay adds patient and device diversity to test the model at scale and 
 | Latency | Image-to-packet delay and update rate | Median ≤ 100 ms; 95th percentile ≤ 150 ms; ≥ 10 Hz |
 | Stability | Median absolute deviation of Q (0 to 1 scale), static probe and phantom | ≤ 0.05 |
 | Uncertainty informativeness | Ensemble disagreement vs. prediction reliability | Disagreement separates reliable from unreliable predictions |
+
+**Expected outcomes.** Aim 1 produces three operating curves, relating latency to stability, Q to blinded-reader adequacy, and ensemble disagreement to reliability, plus a mapped capture basin.
+From these, Aim 1 measures rather than assumes its operating values: frame-window length, ensemble size, adequacy floor, view-hold dwell, uncertainty cutoff, per-degree-of-freedom step caps, smallest resolvable Q change, and the attainment threshold.
+Inside the basin, Q and the packet serve as a bounded image-quality input for Aims 2 and 3; outside it, the signal does not drive motion.
+Aim 1 predicts the packet meets every target, the firewall holds, and off-target views are rejected.
