@@ -266,9 +266,8 @@ four are the sensor-qualification work; the heads are not re-litigated as contro
   `[cur: design] [pull: G, I]`
 - **Offline replay (archival clips):** the inference-and-aggregation latency leg only;
   physiological stability variation; and the model-facing checks that need scale and patient
-  diversity, namely secondary agreement of the adequacy head with blinded expert grades,
-  off-target view rejection via TMED-2, the conditioning-invariance audit (the hard gate
-  established in D2), uncertainty calibration, and the `Q`-to-blinded-two-reader-adequacy
+  diversity, namely off-target view rejection via TMED-2, the conditioning-invariance audit (the
+  hard gate established in D2), uncertainty calibration, and the `Q`-to-blinded-two-reader-adequacy
   operating curve that sets the downstream attainment threshold. `[cur: design] [pull: B, H, I]`
 
 **Metric table (qualification thresholds only; scannable).** Downstream-set values (`Q`
