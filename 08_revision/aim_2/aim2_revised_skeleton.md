@@ -4,18 +4,19 @@
 write, where it comes from, and which committee concern it answers. Write prose into this; do not
 treat the bullets as final wording. No em-dashes anywhere.
 
-**Tightening pass (this revision).** Each body section is now sized to one tight paragraph: roughly
-100 to 175 words, the densest (D1 and D4) capping near 225, matching the locked Aim 1 sections.
-Supporting and background content is cut unless a core proposal-facing point needs it, and it is
-never left standing on its own. Where a control relationship reads more clearly as an expression
-than as prose, the expression is embedded for the author to fold in; each one replaces a wordier
-passage rather than adding to it. See "Density pass" near the end for the main cuts. Symbols are
-glossed in plain language on first use (this also satisfies the committee LANG ask).
+**Tightening pass.** Each body section is sized to one tight paragraph: roughly 100 to 175 words,
+the densest (D1 and D4) capping near 225, matching the locked Aim 1 sections. Supporting and
+background content is cut unless a core proposal-facing point needs it, and it is never left
+standing on its own. Notation is reserved for the few results and the one contrast a reviewer
+genuinely needs (the no-overshoot condition, stiffness as force over displacement, and the
+single-node difference between the two arms); derivations and operators stay in plain language.
+Symbols are glossed in plain language on first use (this also satisfies the committee LANG ask).
+See "Density pass" near the end for the cuts.
 
 **The load-bearing ideas Aim 2 must make legible.**
-- **Hybrid 5+1 DOF split (locked given).** Five pose DOF (two in-face translations, three rotations)
-  are image-guided through one bounded step; the probe-face normal is force-controlled; one scalar
-  normal-force reference completes the set. This resolves the committee's "eight free parameters."
+- **Hybrid 5+1 DOF split (locked given).** Five pose DOF are image-guided through one bounded step;
+  the probe-face normal is force-controlled; plus one scalar normal-force reference. This resolves
+  the committee's "eight free parameters." (Full split in D1.)
 - **Propose, never commit.** The signal proposes a direction and gates step size; motion commits
   only after a bounded, reversible step validated by a measured change in Q. This is Aim 2's
   controller-side and safety-side share of the predictability answer; Aim 1 holds the perception side.
@@ -93,7 +94,7 @@ useful. `[cur: title] [cmte: LANG]`
   diagnosis, no sonographer replacement, no clinical deployment. Maintenance, recovery, disturbances,
   the motion phantom, and the volunteer stage are **Aim 3**. `[cur: phantom] [pull: A, scope]`
 - The probe's free parameters resolve as **five image-guided pose DOF, one force-controlled normal
-  axis, and one normal-force reference**, the real count behind the committee's "eight." `[pull: A] [cmte: FB]`
+  axis, and one normal-force reference**, the real count behind the committee's "eight" (D1). `[pull: A] [cmte: FB]`
 - The primary contrast is **integrated control versus pose-only image feedback**. The qualified
   signal drives control; blinded expert review, not the signal, judges diagnostic adequacy. `[cur: intro] [pull: G]`
 
@@ -102,10 +103,10 @@ useful. `[cur: title] [cmte: LANG]`
 ## 2. Rationale  (target ~150 words)
 
 **Write to cover:**
-- Diagnostic-quality acquisition co-regulates image quality, pose, and contact force, shown
-  individually, not coupled at runtime; the prediction is that the integrated loop, not pose or
-  force alone, drives attainment. A static phantom gives clean attribution, with no breathing
-  between a probe move and its re-imaged result. `[cur: rationale]`
+- **Co-regulation is the premise.** Diagnostic-quality acquisition co-regulates image quality, pose,
+  and contact force, shown individually but not coupled at runtime; the prediction is that the
+  integrated loop, not pose or force alone, drives attainment. The static phantom gives clean
+  attribution. `[cur: rationale]`
 - **The predictability concern, controller-side share.** ML view and adequacy outputs are nonlinear
   and can jump between frames. Aim 2's answer is not to claim the model is well-behaved but to
   **bound the consequences of any output**: the signal proposes, a measured Q change disposes. `[pull: H] [cmte: PRED]`
@@ -122,7 +123,8 @@ useful. `[cur: title] [cmte: LANG]`
 
 ### D1. The arm and its sensing: the hybrid 5+1 split, kinematics, force sensing  (target ~225 words)
 
-**Open with the DOF split, then kinematics, then force sensing, then name the optimizer.**
+**Open with the DOF split, then kinematics, then force sensing, then name the optimizer. D1 owns
+the 5+1 split in full; other sections reference it.**
 
 - **The hybrid 5+1 split (state first; it sets the DOF accounting before any control law).** Two
   in-face translations and all three rotations (five DOF) are image-guided through one bounded step;
@@ -133,21 +135,20 @@ useful. `[cur: title] [cmte: LANG]`
   wrench (the combined force and torque at the wrist), with joint-torque estimation as a fallback.
   The force loop runs well above the roughly 10 Hz image loop, so it is the faster inner loop. Define
   "wrench." `[cur: wrench sensing] [pull: A] [cmte: KIN, HYB, LANG]`
-- **Forward kinematics** (the map from joint angles q to probe pose), with a fixed sensor-to-probe
-  calibration found once: `T_bp = T_bs(q) · T_sp`. Define "forward kinematics," "probe-frame axes,"
-  "surface normal." `[pull: B] [cmte: KIN, LANG]`
-- **Damped inverse kinematics** resolves each small probe-frame step Δξ to joint commands through the
-  geometric Jacobian J (joint speeds to end-effector speed) and its damped inverse:
-  `Δq = Jᵀ(JJᵀ + λ²I)⁻¹ Δξ`. The damping λ bounds joint rates near a singularity (a pose where the
-  arm cannot move freely in some direction), so a small step cannot explode into a large joint
-  motion: the kinematic overshoot guard. A command driving the manipulability `√det(JJᵀ)` below a
-  floor is rejected to a hold. Define "Jacobian," "damped pseudo-inverse," "manipulability."
-  `[cur: inverse kinematics] [pull: B] [cmte: KIN, OVER, LANG]`
-- **Force-sensor integration.** Rotate the wrench into the base frame, then split it into a **normal
-  (compression) force F_n** along the surface normal and a **tangential force**. F_n is the scalar
-  the loop regulates; the tangential force is a contact-stability witness only. `[pull: B] [cmte: KIN, FB]`
+- **Forward kinematics** maps joint angles to probe pose by composing a joint-dependent transform
+  with a fixed sensor-to-probe calibration found once. Define "forward kinematics," "probe-frame
+  axes," "surface normal." `[pull: B] [cmte: KIN, LANG]`
+- **Damped inverse kinematics** resolves each small probe-frame step to joint commands through the
+  geometric Jacobian (joint speeds to end-effector speed) and a damped inverse. The damping bounds
+  joint rates near a singularity (a pose where the arm cannot move freely in some direction), so a
+  small step cannot explode into a large joint motion: the kinematic overshoot guard. A command
+  driving the manipulability below a floor is rejected to a hold. Define "Jacobian," "damped
+  pseudo-inverse," "manipulability." `[cur: inverse kinematics] [pull: B] [cmte: KIN, OVER, LANG]`
+- **Force-sensor integration.** Rotate the wrench into the base frame, then split it into a normal
+  (compression) force along the surface normal and a tangential force. The normal force is the
+  scalar the loop regulates; the tangential force is a contact-stability witness only. `[pull: B] [cmte: KIN, FB]`
 - **The derivative-free optimizer, named.** No analytic gradient of image quality over pose is ever
-  computed. The Aim 1 direction scores `[A1-given]` are a **learned surrogate gradient**: take one
+  computed. The Aim 1 image direction scores `[A1-given]` are a **learned surrogate gradient**: take one
   small bounded step, re-image, and validate by the measured change in Q. This is derivative-free
   trust-region search (cycle in D5). Define "derivative-free / surrogate gradient." `[cur: derivative-free search] [pull: B, G] [cmte: KIN, FB, LANG]`
 
@@ -176,55 +177,53 @@ useful. `[cur: title] [cmte: LANG]`
 **Write to cover:**
 - **The five image DOF** are the two in-face translations and the three rotations; the normal axis
   is force-controlled (D4) and excluded here. `[pull: D] [cmte: FB]`
-- **Net signed score and the literal millimeter answer.** Each axis arrives as an opposed plus/minus
-  pair; collapse it to a net score `c_i = s_i⁺ - s_i⁻ ∈ [-1, 1]`, then scale by a per-DOF cap (a
-  translation cap L in mm, a rotation cap Θ in degrees): one ungated DOF at full score moves exactly
-  one cap. Subtraction means contradictory evidence cancels, so a step can only shrink, never
-  inflate. Caps are `[A1-given]`. `[cur: bounded moves] [pull: D] [cmte: FB, OVER, METRIC]`
+- **Net signed score and the literal millimeter answer.** The Aim 1 direction head emits ten image
+  direction scores, an opposed plus/minus pair per image DOF `[A1-given]`. Collapse each pair to a
+  net signed score, then scale by a per-DOF translation or rotation cap, so one ungated DOF at full
+  score moves exactly one cap (the committee's millimeter question, answered). Subtraction cancels
+  contradictory evidence, so a step can only shrink, never inflate. Caps are `[A1-given]`. `[cur: bounded moves] [pull: D] [cmte: FB, OVER, METRIC]`
 - **A probe-frame direction is not a world displacement:** a translation maps to the world through
   the probe's current orientation; a rotation is applied in the probe's own frame through the
-  exponential map (the rule turning a rotation vector into a rotation). Define "exponential map."
-  `[pull: C] [cmte: FB, KIN, LANG]`
+  exponential map (the rule turning a rotation vector into a rotation). Define "exponential map." `[pull: C] [cmte: FB, KIN, LANG]`
 - **The shared trust-region budget (the core anti-overshoot idea).** The combined multi-DOF step
-  must fit one allowance: `‖Δξ‖ ≤ δ` (separate radii for translation and rotation). If the raw step
-  exceeds δ, the whole step scales down uniformly, preserving direction. So 0.7 in one DOF spends
-  0.7 of the budget; 0.7 in two DOF splits the same total, which is why a multi-DOF move does not
-  grow with the number of firing axes. Define "trust region." `[cur: bounded local search] [pull: D] [cmte: FB, OVER, LANG]`
-- **Three multiplicative gates contract δ toward a nonzero floor:** the view-quality (anti-overshoot)
-  gate `h(Q) = h_min + (1 - h_min)(1 - Q)^γ` with `γ ∈ (0,1)`, concave so the budget stays large
-  while the view is poor and contracts sharply only near attainment; an uncertainty gate that shrinks
-  when the Aim 1 ensemble disagrees; and a history gate that shrinks after a rejected or oscillating
-  step. `[pull: D] [cmte: OVER, PRED]`
+  must fit one shared budget, a trust region: if the raw step exceeds it, the whole step scales down
+  uniformly, preserving direction, so a multi-DOF move does not grow with the number of firing axes.
+  Define "trust region." `[cur: bounded local search] [pull: D] [cmte: FB, OVER, LANG]`
+- **Three gates contract the budget toward a nonzero floor:** a view-quality gate that shrinks near
+  attainment (the anti-overshoot mechanism: large while the view is poor, contracting sharply only
+  as Q approaches the threshold); an uncertainty gate that shrinks when the Aim 1 ensemble disagrees;
+  and a history gate that shrinks after a rejected or oscillating step. `[pull: D] [cmte: OVER, PRED]`
 - **Surface projection.** The direction head was trained as if the chest were flat, so map the gated
-  slide to the world and add the patch's along-normal correction `Δz_inh = ½ Δuᵀ K Δu`, so contact
-  is preserved while the image-plane move still looks like the intended slide; orientation is
-  re-referenced to the surface normal before the gated tilt is applied. `[pull: C, D] [cmte: KIN, OVER]`
+  slide to the world and add the patch's analytic along-normal correction, so contact is preserved
+  while the image-plane move still looks like the intended slide; orientation is re-referenced to
+  the surface normal before the gated tilt is applied. `[pull: C, D] [cmte: KIN, OVER]`
 
 `[Figure C, panel 1 (budget shrinking near attainment) belongs here.]` `[cmte: FIG]`
 
 ### D4. Adaptive force control on the normal axis (and when not to press)  (two short paragraphs)
 
 **Paragraph A: the force law, stiffness adaptation, and overshoot  (target ~225 words).**
-- **Force, not position, on the normal axis (the hybrid split).** One force setpoint gives safe,
-  repeatable contact across tissues of different stiffness without commanding an unsafe depth on a
-  stiff region. `[pull: E] [cmte: HYB, FB]`
-- **Admittance control:** a measured force error commands a bounded normal motion,
-  `Δz = sat(k_f (F* - F_n)), |Δz| ≤ Δz_max`. If the surface rises into the probe the law retracts;
-  if it falls away the law presses. Define "admittance control." `[cur: compliance control] [pull: E] [cmte: ADAPT, LANG]`
-- **The no-overshoot condition, stated as one inequality.** On tissue of stiffness k the error
-  recursion is `e_{t+1} = (1 - k_f·k) e_t`; it is non-oscillatory exactly when the loop gain
-  `k_f·k = κ < 1`. The schedule holds κ constant, so the force-overshoot guarantee reduces to
-  `κ ∈ (0,1)`, not a vague "use a lower gain on stiff tissue." `[pull: E] [cmte: OVER, ADAPT]`
+- **Force, not position, on the normal axis** (the force-controlled axis of the 5+1 split). One force
+  setpoint gives safe, repeatable contact across tissues of different stiffness without commanding an
+  unsafe depth on a stiff region. `[pull: E] [cmte: HYB, FB]`
+- **Admittance control:** a measured force error commands a bounded normal motion, proportional to
+  the error and saturated per cycle. If the surface rises into the probe the law retracts; if it
+  falls away it presses. Define "admittance control." `[cur: compliance control] [pull: E] [cmte: ADAPT, LANG]`
+- **The no-overshoot condition, as one inequality.** The force loop is non-oscillatory exactly when
+  the loop gain (the force gain times the tissue stiffness) stays below one; the schedule holds that
+  product at a constant κ, so the whole force-overshoot guarantee reduces to `κ < 1`, not a vague
+  "use a lower gain on stiff tissue." `[pull: E] [cmte: OVER, ADAPT]`
 - **The adaptive law for changing stiffness.** Estimate local stiffness online from the loop's own
-  data, `k̂ = ΔF / Δz` by recursive least squares, with no separate probing motion. The
-  identifiability guard is load-bearing: at constant-force steady state both differences go to zero,
-  so update only under adequate excitation, hold the last value otherwise, and seed stiff. Schedule
-  the gain inversely, `k_f = clip(κ / k̂, k_min, k_max)`: on stiff tissue the gain drops and the step
-  shrinks; on soft tissue it rises so contact re-establishes. `[pull: E] [cmte: ADAPT, OVER]`
-- **Reconciled per-cycle cap:** `|Δz| ≤ min(Δz_max, Ḟ_max / k̂)`, so on stiff tissue the force-rate
-  cap binds first, exactly where overshoot is most dangerous. With the absolute ceiling (a breach is
-  a safety-stop), pressing on a thick or stiff chest becomes a slow, bounded, reversible ramp, never
-  a lunge. `[pull: E] [cmte: OVER, ADAPT]`
+  data, `k̂ = ΔF / Δz` (force change over displacement) by recursive least squares, with no separate
+  probing motion. The identifiability guard is load-bearing: at constant-force steady state both
+  differences vanish, so update only under adequate excitation, hold the last value otherwise, and
+  seed stiff. Schedule the gain inversely to the estimate and clip it: on stiff tissue the gain drops
+  and the step shrinks; on soft tissue it rises so contact re-establishes. `[pull: E] [cmte: ADAPT, OVER]`
+- **Reconciled per-cycle cap.** Clip the normal motion by the more restrictive of a position bound
+  and the force-rate cap divided by the stiffness estimate, so on stiff tissue the force-rate cap
+  binds first, exactly where overshoot is most dangerous. With the absolute ceiling (a breach is a
+  safety-stop), pressing on a thick or stiff chest becomes a slow, bounded, reversible ramp, never a
+  lunge. `[pull: E] [cmte: OVER, ADAPT]`
 
 **Paragraph B: coupling, the evidence-gated reference, and when not to press  (target ~200 words).**
 - **Coupling and decoupling.** Decoupling comes from the hybrid split and the two-rate loops.
@@ -232,86 +231,86 @@ useful. `[cur: title] [cmte: LANG]`
   the pose shift it induces stays within one trust-region step, and the system runs as a slow
   adjust-force-then-re-steer loop rather than two controllers fighting the same instant. `[pull: E] [cmte: ADAPT, OVER]`
 - **The evidence-gated reference (how image evidence reaches force without entering the model).** In
-  the integrated arm, `F* = clip(F_base + ΔF, F_min, F_max)`; the clip is structural, so no logic can
-  drive the reference outside the safe band. ΔF is upward-only, proportional to the coupling
-  evidence times the measured under-press, and active only under a permission predicate: coupling is
-  the impairment, the probe is under-pressed, contact is stable, and degradation uncertainty is not
-  high. `[cur: force modulation] [pull: E] [cmte: FB, HYB]`
-- **When the force loop should not press.** An image-only model cannot tell these apart from pixels,
-  so the discrimination fuses the coupling evidence, the measured F_n, and recent action history.
-  Gel/coupling loss (F_n already adequate): one bounded press if there is headroom, else request gel;
-  do not keep pressing. Off-window (a drop after a pose move): re-steer pose, add no force.
-  Penetration / thick chest (high evidence at adequate force, on-window): not force-remediable, since
-  depth, focus, and frequency are not actuated here, so it lowers Q confidence and routes to handoff.
-  The ambiguous case holds and lets the measured Q change adjudicate. `[pull: F] [cmte: OWGL, OVER]`
+  the integrated arm the reference is the baseline plus a bounded, upward-only increment, clipped to
+  the hard band; the clip is structural, so no logic can drive the reference outside the safe band.
+  The increment is proportional to the coupling evidence times the measured under-press, and active
+  only under a permission predicate: coupling is the impairment, the probe is under-pressed, contact
+  is stable, and degradation uncertainty is not high. (The reference expression itself is the two-arm
+  contrast, shown in D5.) `[cur: force modulation] [pull: E] [cmte: FB, HYB]`
+- **When the force loop should not press.** Off-window, gel-loss, and penetration all look like
+  signal loss to an image-only model, so the controller discriminates them by fusing coupling
+  evidence, the measured normal force, and recent action history, and routes each differently:
+  gel-loss to a bounded press or a gel request, off-window to pose re-steering, penetration (the
+  thick-chest case, not force-remediable since depth, focus, and frequency are not actuated here) to
+  handoff. The ambiguous case holds and lets the measured Q change adjudicate. `[Resolve the
+  per-case decision rules in the draft.]` `[pull: F] [cmte: OWGL, OVER]`
 
 `[Figure C, panel 2 (stiffness scheduling across a rib) belongs here.]` `[cmte: FIG]`
 
-### D5. Controller integration and the primary contrast  (target ~200 words)
+### D5. Controller integration and the primary contrast  (target ~220 words)
 
-**Write to cover the fused state, the role map, the cycle, the contrast, and the operator. Brief.**
+**Lead with the contrast; the rest is the shared engine that makes it runnable, plus the operator.**
 
-- **The fused state** each update: the image-only packet `[A1-given]`, the probe pose, the
-  base-frame wrench, the contact interface, recent action history, and a fused reliability vector.
-  Fusion is interpretive: it time-aligns the streams and checks mutual consistency. `[pull: G] [cmte: FB]`
+- **The primary contrast (the experimental spine).** Both arms run an identical control engine and
+  differ in exactly one node: whether Q may modulate the normal-force reference. Integrated:
+  `F* = clip(F_base + ΔF)`. Pose-only: `F* ≡ F_base`. The two no-image arms (open-loop, force-only)
+  are floor references. Trials run in matched start-pose blocks from a randomized in-basin start
+  `[A1-given]`, all arms from the same start, so any attainment difference is the force-coupling
+  mechanism alone. `[cur: integration variable, four arms] [pull: G] [cmte: FB, HYB]`
+- **The shared engine, fused state.** Each update assembles the image packet `[A1-given]`, the probe
+  pose, the base-frame wrench, the contact interface, recent action history, and a fused reliability
+  vector; fusion time-aligns the streams and checks mutual consistency. `[pull: G] [cmte: FB]`
 - **The input role map (the explicit answer to how the signal drives the free parameters).** Drive
-  (choose direction): the twelve-direction set, ten image scores plus two normal-axis force
-  pseudo-scores. Gate (scale or permit): Q, the ensemble uncertainty, the fused reliability, the
-  history, the degradation routing. Inform stop: Q, uncertainty, net direction magnitudes, the force
-  band. Project (shape geometry): the contact interface and the patch. View probabilities and
-  adequacy steer nothing except through Q. `[pull: G] [cmte: FB, PRED]`
+  (choose direction): the twelve-direction proposal, the ten image direction scores plus two
+  normal-axis force pseudo-scores. Gate (scale or permit): Q, the ensemble uncertainty, the fused
+  reliability, the history, degradation routing. Inform-stop: Q, uncertainty, the net score
+  magnitudes, the force band. Project (shape geometry): the contact interface and the patch. View
+  probabilities and adequacy steer nothing except through Q. `[pull: G] [cmte: FB, PRED]`
+- **The derivative-free cycle.** Propose the budget-projected step, gate through the supervisor
+  (command only on an ACT verdict), execute and settle, then accept, reject, or reverse the step on
+  the measured Q change (validation logic in D6). `[cur: keep-if-raises search] [pull: G] [cmte: KIN, FB, PRED]`
 - **Fused reliability versus model uncertainty.** Fused reliability gauges physical coherence the
   model cannot see (contact stability, agreement between the force-derived and geometry normals,
-  alignment freshness) and is combined conjunctively with the Aim 1 ensemble uncertainty, never
-  traded off. Define "fused reliability." `[pull: G] [cmte: PRED, LANG]`
-- **The derivative-free trust-region cycle:** propose the budget-projected step, gate through the
-  supervisor (command only on an ACT verdict), execute and settle, then read a clean post-step packet
-  and apply the verdict: `accept if ΔQ ≥ ε_Q; reject if |ΔQ| < ε_Q (shrink the next budget); reverse
-  if ΔQ ≤ -ε_Q (step back, contract)`. Commitment is keyed to a measured Q change, not the raw
-  model output. `[cur: keep-if-raises search] [pull: G] [cmte: KIN, FB, PRED]`
-- **The primary contrast (center the experiment here).** Trials run in matched start-pose blocks
-  from a randomized in-basin start `[A1-given]`; all arms run from the same start. The integrated and
-  pose-only arms share the whole engine and differ in one node: integrated `F* = clip(F_base + ΔF)`
-  versus pose-only `F* ≡ F_base`. The two no-image arms (open-loop, force-only) are floor references.
-  Holding everything else identical makes any attainment difference the force-coupling mechanism
-  alone. `[cur: integration variable, four arms] [pull: G] [cmte: FB, HYB]`
+  alignment freshness), combined conjunctively with the Aim 1 ensemble uncertainty, never traded off.
+  Define "fused reliability." `[pull: G] [cmte: PRED, LANG]`
 - **Operator role (woven in).** The operator selects the view, places the probe near the window, and
-  authorizes assistance; the robot does bounded fine refinement. The operator keeps final authority
-  at every update, and handoff is a first-class, cause-tagged exit when the bounded search stalls.
-  `[cur: operator handoff] [pull: I] [cmte: OP]`
+  authorizes assistance; keeps final authority at every update; and hands off on a cause tag when
+  the bounded search stalls. `[cur: operator handoff] [pull: I] [cmte: OP]`
 
 `[Figure A (control-loop block diagram with the hybrid split and the role map) belongs here.]` `[cmte: FIG]`
 
 ### D6. Predictability and safety of the ML signal in the loop  (target ~200 words)
 
-**Aim 2's controller-side and safety-side share of the predictability answer. Write to cover:**
+**Aim 2's controller-side and safety-side share of the predictability answer. D6 owns
+propose-never-commit and the accept/reject/reverse validation in full; D5 references them.**
 
-- **Propose, never commit.** The model proposes and gates but never commits a motion; commitment
-  follows only a bounded, reversible step validated by a measured Q change, so a bad proposal costs
-  at most one small, reversed step. `[pull: H] [cmte: PRED]`
+- **Propose, never commit, and let a measured change decide.** The model proposes a direction and
+  gates step size but never commits a motion. A completed step is validated by its measured Q change:
+  accept if Q rose by at least the minimum meaningful change; reject (keep the pose, shrink the next
+  step) if the change is negligible; reverse if Q fell. So a confident wrong proposal costs at most
+  one small, reversed step. `[pull: H] [cmte: PRED]`
 - **Conservative by default.** The robot acts only on an affirmative ACT verdict, so a hung
-  supervisor produces no motion. The governing rule is that **model uncertainty is not action
-  validity**: a confident packet can still be rejected (stale frame, force near cap), and an
-  uncertain packet never silently produces a large move. `[pull: H] [cmte: PRED]`
+  supervisor produces no motion. The rule is that **model uncertainty is not action validity**: a
+  confident packet can still be rejected (stale frame, force near cap), and an uncertain packet never
+  silently produces a large move. `[pull: H] [cmte: PRED]`
 - **Three independent barriers a jump must clear at once, none trusting the packet's value:** temporal
   (a persistent net direction, and attainment only on Q sustained over a dwell, so one spike cannot
   declare success), epistemic (the uncertainty gate plus a hard cutoff, and the fused-reliability
   block), and physical (the per-DOF caps, the shrinking budget, and the force, force-rate, and
   workspace limits). `[pull: H] [cmte: PRED, OVER]`
-- **Verdict states (attainment-stage):** ACT; HOLD (the default safe rest, where a stale-frame burst
-  lands); UNLOAD; RETRACT or SAFETY-STOP (force ramped down, not dropped, to avoid a release
-  transient); HANDOFF (cause-tagged, when the bounded search cannot make progress). `[pull: H] [cmte: OVER, OP]`
-  `[scope guard: phrase HANDOFF as "search cannot make progress," not "recovery fails," to avoid
-  colliding with the Aim 3 recovery endpoint.]`
+- **Verdict states (the supervisor's attainment-stage responses):** ACT; HOLD (the default safe rest,
+  where a stale-frame burst lands); UNLOAD; RETRACT or SAFETY-STOP (force ramped down, not dropped,
+  to avoid a release transient); HANDOFF (cause-tagged, when the bounded search cannot make progress).
+  `[pull: H] [cmte: OVER, OP]` `[scope guard: phrase HANDOFF as "search cannot make progress," not
+  "recovery fails," to avoid colliding with the Aim 3 recovery endpoint.]`
 - **Two asymmetries:** the normal-force loop is never gated off by image uncertainty (safe contact
   must always hold; only UNLOAD, RETRACT, and SAFETY-STOP touch it, and they only ramp force down);
   and the force loop is faster and higher priority than the image loop. `[pull: H] [cmte: HYB, OVER]`
-- **The residual risk, stated honestly.** The barriers defeat transient and uncertain jumps but not
-  a persistent, confident, correlated model error, which has low uncertainty and survives
-  persistence. That case is caught only by the post-step Q-change reversal and by two backstops
-  outside the ML signal: the blinded diagnostic-quality endpoint (a confident-but-wrong Q that holds
-  is scored a failure, never a silent success) and operator supervision. Predictability comes from
-  bounding consequences and never letting the proxy certify its own success. `[pull: H] [cmte: PRED]`
+- **The residual risk, stated honestly.** The barriers defeat transient and uncertain jumps but not a
+  persistent, confident, correlated model error (low uncertainty, survives persistence). That case is
+  caught only by the post-step Q reversal and by two backstops outside the ML signal: the blinded
+  diagnostic-quality endpoint and operator supervision. The posture to keep: bound consequences,
+  never let the control proxy certify its own diagnostic success. `[pull: H] [cmte: PRED]`
 
 ---
 
@@ -387,13 +386,13 @@ Three design figures, all the author's own schematics. Design figures earn more 
 ones at the proposal stage.
 
 1. **Control-loop block diagram with the hybrid split and the input role map (D5).** Left to right:
-   perceive, fuse, form Q and reliability, twelve-direction proposal, trust-region clip, surface
-   projection, supervisor gate, settle, measured Q-change verdict, three stop exits; the fast
-   normal-force loop drawn as an always-on inner ring; a small inset sorts inputs into Drive, Gate,
-   Inform-stop, Project. Draft caption: "The runtime loop. Five pose DOF are image-guided through one
-   bounded, re-imaged step (outer loop); the probe-face normal is force-controlled by a faster inner
-   loop. The image signal proposes a direction and gates step size, but motion is kept only after a
-   measured rise in the view-quality index Q." `[cmte: FIG, FB, HYB, PRED, OVER]`
+   perceive, fuse, form Q and reliability, the direction proposal, trust-region clip, surface
+   projection, supervisor gate, settle, accept/reject/reverse on measured Q, three stop exits; the
+   fast normal-force loop drawn as an always-on inner ring; a small inset sorts inputs into Drive,
+   Gate, Inform-stop, Project. Draft caption: "The runtime loop. Five pose DOF are image-guided
+   through one bounded, re-imaged step (outer loop); the probe-face normal is force-controlled by a
+   faster inner loop. The image signal proposes a direction and gates step size, but motion is kept
+   only after a measured rise in the view-quality index Q." `[cmte: FIG, FB, HYB, PRED, OVER]`
 2. **Kinematics and frames with the force decomposition (D1).** The arm holding the probe against the
    phantom, the five frames labeled (world, a link frame, wrist sensor, probe with its three axes,
    contact), the forward-kinematics chain, the damped inverse path from a probe-frame step to joints,
@@ -421,20 +420,21 @@ pseudo-inverse; manipulability / singularity; wrench; surface normal; tangent pl
 exponential map; admittance control; trust region; fused reliability; derivative-free / surrogate
 gradient. Gloss inverse kinematics briefly (it pairs with forward kinematics). Keep
 general-engineering terms undefined (closed-loop control, feedback control, force sensor). Define
-each at first appearance, not in a glossary block. Where a symbol is introduced (Q, F_n, κ, L, Θ,
-δ, ε_Q), gloss it in the same sentence.
+each at first appearance, not in a glossary block. Where a symbol is used (Q; the loop-gain constant
+κ; the stiffness estimate k̂; the force reference F* and baseline F_base), gloss it in the same
+sentence.
 
 ---
 
 ## Legacy reconciliation: current Aim 2 wording to reword in the later editing pass
 
 Flag only; do not rewrite or delete now. The load-bearing change matches Aim 1's: the old single
-scalar `s` with threshold `s*` becomes the structured packet, the index Q, and the ten direction
-scores.
+scalar `s` with threshold `s*` becomes the structured packet, the index Q, and the ten image
+direction scores.
 
 - **Scalar `s` and the hill-climb.** "the controller... samples s at small bounded probe-frame moves
-  and keeps those that raise it" -> the controller reads the packet and Q, uses the direction scores
-  as a surrogate gradient, and validates each bounded step by a measured Q change (D5).
+  and keeps those that raise it" -> the controller reads the packet and Q, uses the image direction
+  scores as a surrogate gradient, and validates each bounded step by a measured Q change (D5).
 - **The `s*` rule.** "a single threshold s*", "s to cross and hold at or above s*" -> the Q attainment
   threshold `[A1-given]`, sustained over the inherited dwell.
 - **The 0.7-as-joint-bar framing.** "the near-0.7 placeholder is a joint bar on both factors" -> Q is
@@ -445,8 +445,8 @@ scores.
 - **"Compliance control... on a separate channel."** -> the gain-scheduled normal-force admittance
   loop on the estimated normal axis (the hybrid split), more than a separate channel.
 - **The loose force-modulation sentence.** "a low signal can adjust commanded force within the
-  envelope" -> the bounded, upward-only, evidence-gated reference `F* = clip(F_base + ΔF, F_min,
-  F_max)` under the permission predicate (D4).
+  envelope" -> the bounded, upward-only, evidence-gated reference (the integrated arm's
+  `F* = clip(F_base + ΔF)`, D5) under the permission predicate (D4).
 - **Bare "inverse kinematics."** -> the damped inverse with the near-singularity floor (D1).
 - **Cross-aim note (do not edit here).** Aim 3's `s*` references also need the `s` -> Q update in a
   later cross-aim pass.
@@ -455,18 +455,28 @@ scores.
 
 ## Density pass: what was condensed or cut (so the calls are visible)
 
-- **Moved to keep sections single-job:** the hardware/scope detail moved from D1 into Section 1
-  (framing); "a probe-frame direction is not a world displacement" and the inherited-normal
-  expression moved into D3 (where surface projection uses them).
-- **Cut as supporting (recoverable from the pull-list if wanted):** the five-frame enumeration
-  (compressed to the FK chain and the normal/tangential split), the sign convention, the
-  patch-seeding-at-handoff procedure, the report-only-force-axis bookkeeping, and the temporal-
-  alignment mechanics (compressed to "validate across a settled, quiet bracket").
-- **Compressed via expressions:** the three budget gates (now led by `h(Q)`), the no-overshoot
-  derivation (now `κ < 1`), the stiffness schedule, the reconciled cap, the reference clip, and the
-  accept/reject/reverse verdict, each replacing a multi-sentence passage.
+- **Moved to keep sections single-job:** the hardware/scope detail sits in Section 1 (framing); "a
+  probe-frame direction is not a world displacement" and the along-normal correction live in D3
+  (where surface projection uses them).
+- **Cut as supporting (recoverable from the pull-list):** the five-frame enumeration (compressed to
+  the FK composition and the normal/tangential split), the sign convention, the patch-seeding
+  procedure, the report-only-force-axis bookkeeping, and the temporal-alignment mechanics.
+- **Notation reduced to three objects a reviewer needs:** the no-overshoot condition `κ < 1`,
+  stiffness as force over displacement `k̂ = ΔF / Δz`, and the single-node two-arm contrast
+  `F* = clip(F_base + ΔF)` versus `F* ≡ F_base`. The forward-kinematics, damped-inverse,
+  manipulability, trust-region, concave-gate, along-normal, and force-recursion expressions were
+  cut; their plain-language gloss already carried the point.
+- **Altitude pulled back from finished prose:** the Rationale co-regulation bullet, D4's
+  when-not-to-press, the D3 trust-region bullet (the 0.7 worked example removed), and D6's
+  residual-risk bullet, each back to claim plus move.
+- **D5 reordered:** the primary contrast leads as the experimental spine; the fused state, role map,
+  and cycle follow as the shared engine that makes the contrast runnable.
+- **Ownership assigned:** D1 owns the 5+1 split in full; D6 owns propose-never-commit and the
+  accept/reject/reverse validation; elsewhere these are one-line references. The ten image direction
+  scores and the twelve-direction proposal (ten image plus two force pseudo-scores) are named
+  distinctly.
 - **Subsection word budgets:** ~120 (Section 1), ~150 (Rationale, Outcomes, Problems, Rigor), ~130
-  (D2), ~200 (D3, D5, D6), ~225 (D1, and each of D4's two paragraphs). D4 is intentionally two
+  (D2), ~200 to 220 (D3, D5, D6), ~225 (D1, and each of D4's two paragraphs). D4 stays two
   paragraphs because it carries the committee's heaviest cluster (adaptive law, coupling, overshoot,
   when not to press).
 
