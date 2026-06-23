@@ -130,20 +130,22 @@ the 5+1 split in full; other sections reference it.**
   in-face translations and all three rotations (five DOF) are image-guided through one bounded step;
   the probe-face normal into tissue is force-controlled; one scalar normal-force reference completes
   the set. Image evidence never sets a depth on the normal axis. `[pull: A] [cmte: FB, HYB]`
-- **Arm and sensing.** A six-DOF serial collaborative arm holds the probe (six-DOF default; the
-  seven-DOF option is in Open decisions). A wrist force/torque sensor reports the compensated contact
-  wrench (the combined force and torque at the wrist), with joint-torque estimation as a fallback.
-  The force loop runs well above the roughly 10 Hz image loop, so it is the faster inner loop. Define
-  "wrench." `[cur: wrench sensing] [pull: A] [cmte: KIN, HYB, LANG]`
+- **Arm and sensing.** A seven-DOF redundant serial collaborative arm holds the probe; the extra
+  joint beyond the six a pose needs lets the arm reconfigure without moving the probe (null-space
+  motion). A wrist force/torque sensor reports the compensated contact wrench (the combined force and
+  torque at the wrist), with joint-torque estimation as a fallback. The force loop runs well above the
+  roughly 10 Hz image loop, so it is the faster inner loop. Define "wrench." `[cur: wrench sensing] [pull: A] [cmte: KIN, HYB, LANG]`
 - **Forward kinematics** maps joint angles to probe pose by composing a joint-dependent transform
   with a fixed sensor-to-probe calibration found once. Define "forward kinematics," "probe-frame
   axes," "surface normal." `[pull: B] [cmte: KIN, LANG]`
 - **Damped inverse kinematics** resolves each small probe-frame step to joint commands through the
   geometric Jacobian (joint speeds to end-effector speed) and a damped inverse. The damping bounds
   joint rates near a singularity (a pose where the arm cannot move freely in some direction), so a
-  small step cannot explode into a large joint motion: the kinematic overshoot guard. A command
-  driving the manipulability below a floor is rejected to a hold. Define "Jacobian," "damped
-  pseudo-inverse," "manipulability." `[cur: inverse kinematics] [pull: B] [cmte: KIN, OVER, LANG]`
+  small step cannot explode into a large joint motion: the kinematic overshoot guard. The redundant
+  joint is used first to steer away from a low-manipulability pose by null-space motion that holds the
+  probe pose fixed; the manipulability floor stays the hard backstop, so a command that would still
+  drop below it is rejected to a hold and correctness never depends on the redundancy. Define
+  "Jacobian," "damped pseudo-inverse," "manipulability." `[cur: inverse kinematics] [pull: B] [cmte: KIN, OVER, LANG]`
 - **Force-sensor integration.** Rotate the wrench into the base frame, then split it into a normal
   (compression) force along the surface normal and a tangential force. The normal force is the
   scalar the loop regulates; the tangential force is a contact-stability witness only. `[pull: B] [cmte: KIN, FB]`
@@ -224,6 +226,13 @@ the 5+1 split in full; other sections reference it.**
   binds first, exactly where overshoot is most dangerous. With the absolute ceiling (a breach is a
   safety-stop), pressing on a thick or stiff chest becomes a slow, bounded, reversible ramp, never a
   lunge. `[pull: E] [cmte: OVER, ADAPT]`
+- **The pinned force band, anchored to [17].** No validated transthoracic force limit exists, so
+  anchor the normal-force band to the obstetric contact-force measurements in [17] as a conservative
+  reference: a sonographer mean axial force of 9.05 N and an observed maximum of 37.63 N. Set the
+  baseline normal force near the literature mean (about 9 N) and the absolute ceiling conservatively
+  below the literature maximum (about 20 N), with a light seating minimum. The force-rate cap is not
+  measured by [17], which reports static contact force only, so it stays sourced to contact-safety
+  literature and the bench. These are conservative references, not a claimed TTE range. `[pull: E] [cmte: OVER, METRIC]`
 
 **Paragraph B: coupling, the evidence-gated reference, and when not to press  (target ~200 words).**
 - **Coupling and decoupling.** Decoupling comes from the hybrid split and the two-rate loops.
@@ -484,14 +493,16 @@ direction scores.
 
 ## Open decisions to confirm (genuine forks only)
 
-1. **Six-DOF default versus seven-DOF redundant arm.** Six DOF is committed; a seventh joint would
-   serve the near-singularity floor by internal (null-space) motion rather than by rejecting a step.
+1. **Resolved: seven-DOF redundant arm.** The baseline is a seven-DOF arm; the redundant joint serves
+   the near-singularity floor by null-space motion, with the manipulability floor and reject-to-hold
+   kept as the hard backstop (D1). Degrades gracefully to six-DOF reject-to-hold.
 2. **Two figures or three.** Three design figures are proposed; Aim 1 committed two. Keep three, or
    fold the anti-overshoot schematic into the other two.
-3. **Which value to fix earlier rather than leave to bench.** Candidates to pin in the text: the
-   conservative force band and force-rate cap (a clinical/scope decision the advisor or IRB sets),
-   and a placeholder Q threshold and dwell carried from Aim 1 so the experiment reads concretely. The
-   control law hard-codes no number into its correctness, so fixing these early is presentational.
+3. **Resolved: pin only the externally-set values.** The conservative force band is pinned in D4 from
+   the obstetric contact-force reference [17] (mean about 9 N, observed maximum about 38 N); the
+   force-rate cap is left to contact-safety literature and the bench, since [17] reports static force
+   only. The Q threshold, the dwell, and the other Aim-1-set parameters stay symbolic and `[A1-given]`,
+   unchanged.
 
 `[note: PSAX two-view versus three-view is inherited from Aim 1, not a new Aim 2 fork; the narrowing
 simply propagates.]`
