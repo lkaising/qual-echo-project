@@ -30,7 +30,7 @@ The adequacy and direction heads are conditioned on the operator-selected target
 By design, the target reaches only these two heads, and the view head is trained to report the visible view, not the requested one.
 Aim 1 tests this firewall by holding the image fixed, changing only the target, and requiring the view probabilities to stay the same.
 
-![Figure 1. Shared CNN packet architecture for Aim 1](figures/figure1.png)
+![Figure 1. Shared CNN packet architecture for Aim 1](aim_1/figures/figure1.png)
 
 **Figure 1.** The shared CNN separates image-only view/degradation outputs from target-conditioned adequacy/direction outputs, so Q combines p_target and A without letting the target bias the view estimate.
 
@@ -41,7 +41,7 @@ The test set is used only for final evaluation.
 The same preprocessing runs in training and at runtime (Figure 2): it removes scanner text and graphics, puts anatomy on a common pixel scale, and normalizes image brightness.
 This reduces the chance the model learns scanner appearance instead of cardiac anatomy.
 
-![Figure 2. Preprocessing standardizes frames across devices](figures/figure2.png)
+![Figure 2. Preprocessing standardizes frames across devices](aim_1/figures/figure2.png)
 
 **Figure 2.** Raw frames from two different scanners are masked, rescaled, and normalized into comparable network inputs.
 
