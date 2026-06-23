@@ -109,6 +109,5 @@ The runtime signal drives control, while blinded expert review judges whether at
 
 A prior robotic cardiac system reached roughly 78% A4C attainment from randomized starts [15], establishing a pose-only attainment benchmark.
 The open question is whether letting the image-quality signal adjust the target normal force within limits, rather than holding it fixed, improves attainment under the same image-guided pose refinement.
-TTE acquisition depends on coordinating probe pose and contact force, not pose alone.
-Contact force changes the image itself, so attaining a view requires coordinating force with pose.
+Pose refinement can attain views, but contact force also changes the image, so Aim 2 tests whether coordinating force with pose improves attainment.
 A static phantom gives repeatable starts, and the matched-arm design focuses the comparison on the added value of force adaptation rather than differences in starting pose.
