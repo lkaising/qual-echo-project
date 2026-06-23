@@ -107,7 +107,7 @@ The comparison is integrated control versus pose-only image feedback.
 Both arms use the same image-guided pose refinement and force control; only the integrated arm lets the view-quality index Q modulate the normal-force reference within bounded limits.
 The runtime signal drives control, while blinded expert review judges whether attained views are diagnostically adequate.
 
-A prior robotic cardiac system reached roughly 78% A4C attainment from randomized starts [15], establishing a pose-only attainment benchmark.
+**Rationale.** A prior robotic cardiac system reached roughly 78% A4C attainment from randomized starts [15], establishing a pose-only attainment benchmark.
 The open question is whether letting the image-quality signal adjust the target normal force within limits, rather than holding it fixed, improves attainment under the same image-guided pose refinement.
-Pose refinement can attain views, but contact force also changes the image, so Aim 2 tests whether coordinating force with pose improves attainment.
+Pose refinement can attain views, but contact force also changes the image [5], so force and pose may need to be coordinated for better attainment.
 A static phantom gives repeatable starts, and the matched-arm design focuses the comparison on the added value of force adaptation rather than differences in starting pose.
