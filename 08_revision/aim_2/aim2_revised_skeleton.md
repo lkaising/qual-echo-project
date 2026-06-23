@@ -154,7 +154,7 @@ the 5+1 split in full; other sections reference it.**
   small bounded step, re-image, and validate by the measured change in Q. This is derivative-free
   trust-region search (cycle in D5). Define "derivative-free / surrogate gradient." `[cur: derivative-free search] [pull: B, G] [cmte: KIN, FB, LANG]`
 
-`[Figure B (kinematics and frames) belongs here.]` `[cmte: FIG]`
+`[Figure 1 (kinematics, frames, force decomposition) belongs here.]` `[cmte: FIG]`
 
 ### D2. The bounded local surface model  (target ~130 words)
 
@@ -200,7 +200,7 @@ the 5+1 split in full; other sections reference it.**
   while the image-plane move still looks like the intended slide; orientation is re-referenced to
   the surface normal before the gated tilt is applied. `[pull: C, D] [cmte: KIN, OVER]`
 
-`[Figure C, panel 1 (budget shrinking near attainment) belongs here.]` `[cmte: FIG]`
+`[No separate panel; Figure 2 carries this as the labeled trust-region clip node.]` `[cmte: FIG]`
 
 ### D4. Adaptive force control on the normal axis (and when not to press)  (two short paragraphs)
 
@@ -254,7 +254,7 @@ the 5+1 split in full; other sections reference it.**
   handoff. The ambiguous case holds and lets the measured Q change adjudicate. `[Resolve the
   per-case decision rules in the draft.]` `[pull: F] [cmte: OWGL, OVER]`
 
-`[Figure C, panel 2 (stiffness scheduling across a rib) belongs here.]` `[cmte: FIG]`
+`[Figure 1 companion inset (stiffness scheduling across a rib) belongs here.]` `[cmte: FIG]`
 
 ### D5. Controller integration and the primary contrast  (target ~220 words)
 
@@ -274,7 +274,8 @@ the 5+1 split in full; other sections reference it.**
   normal-axis force pseudo-scores. Gate (scale or permit): Q, the ensemble uncertainty, the fused
   reliability, the history, degradation routing. Inform-stop: Q, uncertainty, the net score
   magnitudes, the force band. Project (shape geometry): the contact interface and the patch. View
-  probabilities and adequacy steer nothing except through Q. `[pull: G] [cmte: FB, PRED]`
+  probabilities and adequacy steer nothing except through Q. `[render as a four-row table: Drive /
+  Gate / Inform-stop / Project; this is the role map moved out of Figure 2.]` `[pull: G] [cmte: FB, PRED]`
 - **The derivative-free cycle.** Propose the budget-projected step, gate through the supervisor
   (command only on an ACT verdict), execute and settle, then accept, reject, or reverse the step on
   the measured Q change (validation logic in D6). `[cur: keep-if-raises search] [pull: G] [cmte: KIN, FB, PRED]`
@@ -286,7 +287,7 @@ the 5+1 split in full; other sections reference it.**
   authorizes assistance; keeps final authority at every update; and hands off on a cause tag when
   the bounded search stalls. `[cur: operator handoff] [pull: I] [cmte: OP]`
 
-`[Figure A (control-loop block diagram with the hybrid split and the role map) belongs here.]` `[cmte: FIG]`
+`[Figure 2 (the runtime control loop) belongs here.]` `[cmte: FIG]`
 
 ### D6. Predictability and safety of the ML signal in the loop  (target ~200 words)
 
@@ -346,7 +347,7 @@ re-tabulate, the Aim 1 inheritances. `[pull: J] [cmte: METRIC]`
 | Actuator-and-execution latency leg | measured to close the full-loop budget | Aim 2 bench |
 | Attainment success rate | integrated over pose-only, lower 95% bound clears +10 pp | Aim 2 experiment |
 | Diagnostic-quality rate at attainment | lower 95% bound above -15 pp | Aim 2, blinded readers |
-| Peak force, contact-force variance, dwell in band | within-bounds constraint | Aim 2; band literature-anchored |
+| Peak force, contact-force variance, dwell in band | within-bounds constraint | Aim 2; band from [17] (D4) |
 
 `[A1-given, referenced not re-tabulated: the Q attainment threshold, the dwell, the uncertainty
 cutoff, the quiescence bound, the minimum meaningful Q change, the adequacy clip floor, the per-DOF
@@ -391,47 +392,51 @@ search-window cap) are [cur]; the Aim 1 skeleton kept counts in Rigor. Decide on
 
 ## Figures to add (real pictures / own designs, self-contained captions, minimal on-figure text)
 
-Three design figures, all the author's own schematics. Design figures earn more than results-shaped
-ones at the proposal stage.
+Two design figures, both the author's own schematics. Design figures earn more than results-shaped
+ones at the proposal stage. Full build-ready detail for each lives in its standalone design spec
+(`aim2_figure1_design_spec.md`, `aim2_figure2_design_spec.md`); the entries below are the in-skeleton
+summary.
 
-1. **Control-loop block diagram with the hybrid split and the input role map (D5).** Left to right:
-   perceive, fuse, form Q and reliability, the direction proposal, trust-region clip, surface
-   projection, supervisor gate, settle, accept/reject/reverse on measured Q, three stop exits; the
-   fast normal-force loop drawn as an always-on inner ring; a small inset sorts inputs into Drive,
-   Gate, Inform-stop, Project. Draft caption: "The runtime loop. Five pose DOF are image-guided
-   through one bounded, re-imaged step (outer loop); the probe-face normal is force-controlled by a
-   faster inner loop. The image signal proposes a direction and gates step size, but motion is kept
-   only after a measured rise in the view-quality index Q." `[cmte: FIG, FB, HYB, PRED, OVER]`
-2. **Kinematics and frames with the force decomposition (D1).** The arm holding the probe against the
-   phantom, the five frames labeled (world, a link frame, wrist sensor, probe with its three axes,
-   contact), the forward-kinematics chain, the damped inverse path from a probe-frame step to joints,
-   and the wrist wrench split into a normal force and a tangential force. Draft caption: "Frames and
-   force decomposition. Forward kinematics maps joint angles to probe pose; a small step is resolved
-   to joints by a damped inverse that keeps joint motion bounded near a singularity. The measured
-   wrench splits into a regulated normal force and a tangential witness." Replace the schematic arm
-   with a real photo once built. `[cmte: FIG, KIN, HYB, FB]`
-3. **Anti-overshoot schematic (D3, D4).** Panel 1: the trust-region budget as a concave curve that
-   stays large while the view is poor and contracts sharply only near attainment, floor marked.
-   Panel 2: the normal force across a stiff rib versus compliant intercostal tissue, the scheduled
-   gain dropping and the per-cycle motion clipping to the force-rate limit, against an overshooting
-   fixed-gain trace. Draft caption: "Two overshoot bounds. Left: the image-axis budget shrinks near
-   attainment without freezing. Right: on stiff tissue the gain is reduced and the motion is
-   force-rate-limited, so contact force ramps without overshoot under a hard ceiling." `[cmte: FIG, OVER, ADAPT]`
-
-`[Open decision: Aim 1 committed two figures. Figure 3 can be dropped or folded into 1 and 2.]`
+1. **Figure 1. Kinematics, frames, and the force decomposition (D1; companion inset referenced from
+   D4).** Main panel: the seven-DOF arm holding the probe against the phantom, with full coordinate
+   triads drawn only on the probe frame (normal axis distinguished) and the contact frame, the base
+   and link demoted to a thin schematic, a forward-kinematics arrow drawn as information flow so it
+   does not read as the arm moving, and the wrist wrench split into a regulated normal force (the
+   visual center) and a monitored-only tangential force. A small companion inset shows the probe over
+   a stiff rib versus compliant intercostal tissue, gain reduced and motion force-rate-limited under a
+   hard ceiling, drawn as a schematic, not a force-versus-time plot. The damped-inverse and
+   redundant-joint detail stays in the caption. Draft caption: "The arm, the probe frames, and the
+   contact-force split. Forward kinematics maps joint angles to probe pose; the reverse step is kept
+   bounded near awkward configurations, and a redundant joint lets the arm change shape without moving
+   the probe. The measured wrench splits into a regulated normal force into the tissue and a tangential
+   force that is only monitored. Of the probe's six spatial degrees of freedom, five are image-guided
+   and the normal axis is force-controlled. Inset: on a stiff rib the system eases off and limits how
+   fast force can change, under a fixed ceiling." Becomes a real photo of the rig once built. `[cmte: FIG, KIN, HYB, FB, OVER, ADAPT]`
+2. **Figure 2. The runtime control loop (D5).** A single clean panel of about six outer-loop nodes
+   (perceive; fuse, which forms Q; propose, with the trust-region clip labeled on it; supervisor gate;
+   execute and settle; accept/reject/reverse on the measured Q change, looping back), with the fast
+   normal-force loop drawn as an always-on inner ring that is faster than the outer loop and never
+   gated off by image uncertainty, and the supervisor gate and validate nodes drawn as the prominent
+   pair. The stop exits (HOLD, HANDOFF, RETRACT/SAFETY-STOP) and the single two-arm difference tag stay
+   small and to the side. The input role map is deliberately not in the figure; it lives as a four-row
+   table in the D5 prose. Draft caption: "The runtime loop. The probe-face normal is force-controlled
+   by a faster inner loop, while the five pose degrees of freedom are refined through one bounded,
+   re-imaged step in the slower outer loop. The image signal proposes a direction and gates step size
+   at the trust-region clip, but a motion is kept only after a measured rise in the view-quality index
+   Q." `[cmte: FIG, FB, HYB, PRED, OVER]`
 
 ---
 
 ## Terms to define in plain language on first use (committee LANG concern)
 
 From the pull-list [LANG] flags: probe-frame axes; forward kinematics; Jacobian; damped
-pseudo-inverse; manipulability / singularity; wrench; surface normal; tangent plane; curvature;
-exponential map; admittance control; trust region; fused reliability; derivative-free / surrogate
-gradient. Gloss inverse kinematics briefly (it pairs with forward kinematics). Keep
-general-engineering terms undefined (closed-loop control, feedback control, force sensor). Define
-each at first appearance, not in a glossary block. Where a symbol is used (Q; the loop-gain constant
-κ; the stiffness estimate k̂; the force reference F* and baseline F_base), gloss it in the same
-sentence.
+pseudo-inverse; manipulability / singularity; null space / redundancy; wrench; surface normal;
+tangent plane; curvature; exponential map; admittance control; trust region; fused reliability;
+derivative-free / surrogate gradient. Gloss inverse kinematics briefly (it pairs with forward
+kinematics). Keep general-engineering terms undefined (closed-loop control, feedback control, force
+sensor). Define each at first appearance, not in a glossary block. Where a symbol is used (Q; the
+loop-gain constant κ; the stiffness estimate k̂; the force reference F* and baseline F_base), gloss
+it in the same sentence.
 
 ---
 
@@ -459,50 +464,3 @@ direction scores.
 - **Bare "inverse kinematics."** -> the damped inverse with the near-singularity floor (D1).
 - **Cross-aim note (do not edit here).** Aim 3's `s*` references also need the `s` -> Q update in a
   later cross-aim pass.
-
----
-
-## Density pass: what was condensed or cut (so the calls are visible)
-
-- **Moved to keep sections single-job:** the hardware/scope detail sits in Section 1 (framing); "a
-  probe-frame direction is not a world displacement" and the along-normal correction live in D3
-  (where surface projection uses them).
-- **Cut as supporting (recoverable from the pull-list):** the five-frame enumeration (compressed to
-  the FK composition and the normal/tangential split), the sign convention, the patch-seeding
-  procedure, the report-only-force-axis bookkeeping, and the temporal-alignment mechanics.
-- **Notation reduced to three objects a reviewer needs:** the no-overshoot condition `κ < 1`,
-  stiffness as force over displacement `k̂ = ΔF / Δz`, and the single-node two-arm contrast
-  `F* = clip(F_base + ΔF)` versus `F* ≡ F_base`. The forward-kinematics, damped-inverse,
-  manipulability, trust-region, concave-gate, along-normal, and force-recursion expressions were
-  cut; their plain-language gloss already carried the point.
-- **Altitude pulled back from finished prose:** the Rationale co-regulation bullet, D4's
-  when-not-to-press, the D3 trust-region bullet (the 0.7 worked example removed), and D6's
-  residual-risk bullet, each back to claim plus move.
-- **D5 reordered:** the primary contrast leads as the experimental spine; the fused state, role map,
-  and cycle follow as the shared engine that makes the contrast runnable.
-- **Ownership assigned:** D1 owns the 5+1 split in full; D6 owns propose-never-commit and the
-  accept/reject/reverse validation; elsewhere these are one-line references. The ten image direction
-  scores and the twelve-direction proposal (ten image plus two force pseudo-scores) are named
-  distinctly.
-- **Subsection word budgets:** ~120 (Section 1), ~150 (Rationale, Outcomes, Problems, Rigor), ~130
-  (D2), ~200 to 220 (D3, D5, D6), ~225 (D1, and each of D4's two paragraphs). D4 stays two
-  paragraphs because it carries the committee's heaviest cluster (adaptive law, coupling, overshoot,
-  when not to press).
-
----
-
-## Open decisions to confirm (genuine forks only)
-
-1. **Resolved: seven-DOF redundant arm.** The baseline is a seven-DOF arm; the redundant joint serves
-   the near-singularity floor by null-space motion, with the manipulability floor and reject-to-hold
-   kept as the hard backstop (D1). Degrades gracefully to six-DOF reject-to-hold.
-2. **Two figures or three.** Three design figures are proposed; Aim 1 committed two. Keep three, or
-   fold the anti-overshoot schematic into the other two.
-3. **Resolved: pin only the externally-set values.** The conservative force band is pinned in D4 from
-   the obstetric contact-force reference [17] (mean about 9 N, observed maximum about 38 N); the
-   force-rate cap is left to contact-safety literature and the bench, since [17] reports static force
-   only. The Q threshold, the dwell, and the other Aim-1-set parameters stay symbolic and `[A1-given]`,
-   unchanged.
-
-`[note: PSAX two-view versus three-view is inherited from Aim 1, not a new Aim 2 fork; the narrowing
-simply propagates.]`
