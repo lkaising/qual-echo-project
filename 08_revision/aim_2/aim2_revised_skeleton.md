@@ -162,9 +162,9 @@ the 5+1 split in full; other sections reference it.**
   scope forbids. This is the direct answer to "surface elasticity across the chest was not
   considered": the controller carries a local description, not an assumption. `[pull: C] [cmte: KIN, ADAPT]`
 - **The local patch.** A point-normal-curvature fit valid within a few centimeters: contact point,
-  outward normal, a small curvature form K (how the surface bends in two directions), and a validity
-  radius. The compact interface the rest of the controller reads is (outward normal, tangent plane,
-  validity flag). Define "tangent plane," "curvature." `[pull: C] [cmte: KIN, LANG]`
+  outward normal, a small curvature descriptor (how the surface bends in two directions), and a
+  validity radius. The compact interface the rest of the controller reads is (outward normal, tangent
+  plane, validity flag). Define "tangent plane," "curvature." `[pull: C] [cmte: KIN, LANG]`
 - **Maintained online at no extra sensing cost:** each new contact point and force-derived normal is
   a fresh sample; the patch is refit by recursive weighted least squares over recent samples inside
   the validity radius, and curvature emerges once two non-collinear slides are seen. `[pull: C] [cmte: KIN]`
