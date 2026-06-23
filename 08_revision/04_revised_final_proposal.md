@@ -102,7 +102,7 @@ Together, these rules establish an offline and benchtop operating envelope befor
 
 Aim 2 is the static-phantom closed-loop attainment test.
 From a near-window probe pose set by the operator, it uses the qualified Aim 1 signal to guide bounded local refinement and attain selected TTE views.
-It evaluates attainment only, with no global search for the window; maintenance and recovery under disturbance are Aim 3.
+It evaluates attainment only, without global window search; maintenance and recovery under disturbance are Aim 3.
 The comparison is integrated control versus pose-only image feedback.
 Both arms use the same image-guided pose refinement and force control; only the integrated arm lets the view-quality index Q modulate the normal-force reference within bounded limits.
 The runtime signal drives control, while blinded expert review judges whether attained views are diagnostically adequate.
