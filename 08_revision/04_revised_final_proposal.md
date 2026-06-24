@@ -131,8 +131,8 @@ This propose-and-check loop is derivative-free.
 **Figure 3.** The robotic arm and its sensing: image-guided pose directions, force-regulated normal pressing, and bounded contact behavior across stiff and compliant regions.
 
 The controller does not model the whole chest.
-A full model would need registration and would claim more of the chest's shape than local refinement needs.
-Instead the controller carries a small surface patch where the probe touches, giving the local surface normal, tangent plane, and curvature used to keep contact as the probe slides.
-The patch is refined from each new contact point and force-derived normal already available, with no added sensing.
+A full model would require registration and would claim more chest geometry than local refinement needs.
+Instead, the controller carries a small surface patch where the probe touches, giving the local surface normal, tangent plane, and curvature used to keep contact as the probe slides.
+The patch is refined from each new contact point and force-derived normal, using only motion and force information the controller already has.
 It is trusted only while recent contact evidence still fits a single smooth surface.
-A rib-like transition breaks that assumption, so the controller lowers its confidence in the estimate rather than smoothing the edge over.
+A rib-like transition breaks that assumption, so the controller lowers confidence in the estimate rather than smoothing the edge over.
