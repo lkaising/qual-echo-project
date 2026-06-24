@@ -144,3 +144,10 @@ These moves are checked against one shared step budget; if their combined size i
 The budget shrinks as Q nears attainment, when the model's ensemble disagrees, or after failed or oscillating steps, toward a small floor.
 Scores are in the probe’s coordinates, so the controller converts each slide to world motion using the current probe orientation, and each rotation to a small probe turn.
 The local surface estimate shapes the slide to follow the curved surface, so the probe keeps contact while still producing the image-suggested slide or tilt.
+
+The probe's pressing axis is driven by force, not by the image direction scores that move the other axes.
+The controller holds measured contact force to a target, not a commanded depth, because no single depth keeps contact firm across changing stiffness: too hard on a rib, too light between ribs.
+Admittance control holds this target: it turns the gap between measured and target force into a small, capped move, pressing when force is low and retracting when high, only enough to close it.
+Because the axis is regulated to a force, the target can stay fixed or shift.
+On a stiff rib a small move raises force sharply, so a responsiveness suited to soft tissue would overshoot the target there.
+
