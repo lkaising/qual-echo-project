@@ -126,4 +126,6 @@ The controller does not compute an analytic gradient of image quality.
 Instead, direction scores estimate which way to move; the arm takes one bounded step, checks the next image, and the measured change in the view-quality index Q indicates whether it helped.
 This propose-and-check loop is derivative-free.
 
+![Figure 3. Kinematics, Frames, and the Force Decomposition](aim_2/figures/figure1_generated_example.png)
+
 **Figure 3.** The robotic arm and its sensing: image-guided pose directions, force-regulated normal pressing, and bounded contact behavior across stiff and compliant regions.
