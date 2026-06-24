@@ -23,7 +23,7 @@ See "Density pass" near the end for the cuts.
 - **The primary contrast.** Integrated and pose-only arms share the whole engine and differ in one
   node: whether the bounded normal-force increment is enabled. In the integrated arm that increment
   is permitted by coupling-specific degradation evidence and validated by the measured change in Q;
-  the pose-only arm holds the force reference at baseline.
+  the pose-only arm regulates normal force to the fixed baseline reference.
 - **Anti-overshoot and hybrid force/motion.** The shrinking trust-region budget and the force caps
   are the overshoot story; force on the normal axis, image on the tangent plane, is the hybrid story.
 
@@ -97,8 +97,10 @@ useful. `[cur: title] [cmte: LANG]`
   the motion phantom, and the volunteer stage are **Aim 3**. `[cur: phantom] [pull: A, scope]`
 - The probe's free parameters resolve as **five image-guided pose DOF, one force-controlled normal
   axis, and one normal-force reference**, the real count behind the committee's "eight" (D1). `[pull: A] [cmte: FB]`
-- The primary contrast is **integrated control versus pose-only image feedback**. The qualified
-  signal drives control; blinded expert review, not the signal, judges diagnostic adequacy. `[cur: intro] [pull: G]`
+- The primary contrast is **integrated control versus pose-only image feedback**: both arms regulate
+  normal force, but pose-only keeps the reference fixed while integrated control allows bounded
+  evidence-gated reference adaptation. The qualified signal drives control; blinded expert
+  review, not the signal, judges diagnostic adequacy. `[cur: intro] [pull: G]`
 
 ---
 
@@ -210,9 +212,12 @@ the 5+1 split in full; other sections reference it.**
 - **Force, not position, on the normal axis** (the force-controlled axis of the 5+1 split). One force
   setpoint gives safe, repeatable contact across tissues of different stiffness without commanding an
   unsafe depth on a stiff region. `[pull: E] [cmte: HYB, FB]`
-- **Admittance control:** a measured force error commands a bounded normal motion, proportional to
-  the error and saturated per cycle. If the surface rises into the probe the law retracts; if it
-  falls away it presses. Define "admittance control." `[cur: compliance control] [pull: E] [cmte: ADAPT, LANG]`
+- **Admittance control, active in both image-guided arms.** At each force update, the measured wrist
+  wrench is resolved into a contact-frame normal-force scalar, compared with the current force
+  reference, and converted by the admittance law into a capped displacement along the probe/contact
+  normal. If measured force exceeds the reference, the loop retracts; if it falls below the reference,
+  the loop presses. The arms differ not in whether this loop runs, but in whether the reference is
+  fixed or adaptive. Define "admittance control." `[cur: compliance control] [pull: E] [cmte: ADAPT, HYB, LANG]`
 - **The no-overshoot condition, as one inequality.** The force loop is non-oscillatory exactly when
   the loop gain (the force gain times the tissue stiffness) stays below one; the schedule holds that
   product at a constant κ, so the whole force-overshoot guarantee reduces to `κ < 1`, not a vague
@@ -242,14 +247,13 @@ the 5+1 split in full; other sections reference it.**
   the pose shift it induces stays within one trust-region step, and the system runs as a slow
   adjust-force-then-re-steer loop rather than two controllers fighting the same instant. `[pull: E] [cmte: ADAPT, OVER]`
 - **The evidence-gated reference (how image evidence reaches force without entering the model).** In
-  the integrated arm the reference is the baseline plus a bounded, upward-only increment, clipped to
-  the hard band; the clip is structural, so no logic can drive the reference outside the safe band.
-  The increment is driven by the Aim 1 degradation head's coupling-degradation output `[A1-given]`
-  together with measured under-press from the force sensor, and is active only when contact is stable
-  and degradation uncertainty is low. Low Q alone does not increase force: a low selected-view score
-  is cause-ambiguous, whereas a bounded press is permitted only when the degradation head points
-  specifically to coupling-related impairment and the force sensor confirms under-pressing. (The
-  reference expression itself is the two-arm contrast, shown in D5.) `[cur: force modulation] [pull: E] [A1-given] [cmte: FB, HYB, OWGL]`
+  the integrated arm, the same normal-force loop can track an adaptive reference: the baseline plus a
+  bounded, upward-only increment, clipped to the hard band. The increment is driven by the Aim 1
+  degradation head's coupling-degradation output `[A1-given]` together with measured under-press, and
+  is active only when contact is stable and degradation uncertainty is low. Low Q alone does not
+  increase force: a low selected-view score is cause-ambiguous, whereas a bounded press is permitted
+  only when the degradation head points specifically to coupling-related impairment and the force
+  sensor confirms under-pressing. `[cur: force modulation] [pull: E] [A1-given] [cmte: FB, HYB, OWGL]`
 - **When the force loop should not press.** Off-window pose, poor plane geometry, shadowing,
   penetration limits, and coupling loss can all lower Q, so the controller does not treat low Q as a
   force command. Coupling-specific degradation plus measured under-press may permit a bounded press;
@@ -263,14 +267,14 @@ the 5+1 split in full; other sections reference it.**
 
 **Lead with the contrast; the rest is the shared engine that makes it runnable, plus the operator.**
 
-- **The primary contrast (the experimental spine).** Both arms run an identical control engine and
-  differ in exactly one node: whether the D4 evidence-gated normal-force increment is enabled.
-  Integrated: `F* = clip(F_base + ΔF)`, with ΔF permitted by coupling-specific degradation evidence
-  and measured under-press. Pose-only: `F* ≡ F_base`. In both arms, completed actions are validated
+- **The primary contrast (the experimental spine).** Both image-guided arms use the same image-guided
+  pose refinement and the same normal-force loop from D4; they differ only in the force reference.
+  Pose-only regulates to the fixed baseline reference, `F* ≡ F_base`, so image evidence can refine the
+  non-normal pose DOF but cannot change the force reference. Integrated regulates to
+  `F* = clip(F_base + ΔF)` when the D4 gate permits ΔF. In both arms, completed actions are validated
   by measured change in Q; Q does not directly set ΔF. The two no-image arms (open-loop, force-only)
   are floor references. Trials run in matched start-pose blocks from a randomized in-basin start
-  `[A1-given]`, all arms from the same start, so any attainment difference is the force-coupling
-  mechanism alone. `[cur: integration variable, four arms] [pull: G] [cmte: FB, HYB]`
+  `[A1-given]`, so any attainment difference traces to the force-reference adaptation. `[cur: integration variable, four arms] [pull: G] [cmte: FB, HYB]`
 - **The shared engine, fused state.** Each update assembles the image packet `[A1-given]`, the probe
   pose, the base-frame wrench, the contact interface, recent action history, and a fused reliability
   vector; fusion time-aligns the streams and checks mutual consistency. `[pull: G] [cmte: FB]`
