@@ -223,11 +223,14 @@ the 5+1 split in full; other sections reference it.**
   product at a constant κ, so the whole force-overshoot guarantee reduces to `κ < 1`, not a vague
   "use a lower gain on stiff tissue." `[pull: E] [cmte: OVER, ADAPT]`
 - **The adaptive law for changing stiffness.** Estimate local stiffness online from the loop's own
-  data, `k̂ = ΔF / Δz` (force change over displacement) by recursive least squares, with no separate
-  probing motion. The identifiability guard is load-bearing: at constant-force steady state both
-  differences vanish, so update only under adequate excitation, hold the last value otherwise, and
-  seed stiff. Schedule the gain inversely to the estimate and clip it: on stiff tissue the gain drops
-  and the step shrinks; on soft tissue it rises so contact re-establishes. `[pull: E] [cmte: ADAPT, OVER]`
+  data, `k̂ = Δf_n / Δz_n`, the measured normal-force change over normal displacement, by recursive
+  least squares, with no separate probing motion. The identifiability guard is load-bearing: at
+  constant-force steady state both differences vanish, so update only under adequate excitation, hold
+  the last value otherwise, and seed stiff. Schedule the gain inversely to the estimate and clip it:
+  on stiff tissue the gain drops and the step shrinks; on soft tissue it rises so contact
+  re-establishes. This stiffness scheduling is shared by both image-guided arms; it adapts the
+  normal-motion gain and per-cycle step size, not the force reference tested in the
+  integrated-versus-pose-only contrast. `[pull: E] [cmte: ADAPT, OVER]`
 - **Reconciled per-cycle cap.** Clip the normal motion by the more restrictive of a position bound
   and the force-rate cap divided by the stiffness estimate, so on stiff tissue the force-rate cap
   binds first, exactly where overshoot is most dangerous. With the absolute ceiling (a breach is a
@@ -446,8 +449,9 @@ tangent plane; curvature; exponential map; admittance control; trust region; fus
 derivative-free / surrogate gradient. Gloss inverse kinematics briefly (it pairs with forward
 kinematics). Keep general-engineering terms undefined (closed-loop control, feedback control, force
 sensor). Define each at first appearance, not in a glossary block. Where a symbol is used (Q; the
-loop-gain constant κ; the stiffness estimate k̂; the force reference F*, baseline F_base, and bounded
-increment ΔF), gloss it in the same sentence.
+loop-gain constant κ; the stiffness estimate k̂; the measured normal-force change Δf_n and normal
+displacement Δz_n; the force reference F*, baseline reference F_base, and bounded reference increment
+ΔF), gloss it in the same sentence.
 
 ---
 
