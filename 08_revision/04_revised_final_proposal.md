@@ -138,9 +138,9 @@ It is trusted only while recent contact evidence still fits a single smooth surf
 A rib-like transition breaks that assumption, so the controller lowers confidence in the estimate rather than smoothing the edge over.
 
 The controller turns image direction evidence into bounded probe corrections aimed at improving the view without overshoot.
-For each axis, the model gives positive and negative direction scores; their difference is one signed value, so conflicting evidence nearly cancels and barely moves that axis.
+For each axis, the model gives positive and negative direction scores; their difference is one signed value, so conflicting evidence reduces or cancels motion on that axis.
 Each value becomes a capped move: millimeters for a slide, degrees for a rotation.
 These moves are checked against one shared step budget; if their combined size is too large, all shrink by the same factor, keeping their relative sizes.
-The budget shrinks as Q nears attainment, when the model's ensemble disagrees, or after failed or oscillating steps, but never to zero.
-Scores are in the probe's coordinates, so the controller converts each slide to world motion by the current probe orientation, and each rotation to a small probe turn.
-The surface estimate shapes the slide to follow the curved surface, so the probe keeps contact while still producing the image's intended slide or tilt.
+The budget shrinks as Q nears attainment, when the model's ensemble disagrees, or after failed or oscillating steps, toward a small floor.
+Scores are in the probe’s coordinates, so the controller converts each slide to world motion using the current probe orientation, and each rotation to a small probe turn.
+The local surface estimate shapes the slide to follow the curved surface, so the probe keeps contact while still producing the image-suggested slide or tilt.
