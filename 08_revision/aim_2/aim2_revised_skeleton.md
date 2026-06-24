@@ -21,7 +21,9 @@ See "Density pass" near the end for the cuts.
   only after a bounded, reversible step validated by a measured change in Q. This is Aim 2's
   controller-side and safety-side share of the predictability answer; Aim 1 holds the perception side.
 - **The primary contrast.** Integrated and pose-only arms share the whole engine and differ in one
-  node: whether Q may modulate the normal-force reference.
+  node: whether the bounded normal-force increment is enabled. In the integrated arm that increment
+  is permitted by coupling-specific degradation evidence and validated by the measured change in Q;
+  the pose-only arm holds the force reference at baseline.
 - **Anti-overshoot and hybrid force/motion.** The shrinking trust-region budget and the force caps
   are the overshoot story; force on the normal axis, image on the tangent plane, is the hybrid story.
 
@@ -242,17 +244,18 @@ the 5+1 split in full; other sections reference it.**
 - **The evidence-gated reference (how image evidence reaches force without entering the model).** In
   the integrated arm the reference is the baseline plus a bounded, upward-only increment, clipped to
   the hard band; the clip is structural, so no logic can drive the reference outside the safe band.
-  The increment is proportional to the coupling evidence times the measured under-press, and active
-  only under a permission predicate: coupling is the impairment, the probe is under-pressed, contact
-  is stable, and degradation uncertainty is not high. (The reference expression itself is the two-arm
-  contrast, shown in D5.) `[cur: force modulation] [pull: E] [cmte: FB, HYB]`
-- **When the force loop should not press.** Off-window, gel-loss, and penetration all look like
-  signal loss to an image-only model, so the controller discriminates them by fusing coupling
-  evidence, the measured normal force, and recent action history, and routes each differently:
-  gel-loss to a bounded press or a gel request, off-window to pose re-steering, penetration (the
-  thick-chest case, not force-remediable since depth, focus, and frequency are not actuated here) to
-  handoff. The ambiguous case holds and lets the measured Q change adjudicate. `[Resolve the
-  per-case decision rules in the draft.]` `[pull: F] [cmte: OWGL, OVER]`
+  The increment is driven by the Aim 1 degradation head's coupling-degradation output `[A1-given]`
+  together with measured under-press from the force sensor, and is active only when contact is stable
+  and degradation uncertainty is low. Low Q alone does not increase force: a low selected-view score
+  is cause-ambiguous, whereas a bounded press is permitted only when the degradation head points
+  specifically to coupling-related impairment and the force sensor confirms under-pressing. (The
+  reference expression itself is the two-arm contrast, shown in D5.) `[cur: force modulation] [pull: E] [A1-given] [cmte: FB, HYB, OWGL]`
+- **When the force loop should not press.** Off-window pose, poor plane geometry, shadowing,
+  penetration limits, and coupling loss can all lower Q, so the controller does not treat low Q as a
+  force command. Coupling-specific degradation plus measured under-press may permit a bounded press;
+  low p_target or low adequacy routes to pose refinement; penetration or shadowing does not trigger a
+  press. Ambiguous cases hold and let measured Q change adjudicate. `[Resolve the per-case decision
+  rules in the draft.]` `[pull: F] [cmte: OWGL, OVER]`
 
 `[Figure 1 companion inset (stiffness scheduling across a rib) belongs here.]` `[cmte: FIG]`
 
@@ -261,8 +264,10 @@ the 5+1 split in full; other sections reference it.**
 **Lead with the contrast; the rest is the shared engine that makes it runnable, plus the operator.**
 
 - **The primary contrast (the experimental spine).** Both arms run an identical control engine and
-  differ in exactly one node: whether Q may modulate the normal-force reference. Integrated:
-  `F* = clip(F_base + ΔF)`. Pose-only: `F* ≡ F_base`. The two no-image arms (open-loop, force-only)
+  differ in exactly one node: whether the D4 evidence-gated normal-force increment is enabled.
+  Integrated: `F* = clip(F_base + ΔF)`, with ΔF permitted by coupling-specific degradation evidence
+  and measured under-press. Pose-only: `F* ≡ F_base`. In both arms, completed actions are validated
+  by measured change in Q; Q does not directly set ΔF. The two no-image arms (open-loop, force-only)
   are floor references. Trials run in matched start-pose blocks from a randomized in-basin start
   `[A1-given]`, all arms from the same start, so any attainment difference is the force-coupling
   mechanism alone. `[cur: integration variable, four arms] [pull: G] [cmte: FB, HYB]`
@@ -271,14 +276,15 @@ the 5+1 split in full; other sections reference it.**
   vector; fusion time-aligns the streams and checks mutual consistency. `[pull: G] [cmte: FB]`
 - **The input role map (the explicit answer to how the signal drives the free parameters).** Drive
   (choose direction): the twelve-direction proposal, the ten image direction scores plus two
-  normal-axis force pseudo-scores. Gate (scale or permit): Q, the ensemble uncertainty, the fused
-  reliability, the history, degradation routing. Inform-stop: Q, uncertainty, the net score
-  magnitudes, the force band. Project (shape geometry): the contact interface and the patch. View
-  probabilities and adequacy steer nothing except through Q. `[render as a four-row table: Drive /
-  Gate / Inform-stop / Project; this is the role map moved out of Figure 2.]` `[pull: G] [cmte: FB, PRED]`
+  normal-axis force pseudo-scores. Gate (scale or permit): uncertainty, fused reliability, history,
+  and the force-adaptation gate (degradation-head coupling output plus measured under-press and
+  contact stability). Inform-stop / validate: Q, uncertainty, the net score magnitudes, and the force
+  band. Project (shape geometry): the contact interface and the patch. View probabilities and
+  adequacy steer nothing except through Q. `[render as a four-row table: Drive / Gate / Inform-stop /
+  Project; this is the role map moved out of Figure 2.]` `[pull: G] [cmte: FB, PRED]`
 - **The derivative-free cycle.** Propose the budget-projected step, gate through the supervisor
-  (command only on an ACT verdict), execute and settle, then accept, reject, or reverse the step on
-  the measured Q change (validation logic in D6). `[cur: keep-if-raises search] [pull: G] [cmte: KIN, FB, PRED]`
+  (command only on an ACT verdict), execute and settle, then accept, reject, or reverse the step or
+  force increment on the measured Q change (validation logic in D6). `[cur: keep-if-raises search] [pull: G] [cmte: KIN, FB, PRED]`
 - **Fused reliability versus model uncertainty.** Fused reliability gauges physical coherence the
   model cannot see (contact stability, agreement between the force-derived and geometry normals,
   alignment freshness), combined conjunctively with the Aim 1 ensemble uncertainty, never traded off.
@@ -295,10 +301,11 @@ the 5+1 split in full; other sections reference it.**
 propose-never-commit and the accept/reject/reverse validation in full; D5 references them.**
 
 - **Propose, never commit, and let a measured change decide.** The model proposes a direction and
-  gates step size but never commits a motion. A completed step is validated by its measured Q change:
-  accept if Q rose by at least the minimum meaningful change; reject (keep the pose, shrink the next
-  step) if the change is negligible; reverse if Q fell. So a confident wrong proposal costs at most
-  one small, reversed step. `[pull: H] [cmte: PRED]`
+  gates step size but never commits a motion. A completed pose step or force increment is validated
+  by its measured Q change: accept or retain if Q rose by at least the minimum meaningful change;
+  reject or hold if the change is negligible; reverse if Q fell. If a force increment fails
+  validation, return priority to pose refinement rather than pressing further. So a confident wrong
+  proposal, in pose or force, costs at most one small, reversed step. `[pull: H] [cmte: PRED]`
 - **Conservative by default.** The robot acts only on an affirmative ACT verdict, so a hung
   supervisor produces no motion. The rule is that **model uncertainty is not action validity**: a
   confident packet can still be rejected (stale frame, force near cap), and an uncertain packet never
@@ -435,8 +442,8 @@ tangent plane; curvature; exponential map; admittance control; trust region; fus
 derivative-free / surrogate gradient. Gloss inverse kinematics briefly (it pairs with forward
 kinematics). Keep general-engineering terms undefined (closed-loop control, feedback control, force
 sensor). Define each at first appearance, not in a glossary block. Where a symbol is used (Q; the
-loop-gain constant κ; the stiffness estimate k̂; the force reference F* and baseline F_base), gloss
-it in the same sentence.
+loop-gain constant κ; the stiffness estimate k̂; the force reference F*, baseline F_base, and bounded
+increment ΔF), gloss it in the same sentence.
 
 ---
 
