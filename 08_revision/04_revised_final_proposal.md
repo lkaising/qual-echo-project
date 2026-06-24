@@ -104,10 +104,10 @@ Aim 2 is the static-phantom closed-loop attainment test.
 From a near-window probe pose set by the operator, it uses the qualified Aim 1 signal to guide bounded local refinement and attain selected TTE views.
 It evaluates attainment only, without global window search; maintenance and recovery under disturbance are Aim 3.
 The comparison is integrated control versus pose-only image feedback.
-Both arms use the same image-guided pose refinement and force control; only the integrated arm lets the view-quality index Q modulate the normal-force reference within bounded limits.
+Both arms use the same image-guided pose refinement and force control; only the integrated arm lets the image-derived coupling evidence modulate the normal-force reference within bounded limits.
 The runtime signal drives control, while blinded expert review judges whether attained views are diagnostically adequate.
 
 **Rationale.** A prior robotic cardiac system reached roughly 78% A4C attainment from randomized starts [15], establishing a pose-only attainment benchmark.
-The open question is whether letting the view-quality index Q adjust the target normal force within limits, rather than holding it fixed, improves attainment under the same image-guided pose refinement.
+The open question is whether letting the image-derived coupling evidence adjust the target normal force within limits, rather than holding it fixed, improves attainment under the same image-guided pose refinement.
 Pose refinement can attain views, but contact force also changes the image [5], so force and pose may need to be coordinated for better attainment.
 A static phantom gives repeatable starts, and the matched-arm design focuses the comparison on the added value of force adaptation rather than differences in starting pose.
