@@ -112,8 +112,9 @@ The open question is whether letting the image-derived coupling evidence adjust 
 Pose refinement can attain views, but contact force also changes the image [5], so force and pose may need to be coordinated for better attainment.
 A static phantom gives repeatable starts, and the matched-arm design focuses the comparison on the added value of force adaptation rather than differences in starting pose.
 
-The robot's control is split into three parts.
-Image guidance proposes bounded pose corrections in five directions: two in-plane slides and all three rotations. Measured force regulates the sixth direction, the probe's pressing into the surface.
+**Design and methods.** The robot's control is split into three parts.
+Image guidance proposes bounded pose corrections in five directions: two in-plane slides and all three rotations.
+Measured force regulates the sixth motion, the probe's pressing into the surface.
 The robotic arm turns these corrections into bounded joint motion.
 A force/torque sensor at the probe connection lets the controller regulate pressing force to a target, not to an image-inferred depth.
 This force loop runs faster than the image loop, so contact force stays regulated while pose corrections happen more slowly.
@@ -125,4 +126,4 @@ The controller does not compute an analytic gradient of image quality.
 Instead, direction scores estimate which way to move; the arm takes one bounded step, checks the next image, and the measured change in the view-quality index Q indicates whether it helped.
 This propose-and-check loop is derivative-free.
 
-**Figure X.** The robotic arm and its sensing: image-guided pose directions, force-regulated normal pressing, and bounded contact behavior across stiff and compliant regions.
+**Figure 3.** The robotic arm and its sensing: image-guided pose directions, force-regulated normal pressing, and bounded contact behavior across stiff and compliant regions.
