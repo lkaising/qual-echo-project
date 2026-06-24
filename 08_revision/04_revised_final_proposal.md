@@ -137,7 +137,7 @@ The patch is refined from each new contact point and force-derived normal, using
 It is trusted only while recent contact evidence still fits a single smooth surface.
 A rib-like transition breaks that assumption, so the controller lowers confidence in the estimate rather than smoothing the edge over.
 
-The controller turns image direction evidence into bounded probe corrections aimed at improving the view without overshoot.
+From image direction evidence, the controller forms bounded probe corrections aimed at improving the view without overshoot.
 For each axis, the model gives positive and negative direction scores; their difference is one signed value, so conflicting evidence reduces or cancels motion on that axis.
 Each value becomes a capped move: millimeters for a slide, degrees for a rotation.
 These moves are checked against one shared step budget; if their combined size is too large, all shrink by the same factor, keeping their relative sizes.
