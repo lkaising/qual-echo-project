@@ -75,7 +75,7 @@ Offline replay adds patient and device diversity to test the model at scale and 
 
 | Property                    | Metric                                                                        | Acceptance target                                                                           |
 | --------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Latency                     | Image-to-packet delay and update rate                                         | Median $\le 100~\mathrm{ms}$; $95$th percentile $\le 150~\mathrm{ms}$; $\ge 10~\mathrm{Hz}$ |
+| Latency                     | Image-to-packet delay and update rate                                         | Median $\le 100~\mathrm{ms}$; $95$ th percentile $\le 150~\mathrm{ms}$; $\ge 10~\mathrm{Hz}$ |
 | Stability                   | Median absolute deviation of $Q$ ($0$ to $1$ scale), static probe and phantom | $\le 0.05$                                                                                  |
 | Uncertainty informativeness | Ensemble disagreement vs. prediction reliability                              | Disagreement separates reliable from unreliable predictions                                 |
 
@@ -150,3 +150,40 @@ The controller holds measured contact force to a target, not a commanded depth, 
 Admittance control holds this target: it turns the gap between measured and target force into a small, capped move, pressing when force is low and retracting when high, only enough to close it.
 Because the axis is regulated to a force, the target can stay fixed or shift.
 On a stiff rib a small move raises force sharply, so a responsiveness suited to soft tissue would overshoot the target there...
+* The controller estimates how stiff the local surface is from the force and motion changes it already measures.
+* The controller makes smaller pressing adjustments on stiff regions and allows larger recovery adjustments on softer regions.
+* The system updates its stiffness estimate only when recent motion gives enough useful information.
+* Each pressing move is limited by both a movement cap and a force-change cap.
+* The allowed force range is anchored to conservative literature-based contact-force values, not claimed as a proven TTE force standard.
+
+*When Image Evidence Is Allowed to Change the Pressing Force Target...*
+* Explains when the integrated arm is allowed to change the pressing-force target, and when it must hold instead.
+* The adaptive force target can only rise by a small bounded amount above the baseline force.
+* That force increase is clipped inside the same safe force band used by the normal force controller.
+* Low image quality alone does not tell the robot to press harder because many different problems can make the image look bad.
+* A force increase is allowed only when poor coupling, measured under-pressing, stable contact, and low uncertainty all agree.
+* If the problem looks like wrong window, poor angle, shadowing, or penetration limit, the system does not treat it as a reason to press harder.
+* Force changes happen slowly enough that the probe can re-steer after each adjustment instead of force and pose fighting each other.
+
+*How the Full Controller Runs and What Exactly Is Being Compared...*
+* Explains how the separate image, force, surface, safety, and operator pieces run together as one controller.
+* The main comparison is fair because both image-guided arms use the same pose-refinement engine and the same normal-force loop.
+* The key tested difference is that the pose-only arm keeps the force target fixed, while the integrated arm can adapt it through the adaptive force gate.
+* $Q$ is used to check whether a completed action helped, but $Q$ does not directly choose the force change.
+* Each trial starts from a matched near-window pose, so differences between arms can be traced to the control strategy rather than the starting position.
+* Each update combines the image packet, probe pose, force sensing, contact information, recent history, and reliability checks into one controller state.
+* The controller keeps signal roles separate: some signals suggest action, some limit action, some help stop, and some shape motion along the surface.
+* Model uncertainty and physical reliability are treated as separate checks, so image confidence cannot override poor contact or stale physical information.
+* The operator chooses the target view, places the probe near the window, authorizes assistance, and remains the final authority if the bounded search stalls.
+
+*How the System Limits Risk from a Jumpy or Wrong Image Signal...*
+* Explains how the controller limits what the image model can cause when its output is jumpy, uncertain, or wrong.
+* The image signal can propose an action, but the system tests that action before treating it as useful.
+* Each pose move or force change is small, bounded, and reversible.
+* A completed action is kept only if the next measured $Q$ change shows that it helped; otherwise the system holds, rejects, or reverses it.
+* A confident image prediction is still not enough to act if the frame is stale, force is near a limit, contact is unreliable, or safety checks fail.
+* The system blocks risky action through timing checks, uncertainty checks, and physical limits.
+* A sudden $Q$ spike cannot declare success because attainment must persist over a required dwell time.
+* The normal-force loop keeps safe contact even when image-guided motion is paused or blocked.
+* The supervisor can choose safe states such as hold, unload, retract, safety stop, or operator handoff.
+* Admits that a persistent, confident model error cannot be fully prevented by uncertainty checks alone.
